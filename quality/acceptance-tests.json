@@ -255,8 +255,14 @@
       "id": "AT-API-003",
       "requirement": "PUZ-API-003",
       "criteria": "Concurrent requests produce one effect; mismatched same key returns 409.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p06-ranked-transactions-2026-12-04.json"
+      ],
+      "requiredChecks": [
+        "api-atomic-database",
+        "api-atomic-race-http"
+      ]
     },
     {
       "id": "AT-API-004",

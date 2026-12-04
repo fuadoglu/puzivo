@@ -512,8 +512,10 @@
       "acceptanceTests": [
         "AT-API-003"
       ],
-      "status": "IN_PROGRESS",
-      "evidence": [],
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p06-ranked-transactions-2026-12-04.json"
+      ],
       "spec": "docs/architecture/DATA_API.md"
     },
     {
