@@ -63,6 +63,8 @@ try {
   assert.notEqual(sessions[0].id, sessions[1].id);
   const assetId = "aaaaaaaa-0000-4000-8000-000000000001";
   const hiddenId = "aaaaaaaa-0000-4000-8000-000000000002";
+  const fixtureId = (slot) =>
+    `bbbb0003-0000-4000-8000-${String(slot).padStart(12, "0")}`;
   const seed = spawnSync(
     "docker",
     [
@@ -84,6 +86,20 @@ try {
       VALUES
         ('${assetId}',1,repeat('a',64),960,1440,'https://example.test/photo','fixture','fixture',true,'published',now()),
         ('${hiddenId}',1,repeat('b',64),960,1440,'https://example.test/photo','fixture','fixture',true,'draft',NULL);
+      INSERT INTO puzivo.official_puzzles VALUES
+        ('${fixtureId(0)}','${assetId}',1,'2x3',19,'xorshift32-fy-v1','ranked-v1');
+      INSERT INTO puzivo.official_challenges (id,puzzle_id,starts_at,ends_at,reference_ms,state)
+      SELECT ('bbbb0003-0000-4000-8000-' || lpad(slot::text,12,'0'))::uuid,'${fixtureId(0)}',
+        CASE WHEN slot < 52 THEN now() - interval '1 hour'
+             WHEN slot = 52 THEN now() - interval '2 hours'
+             ELSE now() + interval '1 hour' END,now()+interval '2 hours',3000,'published'
+      FROM generate_series(1,53) AS fixture(slot);
+      INSERT INTO puzivo.official_sessions (id,player_id,challenge_id,nonce_hash,started_at,expires_at)
+      VALUES ('${fixtureId(61)}','${sessions[0].id}','${fixtureId(51)}',repeat('a',64),now(),now()+interval '15 minutes'),
+             ('${fixtureId(62)}','${sessions[1].id}','${fixtureId(51)}',repeat('b',64),now(),now()+interval '15 minutes');
+      INSERT INTO puzivo.official_results (id,session_id,status,elapsed_ms,points,transposition_cost)
+      VALUES ('${fixtureId(71)}','${fixtureId(61)}','accepted',3400,882,4),
+             ('${fixtureId(72)}','${fixtureId(62)}','pending',NULL,NULL,NULL);
     `,
       encoding: "utf8",
     },
@@ -118,6 +134,85 @@ try {
   assert.equal(crossUser.status, 200);
   assert.deepEqual(await crossUser.json(), []);
 
+  const bootstrap = await fetch(new URL("/v1/bootstrap", gateway), {
+    headers: { "cf-ipcountry": "AZ", authorization: "Bearer discarded" },
+  });
+  assert.equal(bootstrap.status, 200);
+  const config = await bootstrap.json();
+  assert.equal(config.adCountry, null);
+  assert.deepEqual(config.supportedLocales, ["en"]);
+  assert.match(config.catalogVersion, /^[a-f0-9]{32}$/);
+
+  const geography = await fetch(new URL("/v1/countries", gateway));
+  assert.equal(geography.status, 200);
+  const countries = await geography.json();
+  assert.equal(countries.geoVersion, "m49-2026-12-04");
+  assert.equal(countries.items.length, 249);
+  assert.deepEqual(
+    countries.items.find(({ code }) => code === "AQ"),
+    { code: "AQ", region: null },
+  );
+
+  const firstOptions = { headers: { authorization: `Bearer ${first.bearer}` } };
+  const secondOptions = {
+    headers: { authorization: `Bearer ${second.bearer}` },
+  };
+  assert.equal((await fetch(new URL("/v1/challenges", gateway))).status, 401);
+  const challengeList = await fetch(
+    new URL("/v1/challenges", gateway),
+    firstOptions,
+  );
+  assert.equal(challengeList.status, 200);
+  const released = await challengeList.json();
+  assert.equal(released.items.length, 50);
+  assert.equal(released.items[0].id, fixtureId(51));
+  assert.equal(released.items[0].status, "completed");
+  const nextPage = new URL("/v1/challenges", gateway);
+  nextPage.searchParams.set("cursor", released.cursor);
+  const continued = await fetch(nextPage, firstOptions);
+  assert.equal(continued.status, 200);
+  const completeList = await continued.json();
+  assert.deepEqual(
+    completeList.items.map(({ id }) => id),
+    [fixtureId(1), fixtureId(52)],
+  );
+  assert.equal(completeList.cursor, null);
+  const attempted = await fetch(
+    new URL("/v1/challenges", gateway),
+    secondOptions,
+  );
+  assert.equal((await attempted.json()).items[0].status, "attempted");
+
+  const ownResult = new URL(`/v1/sessions/${fixtureId(61)}/result`, gateway);
+  const result = await fetch(ownResult, firstOptions);
+  assert.equal(result.status, 200);
+  assert.deepEqual(await result.json(), {
+    id: fixtureId(71),
+    status: "accepted",
+    elapsedMs: 3400,
+    points: 882,
+  });
+  assert.equal((await fetch(ownResult, secondOptions)).status, 404);
+  const waiting = await fetch(
+    new URL(`/v1/sessions/${fixtureId(62)}/result`, gateway),
+    secondOptions,
+  );
+  assert.deepEqual(await waiting.json(), {
+    id: fixtureId(72),
+    status: "pending",
+    elapsedMs: null,
+    points: null,
+  });
+  const protectedView = await fetch(
+    new URL(
+      `/puzivo_session_results_self?sessionId=eq.${fixtureId(61)}`,
+      restOrigin,
+    ),
+    secondOptions,
+  );
+  assert.equal(protectedView.status, 200);
+  assert.deepEqual(await protectedView.json(), []);
+
   const tampered = await fetch(new URL("/v1/profile", gateway), {
     headers: {
       authorization: `Bearer ${first.bearer.slice(0, first.bearer.lastIndexOf(".") + 1)}invalidsignature`,
@@ -125,7 +220,7 @@ try {
   });
   assert.equal(tampered.status, 401);
   console.log(
-    "Catalog, authenticated own-profile, cross-user denial and signature rejection passed with local Supabase Auth and PostgREST.",
+    "Bootstrap, countries, catalog, profile, challenge pagination and own-session results passed against local Supabase Auth and PostgREST. Cross-user and invalid-signature reads were denied.",
   );
 } finally {
   await new Promise((resolve) => server.close(resolve));

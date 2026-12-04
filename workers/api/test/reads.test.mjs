@@ -19,6 +19,15 @@ const available = Array.from({ length: 51 }, (_, index) => ({
   height: 1440,
   source_url: "https://unpublished.example.test/source",
 }));
+const startsAt = "2026-12-03T16:00:00.000Z";
+const endsAt = "2026-12-04T16:00:00Z";
+const challengePage = Array.from({ length: 51 }, (_, index) => ({
+  id: id(51 - index),
+  startsAt,
+  endsAt,
+  grid: "2x3",
+  status: "available",
+}));
 const calls = [];
 const fixtureExpiry = Math.floor(Date.now() / 1000) + 3600;
 let apiOrigin;
@@ -76,6 +85,54 @@ before(async () => {
         200,
         available.filter(({ id: value }) => value > afterId),
       );
+    }
+    if (url.pathname === "/rest/v1/puzivo_bootstrap_public") {
+      return send(response, 200, [
+        {
+          configVersion: 1,
+          catalogVersion: "b".repeat(32),
+          supportedLocales: fault === "invalid-locales" ? ["en", "en"] : ["en"],
+          adCountry: "AZ",
+        },
+      ]);
+    }
+    if (url.pathname === "/rest/v1/puzivo_countries_public") {
+      return send(response, 200, [
+        {
+          code: "AQ",
+          region: null,
+          countryCount: 2,
+          geoVersion: "m49-2026-12-04",
+        },
+        {
+          code: "AZ",
+          region: "ASIA",
+          countryCount: fault === "truncated-registry" ? 3 : 2,
+          geoVersion: fault === "mixed-registry" ? "other" : "m49-2026-12-04",
+        },
+      ]);
+    }
+    if (url.pathname === "/rest/v1/puzivo_challenges_self") {
+      if (fault === "unsorted-challenges")
+        return send(response, 200, challengePage.toReversed());
+      return send(
+        response,
+        200,
+        url.searchParams.has("or") ? challengePage.slice(50) : challengePage,
+      );
+    }
+    if (url.pathname === "/rest/v1/puzivo_session_results_self") {
+      const sessionId = url.searchParams.get("sessionId")?.slice(3);
+      if (fault === "empty-result") return send(response, 200, []);
+      return send(response, 200, [
+        {
+          sessionId: fault === "wrong-result" ? other : sessionId,
+          id: id(52),
+          status: fault === "pending-with-points" ? "pending" : "accepted",
+          elapsedMs: 2000,
+          points: 800,
+        },
+      ]);
     }
     if (url.pathname === "/auth/v1/user") {
       if (request.headers.authorization !== `Bearer ${token()}`) {
@@ -286,4 +343,116 @@ test("CORS preflight is scoped to the configured site and read methods", async (
     405,
   );
   assert.equal(calls.length, 0);
+});
+
+test("bootstrap and geography ignore authorization and supplied country hints", async () => {
+  const client = createPuzivoClient(`${apiOrigin}/v1`);
+  const headers = {
+    Authorization: "Bearer ignored",
+    "CF-IPCountry": "AZ",
+    "X-Player-Country": "US",
+  };
+  const bootstrap = await client.GET("/bootstrap", { headers });
+  assert.deepEqual(bootstrap.data, {
+    configVersion: 1,
+    catalogVersion: "b".repeat(32),
+    supportedLocales: ["en"],
+    adCountry: null,
+  });
+  assert.deepEqual((await client.GET("/countries", { headers })).data, {
+    items: [
+      { code: "AQ", region: null },
+      { code: "AZ", region: "ASIA" },
+    ],
+    geoVersion: "m49-2026-12-04",
+  });
+  assert.ok(
+    calls.every(
+      ({ headers: supplied }) =>
+        !supplied.authorization && !supplied["cf-ipcountry"],
+    ),
+  );
+});
+
+test("invalid bootstrap and mixed geography data fail closed", async () => {
+  for (const [path, scenario] of [
+    ["bootstrap", "invalid-locales"],
+    ["countries", "mixed-registry"],
+    ["countries", "truncated-registry"],
+  ]) {
+    fault = scenario;
+    assert.equal((await fetch(`${apiOrigin}/v1/${path}`)).status, 503);
+    assert.equal(
+      (await fetch(`${apiOrigin}/v1/${path}?country=AZ`)).status,
+      400,
+    );
+  }
+});
+
+test("challenge cursors preserve tie order and reject malformed requests before auth", async () => {
+  const auth = { Authorization: `Bearer ${token()}` };
+  for (const cursor of ["v1.bad", `v1.2026-02-31T16:00:00.000Z.${id(2)}`]) {
+    assert.equal(
+      (
+        await fetch(`${apiOrigin}/v1/challenges?cursor=${cursor}`, {
+          headers: auth,
+        })
+      ).status,
+      400,
+    );
+  }
+  assert.equal(calls.length, 0);
+  const client = createPuzivoClient(`${apiOrigin}/v1`);
+  const first = (await client.GET("/challenges", { headers: auth })).data;
+  assert.equal(first.items.length, 50);
+  assert.equal(first.cursor, `v1.${startsAt}.${id(2)}`);
+  const second = (
+    await client.GET("/challenges", {
+      headers: auth,
+      params: { query: { cursor: first.cursor } },
+    })
+  ).data;
+  assert.deepEqual(
+    second.items.map((row) => row.id),
+    [id(1)],
+  );
+  assert.equal(second.cursor, null);
+  assert.equal(
+    calls.at(-1).url.searchParams.get("or"),
+    `(startsAt.lt.${startsAt},and(startsAt.eq.${startsAt},id.lt.${id(2)}))`,
+  );
+  fault = "unsorted-challenges";
+  assert.equal(
+    (await client.GET("/challenges", { headers: auth })).response.status,
+    503,
+  );
+});
+
+test("official result rejects unwanted metrics and verifies the requested session", async () => {
+  const endpoint = `${apiOrigin}/v1/sessions/${id(1)}/result`;
+  const headers = { Authorization: `Bearer ${token()}` };
+  assert.equal((await fetch(endpoint)).status, 401);
+  assert.equal(
+    (await fetch(`${apiOrigin}/v1/sessions/not-an-id/result`, { headers }))
+      .status,
+    400,
+  );
+  assert.equal(calls.length, 0);
+  const response = await fetch(endpoint, { headers });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("cache-control"), "private, no-store");
+  assert.deepEqual(await response.json(), {
+    id: id(52),
+    status: "accepted",
+    elapsedMs: 2000,
+    points: 800,
+  });
+  for (const [scenario, status] of [
+    ["wrong-result", 503],
+    ["pending-with-points", 503],
+    ["empty-result", 404],
+  ]) {
+    fault = scenario;
+    assert.equal((await fetch(endpoint, { headers })).status, status);
+  }
 });

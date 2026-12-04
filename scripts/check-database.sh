@@ -66,7 +66,15 @@ for migration in supabase/migrations/*.sql; do
   schema_after="$(dump_schema puzivo_upgrade)"
   diff -u <(printf '%s\n' "$schema_before") <(printf '%s\n' "$schema_after")
   database -d puzivo_upgrade < "$migration"
+  if [[ "$migration" == supabase/migrations/20261204110000_catalog_and_profile_reads.sql ]]; then
+    database -d puzivo_upgrade <<'SQL'
+INSERT INTO puzivo.catalog_revisions (asset_id, version, sha256, width, height, source_url, license_key, credit)
+VALUES ('88888888-8888-4888-8888-888888888889', 1, repeat('a',64), 960, 1440, 'https://example.test/catalog', 'fixture', 'Upgrade fixture');
+SQL
+  fi
 done
+test "$(database -d puzivo_upgrade -c "SELECT state || ':' || width || ':' || height
+  FROM puzivo.catalog_revisions WHERE asset_id = '88888888-8888-4888-8888-888888888889'")" = 'draft:960:1440'
 test "$(database -d puzivo_upgrade -c "SELECT player_number || ':' || access_state
   FROM puzivo.profiles JOIN puzivo.installations ON profiles.id = installations.profile_id
   WHERE installations.id = '88888888-8888-4888-8888-888888888888'")" = '700:active'
@@ -77,4 +85,4 @@ done
 fresh_schema="$(dump_schema postgres)"
 upgrade_schema="$(dump_schema puzivo_upgrade)"
 diff -u <(printf '%s\n' "$fresh_schema") <(printf '%s\n' "$upgrade_schema")
-printf '%s\n' 'Fresh and upgrade schema match. Existing identity and installation were preserved.'
+printf '%s\n' 'Fresh and upgrade schema match. Existing identity, installation and catalog data were preserved.'

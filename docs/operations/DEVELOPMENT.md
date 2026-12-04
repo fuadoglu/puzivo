@@ -27,3 +27,5 @@ The web and Expo entry points start the same bundled photo puzzle. For web offli
 The API Worker implements `GET /v1/catalog` and `GET /v1/profile`. Its environment needs `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `CATALOG_CDN_URL` and the optional exact CORS `WEB_ORIGIN`. Configure those in the target runtime. Keep privileged keys out of the Worker and browsers. Build with `pnpm --filter @puzivo/api... build`.
 
 `bash scripts/check-read-integration.sh` runs an isolated HTTP smoke with disposable Supabase PostgreSQL, Auth and PostgREST. It uses loopback HTTP, synthetic guests and an ephemeral signing key. It removes the containers and network on exit.
+
+The Worker also implements public `GET /v1/bootstrap` and `GET /v1/countries`, and authenticated `GET /v1/challenges` and `GET /v1/sessions/{id}/result`. Use an active Supabase player profile for competition reads. Existing local game startup remains independent of these routes.

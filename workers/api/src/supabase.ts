@@ -93,3 +93,48 @@ export async function requestJson(url: URL, apiKey: string, token?: string) {
     reader.releaseLock();
   }
 }
+
+export async function authenticatePlayer(request: Request, env: Env) {
+  const token = request.headers
+    .get("authorization")
+    ?.match(/^Bearer ([\w.-]+)$/i)?.[1];
+  if (!token) return { kind: "unauthorized" } as const;
+  const claims = jwtClaims(token);
+  if (
+    !claims ||
+    typeof claims.sub !== "string" ||
+    !uuid.test(claims.sub) ||
+    claims.role !== "authenticated" ||
+    claims.aud !== "authenticated" ||
+    typeof claims.exp !== "number" ||
+    !Number.isSafeInteger(claims.exp) ||
+    claims.exp <= Date.now() / 1000 ||
+    typeof claims.is_anonymous !== "boolean"
+  )
+    return { kind: "unauthorized" } as const;
+
+  const config = supabaseConfig(env);
+  if (!config) return { kind: "unavailable" } as const;
+  if (claims.iss !== `${config.base}/auth/v1`)
+    return { kind: "unauthorized" } as const;
+
+  // Auth verifies the token signature. PostgREST validates the same token
+  // independently and applies row-level policies using its verified claims.
+  const identity = await requestJson(
+    new URL("/auth/v1/user", config.base),
+    config.key,
+    token,
+  );
+  if ([400, 401, 403, 404].includes(identity.status))
+    return { kind: "unauthorized" } as const;
+  if (identity.status !== 200) return { kind: "unavailable" } as const;
+  if (!record(identity.data) || identity.data.id !== claims.sub)
+    return { kind: "unauthorized" } as const;
+  return {
+    kind: "authenticated",
+    config,
+    token,
+    actor: claims.sub,
+    guest: claims.is_anonymous,
+  } as const;
+}

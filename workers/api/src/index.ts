@@ -1,7 +1,15 @@
 import type { components } from "@puzivo/api-client";
 import {
+  challengeCursor,
+  pageSize,
+  readBootstrap,
+  readChallenges,
+  readCountries,
+  readOfficialResult,
+} from "./discovery.js";
+import {
+  authenticatePlayer,
   type Env,
-  jwtClaims,
   origin,
   record,
   requestJson,
@@ -14,11 +22,18 @@ type Catalog = components["schemas"]["Catalog"];
 type CatalogItem = components["schemas"]["CatalogItem"];
 type Profile = components["schemas"]["Profile"];
 type ErrorBody = components["schemas"]["Error"];
-const pageSize = 50;
 const cursorPrefix = "v1.";
 
 function result(
-  body: Catalog | Profile | ErrorBody,
+  body:
+    | Catalog
+    | Profile
+    | ErrorBody
+    | components["schemas"][
+        | "Bootstrap"
+        | "CountryPage"
+        | "ChallengePage"
+        | "Result"],
   status: number,
   headers: Headers,
 ) {
@@ -145,7 +160,19 @@ export default {
       return error(401, "unauthorized", "A valid player session is required.");
     };
 
-    if (url.pathname !== "/v1/catalog" && url.pathname !== "/v1/profile") {
+    const sessionId = url.pathname.match(
+      /^\/v1\/sessions\/([^/]+)\/result$/,
+    )?.[1];
+    if (
+      !sessionId &&
+      ![
+        "/v1/catalog",
+        "/v1/profile",
+        "/v1/bootstrap",
+        "/v1/countries",
+        "/v1/challenges",
+      ].includes(url.pathname)
+    ) {
       return error(404, "not_found", "Route not found.");
     }
     if (request.method === "OPTIONS") {
@@ -195,58 +222,109 @@ export default {
         return catalog ? result(catalog, 200, headers) : unavailable();
       }
 
-      if (url.searchParams.size)
+      const publicRead =
+        url.pathname === "/v1/bootstrap" || url.pathname === "/v1/countries";
+      const discovery = url.pathname === "/v1/challenges";
+      if (!discovery && url.searchParams.size) {
         return error(
           400,
           "invalid_query",
-          "Profile requires no query parameters.",
+          "This route accepts no query parameters.",
         );
-      const token = request.headers
-        .get("authorization")
-        ?.match(/^Bearer ([\w.-]+)$/i)?.[1];
-      if (!token) return unauthorized();
-      const claims = jwtClaims(token);
+      }
+      if (sessionId && !uuid.test(sessionId)) {
+        return error(400, "invalid_session", "Use a valid session ID.");
+      }
+      const rawCursor = discovery ? url.searchParams.get("cursor") : null;
+      const after = rawCursor === null ? null : challengeCursor(rawCursor);
       if (
-        !claims ||
-        typeof claims.sub !== "string" ||
-        !uuid.test(claims.sub) ||
-        claims.role !== "authenticated" ||
-        claims.aud !== "authenticated" ||
-        typeof claims.exp !== "number" ||
-        !Number.isSafeInteger(claims.exp) ||
-        claims.exp <= Date.now() / 1000 ||
-        typeof claims.is_anonymous !== "boolean"
-      )
-        return unauthorized();
-      const config = supabaseConfig(env);
-      if (!config) return unavailable();
-      if (claims.iss !== `${config.base}/auth/v1`) return unauthorized();
+        discovery &&
+        ([...url.searchParams.keys()].some((key) => key !== "cursor") ||
+          url.searchParams.getAll("cursor").length > 1 ||
+          (rawCursor !== null && !after))
+      ) {
+        return error(
+          400,
+          "invalid_cursor",
+          "Use the cursor returned by the previous challenge page.",
+        );
+      }
 
-      // Supabase Auth verifies the signature. PostgREST receives the same token
-      // for its own validation and the security-invoker policy.
-      const identity = await requestJson(
-        new URL("/auth/v1/user", config.base),
-        config.key,
-        token,
-      );
-      if ([400, 401, 403, 404].includes(identity.status)) return unauthorized();
-      if (identity.status !== 200) return unavailable();
-      if (!record(identity.data) || identity.data.id !== claims.sub)
-        return unauthorized();
+      if (publicRead) {
+        const config = supabaseConfig(env);
+        if (!config) return unavailable();
+        const bootstrap = url.pathname === "/v1/bootstrap";
+        const upstream = new URL(
+          bootstrap
+            ? "/rest/v1/puzivo_bootstrap_public"
+            : "/rest/v1/puzivo_countries_public",
+          config.base,
+        );
+        if (!bootstrap) {
+          upstream.searchParams.set("order", "code.asc");
+          upstream.searchParams.set("limit", "250");
+        }
+        const { data, status } = await requestJson(upstream, config.key);
+        if (status !== 200) return unavailable();
+        const body = bootstrap ? readBootstrap(data) : readCountries(data);
+        return body ? result(body, 200, headers) : unavailable();
+      }
 
-      const upstream = new URL("/rest/v1/puzivo_profile_self", config.base);
-      upstream.searchParams.set(
-        "select",
-        "id,playerNumber,nickname,locale,rankingCountry,accountType",
+      const player = await authenticatePlayer(request, env);
+      if (player.kind === "unauthorized") return unauthorized();
+      if (player.kind === "unavailable") return unavailable();
+      const { config, token } = player;
+
+      const upstream = new URL(
+        discovery
+          ? "/rest/v1/puzivo_challenges_self"
+          : sessionId
+            ? "/rest/v1/puzivo_session_results_self"
+            : "/rest/v1/puzivo_profile_self",
+        config.base,
       );
-      upstream.searchParams.set("limit", "2");
+      if (discovery) {
+        upstream.searchParams.set("select", "id,startsAt,endsAt,grid,status");
+        upstream.searchParams.set("order", "startsAt.desc,id.desc");
+        upstream.searchParams.set("limit", String(pageSize + 1));
+        if (after) {
+          upstream.searchParams.set(
+            "or",
+            `(startsAt.lt.${after.startsAt},and(startsAt.eq.${after.startsAt},id.lt.${after.id}))`,
+          );
+        }
+      } else {
+        upstream.searchParams.set("limit", "2");
+        if (sessionId) {
+          upstream.searchParams.set(
+            "select",
+            "sessionId,id,status,elapsedMs,points",
+          );
+          upstream.searchParams.set("sessionId", `eq.${sessionId}`);
+        } else {
+          upstream.searchParams.set(
+            "select",
+            "id,playerNumber,nickname,locale,rankingCountry,accountType",
+          );
+        }
+      }
+
       const { data, status } = await requestJson(upstream, config.key, token);
       if (status === 401 || status === 403) return unauthorized();
       if (status !== 200) return unavailable();
-      if (Array.isArray(data) && data.length === 0)
-        return error(404, "not_found", "Profile unavailable.");
-      const profile = readProfile(data, claims.sub, claims.is_anonymous);
-      return profile ? result(profile, 200, headers) : unavailable();
+      if (!discovery && Array.isArray(data) && data.length === 0) {
+        return error(
+          404,
+          "not_found",
+          sessionId ? "Result unavailable." : "Profile unavailable.",
+        );
+      }
+      const body = discovery
+        ? readChallenges(data, after)
+        : sessionId
+          ? readOfficialResult(data, sessionId)
+          : readProfile(data, player.actor, player.guest);
+      return body ? result(body, 200, headers) : unavailable();
     } catch {
       return unavailable();
     }
