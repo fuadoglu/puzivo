@@ -1,21 +1,237 @@
-export function validateFoundation(read,exists){
- const errors=[];
- const req=JSON.parse(read("specs/requirements.json")).requirements;
- const task=JSON.parse(read("tasks/registry.json")).tasks;
- const tests=JSON.parse(read("quality/acceptance-tests.json")).tests;
- const gates=JSON.parse(read("quality/gates.json")).gates;
- const api=JSON.parse(read("contracts/openapi.json"));
- function index(items,label){const m=new Map();for(const x of items){if(!x.id||m.has(x.id))errors.push(`duplicate/missing ${label} ${x.id}`);m.set(x.id,x);}return m;}
- const R=index(req,"requirement"),T=index(task,"task"),A=index(tests,"test"),G=index(gates,"gate");
- const statuses=new Set(["NOT_STARTED","IN_PROGRESS","BLOCKED","NOT_VERIFIED","VERIFIED"]);
- function evidence(x){if(!statuses.has(x.status))errors.push(`bad status ${x.id}`);if(x.status==="VERIFIED"&&(!x.evidence?.length||x.evidence.some(p=>typeof p!=="string"||!exists(p))))errors.push(`missing evidence ${x.id}`);}
- for(const r of req){if(!r.shall||!r.acceptance||!exists(r.spec))errors.push(`incomplete requirement ${r.id}`);if(!T.get(r.task)?.requirements.includes(r.id)||A.get(r.test)?.requirement!==r.id||!T.get(r.task)?.acceptanceTests.includes(r.test))errors.push(`broken trace ${r.id}`);if(r.status==="VERIFIED"&&(T.get(r.task)?.status!=="VERIFIED"||A.get(r.test)?.status!=="VERIFIED"))errors.push(`unverified trace ${r.id}`);}
- for(const t of task){evidence(t);if(!t.requirements.length||!t.acceptanceTests.length||!exists(t.spec))errors.push(`incomplete task ${t.id}`);for(const r of t.requirements)if(R.get(r)?.task!==t.id)errors.push(`bad task requirement ${t.id}:${r}`);for(const a of t.acceptanceTests)if(!A.has(a)||!t.requirements.includes(A.get(a).requirement))errors.push(`bad task test ${t.id}:${a}`);for(const d of t.dependsOn){if(!T.has(d)||d===t.id)errors.push(`invalid dependency ${t.id}:${d}`);if(t.status==="VERIFIED"&&T.get(d)?.status!=="VERIFIED")errors.push(`dependency not verified ${t.id}:${d}`);}if(t.status==="VERIFIED"&&t.acceptanceTests.some(a=>A.get(a)?.status!=="VERIFIED"))errors.push(`acceptance not verified ${t.id}`);}
- for(const a of tests){evidence(a);if(R.get(a.requirement)?.test!==a.id||!a.criteria)errors.push(`orphan test ${a.id}`);}
- const state=new Map();function visit(id){if(state.get(id)===1){errors.push(`cycle at ${id}`);return;}if(state.get(id)===2||!T.has(id))return;state.set(id,1);for(const d of T.get(id).dependsOn)visit(d);state.set(id,2);}for(const t of task)visit(t.id);
- for(const g of gates){evidence(g);if(!g.criteria?.length)errors.push(`empty gate ${g.id}`);for(const p of g.phases){const ts=task.filter(t=>t.phase===p);if(!ts.length)errors.push(`unknown gate phase ${p}`);if(g.status==="VERIFIED"&&ts.some(t=>t.status!=="VERIFIED"))errors.push(`gate dependency ${g.id}:${p}`);}}
- if(G.size!==9)errors.push("expected nine gates");
- const operations=new Set();for(const [path,methods] of Object.entries(api.paths)){for(const [method,o] of Object.entries(methods)){if(!o.operationId||operations.has(o.operationId))errors.push(`duplicate operation ${path}:${method}`);operations.add(o.operationId);if(!o.responses?.["200"])errors.push(`missing success response ${o.operationId}`);}}
- function refs(x){if(!x||typeof x!=="object")return;if(x.$ref){let v=api;for(const k of x.$ref.replace(/^#\//,"").split("/"))v=v?.[k.replace(/~1/g,"/").replace(/~0/g,"~")];if(v===undefined)errors.push(`unresolved ref ${x.$ref}`);}for(const v of Object.values(x))refs(v);}refs(api);
- return {errors,requirements:R.size,tasks:T.size,tests:A.size,gates:G.size,operations:operations.size};
+const taskStatuses = new Set(['NOT_STARTED', 'IN_PROGRESS', 'BLOCKED', 'VERIFIED']);
+const checkStatuses = new Set(['NOT_VERIFIED', 'BLOCKED', 'VERIFIED']);
+const methods = new Set(['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace']);
+const evidencePath = /^reports\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.json$/;
+const checkId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function index(items, label, errors) {
+  const entries = new Map();
+  for (const item of items) {
+    if (!item.id || entries.has(item.id)) errors.push(`duplicate/missing ${label} ${item.id}`);
+    entries.set(item.id, item);
+  }
+  return entries;
+}
+
+function validateGraph(entries, edge, label, errors) {
+  const active = new Set();
+  const done = new Set();
+
+  function visit(id) {
+    if (active.has(id)) {
+      errors.push(`cycle at ${id}`);
+      return;
+    }
+    if (done.has(id) || !entries.has(id)) return;
+    active.add(id);
+    const dependencies = entries.get(id)[edge];
+    if (!Array.isArray(dependencies) || new Set(dependencies).size !== dependencies.length) {
+      errors.push(`invalid ${label} list ${id}`);
+    } else {
+      for (const dependency of dependencies) {
+        if (!entries.has(dependency)) errors.push(`invalid ${label} ${id}:${dependency}`);
+        visit(dependency);
+      }
+    }
+    active.delete(id);
+    done.add(id);
+  }
+
+  for (const id of entries.keys()) visit(id);
+}
+
+function createEvidenceValidator(read, exists, subjects, errors) {
+  const cache = new Map();
+
+  function readEvidence(path) {
+    if (cache.has(path)) return cache.get(path);
+    let report;
+    try {
+      report = JSON.parse(read(path));
+    } catch {
+      errors.push(`unreadable evidence ${path}`);
+      cache.set(path, []);
+      return [];
+    }
+    const checks = report?.checks;
+    if (report?.version !== 1 || !/^[a-f0-9]{40}$/.test(report.revision) ||
+        !/[^0\s]/.test(report.revision) || !report.environment?.trim?.() ||
+        !Array.isArray(checks) || !checks.length) {
+      errors.push(`invalid evidence report ${path}`);
+      cache.set(path, []);
+      return [];
+    }
+    const valid = [];
+    const ids = new Set();
+    for (const check of checks) {
+      const id = check?.id;
+      if (typeof id !== 'string' || !checkId.test(id) || ids.has(id) ||
+          !check.command?.trim?.() || !check.result?.trim?.() ||
+          !Array.isArray(check.subjects) || !check.subjects.length ||
+          new Set(check.subjects).size !== check.subjects.length ||
+          check.subjects.some(subject => !subjects.has(subject)) ||
+          !['PASS', 'FAIL', 'BLOCKED', 'NOT_VERIFIED'].includes(check.outcome) ||
+          (check.outcome === 'PASS' ? check.exitCode !== 0
+            : check.outcome === 'FAIL' ? !Number.isInteger(check.exitCode) || check.exitCode <= 0
+              : check.exitCode !== null)) {
+        errors.push(`invalid evidence check ${path}:${id}`);
+        continue;
+      }
+      ids.add(id);
+      valid.push(check);
+    }
+    cache.set(path, valid);
+    return valid;
+  }
+
+  return function validateEvidence(item, statuses, namedChecksRequired = false) {
+    if (!statuses.has(item.status)) errors.push(`bad status ${item.id}`);
+    const required = item.requiredChecks ?? [];
+    const validRequired = Array.isArray(required) && new Set(required).size === required.length &&
+      required.every(id => typeof id === 'string' && checkId.test(id));
+    if (!validRequired || (namedChecksRequired && !required.length)) {
+      errors.push(`invalid required checks ${item.id}`);
+    }
+    if (!Array.isArray(item.evidence) || new Set(item.evidence).size !== item.evidence.length) {
+      errors.push(`invalid evidence list ${item.id}`);
+      return;
+    }
+    const matching = [];
+    for (const path of item.evidence) {
+      if (typeof path !== 'string' || !evidencePath.test(path) || !exists(path)) {
+        errors.push(`invalid evidence path ${item.id}:${path}`);
+        continue;
+      }
+      const scoped = readEvidence(path).filter(check => check.subjects.includes(item.id));
+      if (!scoped.length) errors.push(`evidence scope mismatch ${item.id}:${path}`);
+      matching.push(...scoped);
+    }
+    if (item.status !== 'VERIFIED') return;
+    const passed = new Set(matching.filter(check => check.outcome === 'PASS').map(check => check.id));
+    if (!passed.size) errors.push(`missing evidence ${item.id}`);
+    if (validRequired) {
+      for (const id of required) {
+        if (!passed.has(id) || matching.some(check => check.id === id && check.outcome !== 'PASS')) {
+          errors.push(`required check not passed ${item.id}:${id}`);
+        }
+      }
+    }
+  };
+}
+
+function validateApi(api, requirements, errors) {
+  const operations = new Set();
+  for (const [path, item] of Object.entries(api.paths)) {
+    for (const [method, operation] of Object.entries(item)) {
+      if (!methods.has(method)) continue;
+      const id = operation.operationId;
+      if (!id || operations.has(id)) errors.push(`duplicate/missing operation ${path}:${method}`);
+      operations.add(id);
+      const trace = operation['x-requirements'];
+      if (!Array.isArray(trace) || !trace.length || new Set(trace).size !== trace.length ||
+          trace.some(requirement => !requirements.has(requirement))) {
+        errors.push(`invalid operation requirements ${id}`);
+      }
+      if (!Object.keys(operation.responses ?? {}).some(code => /^2\d\d$/.test(code))) {
+        errors.push(`missing success response ${id}`);
+      }
+      const parameters = [...(item.parameters ?? []), ...(operation.parameters ?? [])];
+      for (const [, name] of path.matchAll(/\{([^}]+)\}/g)) {
+        if (!parameters.some(p => p.in === 'path' && p.name === name && p.required)) {
+          errors.push(`missing path parameter ${id}:${name}`);
+        }
+      }
+      if (['post', 'put', 'patch', 'delete'].includes(method) &&
+          !parameters.some(p => p.in === 'header' && p.name === 'Idempotency-Key' && p.required)) {
+        errors.push(`missing idempotency key ${id}`);
+      }
+    }
+  }
+
+  function verifyRefs(node) {
+    if (!node || typeof node !== 'object') return;
+    if (Object.hasOwn(node, '$ref')) {
+      const ref = node.$ref;
+      const segments = typeof ref === 'string' && ref.startsWith('#/') ? ref.slice(2).split('/') : [];
+      const target = segments.reduce((value, segment) => {
+        const key = segment.replace(/~1/g, '/').replace(/~0/g, '~');
+        return value && Object.hasOwn(value, key) ? value[key] : undefined;
+      }, api);
+      if (!segments.length || target === undefined) errors.push(`unresolved ref ${ref}`);
+    }
+    for (const value of Object.values(node)) verifyRefs(value);
+  }
+  verifyRefs(api);
+  return operations.size;
+}
+
+export function validateFoundation(read, exists) {
+  const errors = [];
+  const requirements = index(JSON.parse(read('specs/requirements.json')).requirements, 'requirement', errors);
+  const tasks = index(JSON.parse(read('tasks/registry.json')).tasks, 'task', errors);
+  const tests = index(JSON.parse(read('quality/acceptance-tests.json')).tests, 'test', errors);
+  const gates = index(JSON.parse(read('quality/gates.json')).gates, 'gate', errors);
+  const evidence = createEvidenceValidator(read, exists, new Set([...tasks.keys(), ...tests.keys(), ...gates.keys()]), errors);
+
+  validateGraph(tasks, 'dependsOn', 'dependency', errors);
+  validateGraph(gates, 'dependsOn', 'gate prerequisite', errors);
+
+  for (const r of requirements.values()) {
+    if (!taskStatuses.has(r.status)) errors.push(`bad status ${r.id}`);
+    if (!r.shall || !r.acceptance || !exists(r.spec)) errors.push(`incomplete requirement ${r.id}`);
+    const t = tasks.get(r.task);
+    const a = tests.get(r.test);
+    if (!t?.requirements?.includes(r.id) || !t.acceptanceTests?.includes(r.test) || a?.requirement !== r.id) {
+      errors.push(`broken trace ${r.id}`);
+    }
+    if (r.status === 'VERIFIED' && (t?.status !== 'VERIFIED' || a?.status !== 'VERIFIED')) {
+      errors.push(`unverified trace ${r.id}`);
+    }
+  }
+  for (const t of tasks.values()) {
+    evidence(t, taskStatuses);
+    if (!t.requirements?.length || !t.acceptanceTests?.length || !exists(t.spec)) errors.push(`incomplete task ${t.id}`);
+    for (const r of t.requirements ?? []) {
+      if (requirements.get(r)?.task !== t.id) errors.push(`bad task requirement ${t.id}:${r}`);
+    }
+    for (const a of t.acceptanceTests ?? []) {
+      if (!tests.has(a) || !t.requirements?.includes(tests.get(a).requirement)) errors.push(`bad task test ${t.id}:${a}`);
+      if (t.status === 'VERIFIED' && tests.get(a)?.status !== 'VERIFIED') errors.push(`acceptance not verified ${t.id}:${a}`);
+    }
+    for (const dependency of t.dependsOn ?? []) {
+      if (t.status === 'VERIFIED' && tasks.get(dependency)?.status !== 'VERIFIED') {
+        errors.push(`dependency not verified ${t.id}:${dependency}`);
+      }
+    }
+    for (const gate of t.requiredGates ?? []) {
+      if (!gates.has(gate) || (t.status === 'VERIFIED' && gates.get(gate).status !== 'VERIFIED')) {
+        errors.push(`required gate not verified ${t.id}:${gate}`);
+      }
+    }
+  }
+  for (const a of tests.values()) {
+    evidence(a, checkStatuses);
+    if (requirements.get(a.requirement)?.test !== a.id || !a.criteria) errors.push(`orphan test ${a.id}`);
+  }
+
+  const expectedGates = Array.from({ length: 9 }, (_, i) => `G${i}`);
+  if (gates.size !== expectedGates.length || expectedGates.some(id => !gates.has(id))) errors.push('expected G0 through G8');
+  for (const g of gates.values()) {
+    evidence(g, checkStatuses, true);
+    if (!g.criteria?.length) errors.push(`empty gate ${g.id}`);
+    for (const d of g.dependsOn ?? []) {
+      if (g.status === 'VERIFIED' && gates.get(d)?.status !== 'VERIFIED') errors.push(`gate prerequisite not verified ${g.id}:${d}`);
+    }
+    for (const phase of g.phases ?? []) {
+      const phaseTasks = [...tasks.values()].filter(t => t.phase === phase);
+      if (!phaseTasks.length) errors.push(`unknown gate phase ${phase}`);
+      const requiredTasks = phaseTasks.filter(t => g.id !== 'G8' || t.id !== 'P15-002');
+      if (g.status === 'VERIFIED' && requiredTasks.some(t => t.status !== 'VERIFIED')) {
+        errors.push(`gate dependency ${g.id}:${phase}`);
+      }
+    }
+  }
+
+  const operations = validateApi(JSON.parse(read('contracts/openapi.json')), requirements, errors);
+  return { errors, requirements: requirements.size, tasks: tasks.size, tests: tests.size, gates: gates.size, operations };
 }

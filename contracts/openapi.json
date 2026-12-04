@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PUZIVO API",
-    "version": "0.3.0",
-    "description": "Expanded pre-implementation contract. Role/MFA and membership are server-enforced. Not deployed. P06 must validate OpenAPI, pagination and request schemas against implemented handlers, add missing fields/endpoints through ADR and generate clients."
+    "version": "0.4.0",
+    "description": "Pre-implementation contract. Server handlers enforce trusted context, authorization, membership and MFA. P06 must validate handlers, generated clients and negative cases."
   },
   "servers": [
     {
@@ -815,93 +815,62 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "puzzleId",
+            "in": "query",
+            "description": "Private puzzle context bound to the requested immutable media variant.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "Short-lived asset access",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Access"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
             }
           },
           "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/BadRequest"
           },
           "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Unauthenticated"
           },
           "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/NotFound"
           },
           "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Conflict"
           },
           "429": {
-            "description": "Rate limited",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/RateLimited"
           },
           "503": {
-            "description": "Unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Unavailable"
           }
         },
         "x-requirements": [
           "PUZ-PRIVATE-002"
-        ]
+        ],
+        "description": "Require puzzle context for private play. Verify the immutable media relation, server-side owner or grant/membership, moderation, block, revocation, expiry and audience policy on every issuance. Rejected and missing resources return the same generic response."
       }
     },
     "/challenges/{id}/start": {
@@ -1148,15 +1117,50 @@
     "/rankings": {
       "get": {
         "operationId": "getRankings",
-        "summary": "get Rankings",
-        "tags": [
-          "Player"
+        "summary": "Get rankings",
+        "description": "Geographic official rankings. Unknown ranking country affects world results only. Cursor binds scope, period, challenge, ordering and snapshot.",
+        "x-requirements": [
+          "PUZ-RANK-003",
+          "PUZ-ID-003"
         ],
-        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeographicRankPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
         "parameters": [
           {
             "name": "scope",
             "in": "query",
+            "description": "Geographic scope.",
             "required": true,
             "schema": {
               "type": "string",
@@ -1168,17 +1172,54 @@
             }
           },
           {
+            "name": "country",
+            "in": "query",
+            "description": "Required for country scope and rejected for other scopes. Uses the board country registry.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "description": "Required for region scope and rejected for other scopes. Uses the board regional mapping version.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}[A-Z0-9-]{0,14}$"
+            }
+          },
+          {
             "name": "period",
             "in": "query",
+            "description": "Frozen UTC board period.",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
                 "day",
                 "week",
-                "month",
-                "all"
+                "month"
               ]
+            }
+          },
+          {
+            "name": "periodStart",
+            "in": "query",
+            "description": "Canonical UTC start date of the requested period.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "challengeId",
+            "in": "query",
+            "description": "Required for daily rankings. Selects the official challenge. Rejected for aggregate periods.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
             }
           },
           {
@@ -1191,91 +1232,7 @@
             }
           }
         ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RankPage"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Rate limited",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "x-requirements": [
-          "PUZ-RANK-003"
-        ]
+        "security": []
       }
     },
     "/leagues": {
@@ -1856,10 +1813,53 @@
     "/private-puzzles": {
       "post": {
         "operationId": "createPrivatePuzzle",
-        "summary": "create Private Puzzle",
-        "tags": [
-          "Player"
+        "summary": "Create private puzzle",
+        "description": "Require explicit sharing consent, an eligible authenticated owner, scoped upload ownership and audience policy. For a league puzzle, require authority to publish to that league. Publish playable metadata only after moderation and sanitization.",
+        "x-requirements": [
+          "PUZ-PRIVATE-002",
+          "PUZ-PRIVATE-003"
         ],
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivatePuzzleState"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -1881,101 +1881,63 @@
               }
             }
           }
-        },
+        }
+      }
+    },
+    "/ads/decision": {
+      "post": {
+        "operationId": "decideAd",
+        "summary": "Decide ad",
+        "description": "Derive placement and consent from authoritative server state and country from trusted edge metadata. Atomically select a single delivery channel for an opportunity. Reserve direct spend within daily and lifetime budgets. Issue a native network permit only on an eligible native no-direct path; the native SDK must independently verify current consent before initialization or request. A 204 closes the opportunity and grants no fallback.",
+        "x-requirements": [
+          "PUZ-ADS-001",
+          "PUZ-ADS-003",
+          "PUZ-ADS-004"
+        ],
         "responses": {
           "200": {
             "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Ack"
+                  "$ref": "#/components/schemas/AdDecision"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
           },
           "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/BadRequest"
           },
           "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Unauthenticated"
           },
           "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/NotFound"
           },
           "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Conflict"
           },
           "429": {
-            "description": "Rate limited",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/RateLimited"
           },
           "503": {
-            "description": "Unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Unavailable"
+          },
+          "204": {
+            "description": "No channel authorized. Continue play."
           }
         },
-        "x-requirements": [
-          "PUZ-PRIVATE-002"
-        ]
-      }
-    },
-    "/ads/decision": {
-      "post": {
-        "operationId": "decideAd",
-        "summary": "decide Ad",
-        "tags": [
-          "Player"
-        ],
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -1997,106 +1959,60 @@
               }
             }
           }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdDecision"
-                }
-              }
-            }
-          },
-          "204": {
-            "description": "No eligible content"
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Rate limited",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "x-requirements": [
-          "PUZ-ADS-001",
-          "PUZ-ADS-003"
-        ],
-        "description": "Server checks trusted country, server-observed session/opportunity, approved age/consent policy and global cap. Client consent/placement are not sufficient authorization. 204 means no direct ad."
+        }
       }
     },
     "/ads/events": {
       "post": {
         "operationId": "recordAdEvent",
-        "summary": "record Ad Event",
-        "tags": [
-          "Player"
+        "summary": "Record ad event",
+        "description": "Match actor, session, decision token, channel and event ordering. Viewability is an untrusted measurement. Validate fraud, consent, expiry and the frozen billing metric before settlement. Deduplicate by decision, event class and event ID. Native lifecycle signals never bill a direct campaign.",
+        "x-requirements": [
+          "PUZ-ADS-003",
+          "PUZ-ADS-004",
+          "PUZ-ADS-005"
         ],
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdEventReceipt"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -2118,93 +2034,7 @@
               }
             }
           }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Ack"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Rate limited",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "x-requirements": [
-          "PUZ-ADS-003",
-          "PUZ-ADS-005"
-        ]
+        }
       }
     },
     "/reports": {
@@ -2327,10 +2157,52 @@
     "/account/delete": {
       "post": {
         "operationId": "deleteAccount",
-        "summary": "delete Account",
-        "tags": [
-          "Player"
+        "summary": "Delete account",
+        "description": "Accept an authenticated deletion request. Require fresh provider-bound reauthentication when policy applies. Submit a client-generated request ID and opaque receipt, retained securely by the client for status if the response is lost. Persist only the receipt hash. Persist one request and revoke sessions, private grants and invites before acknowledging; a durable job completes purge and lawful retention.",
+        "x-requirements": [
+          "PUZ-ID-004"
         ],
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountDeletionStatus"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -2343,91 +2215,16 @@
             }
           }
         ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Ack"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Rate limited",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountDeletionRequest"
               }
             }
           }
-        },
-        "x-requirements": [
-          "PUZ-ID-004"
-        ]
+        }
       }
     },
     "/admin/campaigns": {
@@ -3302,13 +3099,52 @@
     "/account/export": {
       "post": {
         "operationId": "requestExport",
-        "summary": "request Export",
-        "tags": [
-          "Player"
-        ],
+        "summary": "Request export",
+        "description": "Queue one authenticated owner export under a short retention policy. Require fresh reauthentication where policy applies.",
         "x-requirements": [
           "PUZ-ID-004"
         ],
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Export"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -3321,84 +3157,12 @@
             }
           }
         ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Export"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReauthenticatedRequest"
               }
             }
           }
@@ -3408,13 +3172,52 @@
     "/account/exports/{id}": {
       "get": {
         "operationId": "getExport",
-        "summary": "get Export",
-        "tags": [
-          "Player"
-        ],
+        "summary": "Get export",
+        "description": "Return export state to its authenticated owner. Mint a short-lived download URL only while a ready artifact is authorized. Never expose owner identifiers or a storage key.",
         "x-requirements": [
           "PUZ-ID-004"
         ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Export"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
         "parameters": [
           {
             "name": "id",
@@ -3425,89 +3228,7 @@
               "format": "uuid"
             }
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Export"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
+        ]
       }
     },
     "/countries": {
@@ -5155,76 +4876,89 @@
             }
           },
           "400": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/BadRequest"
           },
           "401": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Unauthenticated"
           },
           "403": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/NotFound"
           },
           "409": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Conflict"
           },
           "429": {
-            "description": "Request failed",
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "description": "Owner revokes access and schedules purge, invalidating invitations and authenticated grants immediately. Previously issued URLs expire within their configured short TTL."
+      },
+      "get": {
+        "operationId": "getPrivatePuzzle",
+        "summary": "Get private puzzle",
+        "description": "Return frozen metadata only to an authorized player after an active puzzle grant or league membership, block, moderation and expiry checks. Media access is separately authorized.",
+        "x-requirements": [
+          "PUZ-PRIVATE-002",
+          "PUZ-PRIVATE-003"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Error"
+                  "$ref": "#/components/schemas/PrivatePuzzlePlay"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
           "503": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
             }
           }
-        }
+        ]
       }
     },
     "/media/{id}": {
@@ -6511,90 +6245,84 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Inclusive UTC start date.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "description": "Exclusive UTC end date.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "One aggregate page in JSON or CSV",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MetricPage"
+                  "$ref": "#/components/schemas/CampaignReport"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
           },
           "400": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/BadRequest"
           },
           "401": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Unauthenticated"
           },
           "403": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/NotFound"
           },
           "409": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Conflict"
           },
           "429": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/RateLimited"
           },
           "503": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Unavailable"
           }
-        }
+        },
+        "description": "Authorized campaign aggregates by UTC day, country and creative. Return currency and exact thousandths of a minor unit. Suppress small cohorts using the privacy policy; never expose per-player records."
       }
     },
     "/admin/flags/{flag}": {
@@ -6816,6 +6544,824 @@
           }
         }
       }
+    },
+    "/rankings/near-me": {
+      "get": {
+        "operationId": "getRankingsNearMe",
+        "summary": "Get rankings near me",
+        "description": "Use the authenticated profile. Return a null player and empty neighbors when the profile has no accepted result in the board. Never return private league results.",
+        "x-requirements": [
+          "PUZ-RANK-003",
+          "PUZ-ID-003"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NearMeRankPage"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "description": "Geographic scope.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "world",
+                "country",
+                "region"
+              ]
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "description": "Required for country scope and rejected for other scopes. Uses the board country registry.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "description": "Required for region scope and rejected for other scopes. Uses the board regional mapping version.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}[A-Z0-9-]{0,14}$"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "description": "Frozen UTC board period.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "day",
+                "week",
+                "month"
+              ]
+            }
+          },
+          {
+            "name": "periodStart",
+            "in": "query",
+            "description": "Canonical UTC start date of the requested period.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "challengeId",
+            "in": "query",
+            "description": "Required for daily rankings. Selects the official challenge. Rejected for aggregate periods.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/account/deletions/{id}": {
+      "get": {
+        "operationId": "getAccountDeletion",
+        "summary": "Get account deletion",
+        "description": "Return minimal status for the matching deletion receipt and request ID. Unknown, expired or mismatched receipts receive the same generic response. Store only a receipt hash and redact the header from telemetry.",
+        "x-requirements": [
+          "PUZ-ID-004"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountDeletionStatus"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "deletionReceipt": []
+          }
+        ]
+      }
+    },
+    "/private-puzzles/{id}/status": {
+      "get": {
+        "operationId": "getPrivatePuzzleStatus",
+        "summary": "Get private puzzle status",
+        "description": "Owner-only processing and moderation state. Private records are otherwise indistinguishable from absent records.",
+        "x-requirements": [
+          "PUZ-PRIVATE-002",
+          "PUZ-PRIVATE-003"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivatePuzzleState"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/private-puzzles/{id}/invites": {
+      "post": {
+        "operationId": "createPrivatePuzzleInvite",
+        "summary": "Create private puzzle invite",
+        "description": "Puzzle owner creates a scoped standalone invitation after moderation. Issue an opaque token once, store its hash, and cap expiry at the puzzle expiry. Use league invitations for league-wide membership.",
+        "x-requirements": [
+          "PUZ-PRIVATE-002",
+          "PUZ-PRIVATE-003"
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invite"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/private-puzzles/invites/redeem": {
+      "post": {
+        "operationId": "redeemPrivatePuzzleInvite",
+        "summary": "Redeem private puzzle invite",
+        "description": "Authenticate the player. Verify scope, block, audience, expiry and available uses, then atomically create or reuse a puzzle grant. A retry by the same grantee does not consume another use. Token is not media authorization. A revoked recipient grant cannot be revived by replaying an invite.",
+        "x-requirements": [
+          "PUZ-PRIVATE-002",
+          "PUZ-PRIVATE-003"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareGrant"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteRedeem"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/private-puzzles/{id}/invites/{inviteId}": {
+      "delete": {
+        "operationId": "revokePrivatePuzzleInvite",
+        "summary": "Revoke private puzzle invite",
+        "description": "Owner revokes new redemption. Existing grants remain until revoked or expired.",
+        "x-requirements": [
+          "PUZ-PRIVATE-002",
+          "PUZ-PRIVATE-003"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "inviteId",
+            "in": "path",
+            "description": "Identifier of the scoped invite.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
+      }
+    },
+    "/private-puzzles/{id}/grants/{grantId}": {
+      "delete": {
+        "operationId": "revokePrivatePuzzleGrant",
+        "summary": "Revoke private puzzle grant",
+        "description": "Owner revokes the recipient’s standalone puzzle access and prevents future redemption by that recipient. This does not revoke the invitation for other recipients.",
+        "x-requirements": [
+          "PUZ-PRIVATE-002",
+          "PUZ-PRIVATE-003"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "grantId",
+            "in": "path",
+            "description": "Identifier of the scoped player grant.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
+      }
+    },
+    "/ads/opportunities": {
+      "post": {
+        "operationId": "createAdOpportunity",
+        "summary": "Create ad opportunity",
+        "description": "Request an explicit transition opportunity. The server confirms the qualifying completion, session, first-session exemption, policy and caps. Reuse the same server opportunity for a retried transition. Return no fill when eligibility cannot be established.",
+        "x-requirements": [
+          "PUZ-ADS-001",
+          "PUZ-ADS-003",
+          "PUZ-ADS-004"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdOpportunity"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          },
+          "204": {
+            "description": "Transition continues without an ad."
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdOpportunityRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ads/decisions/{id}/claim": {
+      "post": {
+        "operationId": "claimAdDecision",
+        "summary": "Claim ad decision",
+        "description": "Require the actor/session-bound token, recheck expiry, consent and pause state, and atomically grant one display claim. Clients durably consume the opportunity before display and never redisplay after an ambiguous failure. Only a direct claim emits a server-side served record.",
+        "x-requirements": [
+          "PUZ-ADS-001",
+          "PUZ-ADS-003",
+          "PUZ-ADS-004"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdDecisionClaim"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/campaigns/{id}/creatives": {
+      "post": {
+        "operationId": "createCampaignCreative",
+        "summary": "Create campaign creative",
+        "description": "Ad manager with MFA creates an immutable revision from approved ad-scope media. Validate HTTPS destinations against the allowlist; publishing is subject to campaign approval.",
+        "x-requirements": [
+          "PUZ-ADS-002",
+          "PUZ-ADS-003",
+          "PUZ-ADMIN-001"
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreativeRevisionResult"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreativeRevision"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -6824,6 +7370,12 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "JWT"
+      },
+      "deletionReceipt": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Deletion-Receipt",
+        "description": "Short-lived opaque receipt scoped to one deletion request. Redact it from all logs."
       }
     },
     "schemas": {
@@ -7517,12 +8069,17 @@
                 "type": "null"
               }
             ]
+          },
+          "shareConsent": {
+            "type": "boolean",
+            "const": true
           }
         },
         "required": [
           "assetId",
           "grid",
-          "leagueId"
+          "leagueId",
+          "shareConsent"
         ]
       },
       "AdRequest": {
@@ -7533,106 +8090,163 @@
             "type": "string",
             "format": "uuid"
           },
-          "placement": {
-            "type": "string",
-            "enum": [
-              "next_level",
-              "sponsored_collection"
-            ]
-          },
           "locale": {
             "type": "string",
             "minLength": 1,
             "maxLength": 35
-          },
-          "consent": {
-            "type": "string",
-            "enum": [
-              "allowed",
-              "denied",
-              "unknown"
-            ]
           }
         },
         "required": [
           "opportunityId",
-          "placement",
-          "locale",
-          "consent"
+          "locale"
         ]
       },
       "AdDecision": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "decisionId": {
-            "type": "string",
-            "format": "uuid"
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/DirectAdDecision"
           },
-          "creativeUrl": {
-            "type": "string",
-            "format": "uri"
-          },
-          "destinationUrl": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uri"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "token": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 2048
-          },
-          "expiresAt": {
-            "type": "string",
-            "format": "date-time"
+          {
+            "$ref": "#/components/schemas/NativeAdDecision"
           }
-        },
-        "required": [
-          "decisionId",
-          "creativeUrl",
-          "destinationUrl",
-          "token",
-          "expiresAt"
         ]
       },
       "AdEvent": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "decisionId": {
-            "type": "string",
-            "format": "uuid"
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "decisionId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "token": {
+                "type": "string",
+                "minLength": 32,
+                "maxLength": 2048
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "type": {
+                "const": "viewable"
+              },
+              "visibleMs": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 300000
+              },
+              "visiblePercent": {
+                "type": "integer",
+                "minimum": 50,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "decisionId",
+              "token",
+              "eventId",
+              "type",
+              "visibleMs",
+              "visiblePercent"
+            ]
           },
-          "token": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 2048
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "decisionId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "token": {
+                "type": "string",
+                "minLength": 32,
+                "maxLength": 2048
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "type": {
+                "const": "click"
+              }
+            },
+            "required": [
+              "decisionId",
+              "token",
+              "eventId",
+              "type"
+            ]
           },
-          "eventId": {
-            "type": "string",
-            "format": "uuid"
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "decisionId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "token": {
+                "type": "string",
+                "minLength": 32,
+                "maxLength": 2048
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "type": {
+                "const": "sponsor_complete"
+              },
+              "completionId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "decisionId",
+              "token",
+              "eventId",
+              "type",
+              "completionId"
+            ]
           },
-          "type": {
-            "type": "string",
-            "enum": [
-              "viewable",
-              "click",
-              "sponsor_complete"
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "decisionId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "token": {
+                "type": "string",
+                "minLength": 32,
+                "maxLength": 2048
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "native_no_fill",
+                  "native_timeout",
+                  "native_closed"
+                ]
+              }
+            },
+            "required": [
+              "decisionId",
+              "token",
+              "eventId",
+              "type"
             ]
           }
-        },
-        "required": [
-          "decisionId",
-          "token",
-          "eventId",
-          "type"
         ]
       },
       "Report": {
@@ -7669,26 +8283,35 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "advertiserId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "billing": {
+            "$ref": "#/components/schemas/CampaignBilling"
+          },
           "name": {
             "type": "string",
             "minLength": 1,
             "maxLength": 100
           },
-          "advertiserId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "creativeId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "countries": {
+          "includeCountries": {
             "type": "array",
             "items": {
               "type": "string",
               "pattern": "^[A-Z]{2}$"
             },
-            "maxItems": 249
+            "maxItems": 249,
+            "uniqueItems": true
+          },
+          "excludeCountries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            "maxItems": 249,
+            "uniqueItems": true
           },
           "startsAt": {
             "type": "string",
@@ -7698,30 +8321,66 @@
             "type": "string",
             "format": "date-time"
           },
-          "currency": {
+          "totalBudgetMinor": {
             "type": "string",
-            "pattern": "^[A-Z]{3}$"
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
           },
-          "budgetMinor": {
+          "dailyBudgetMinor": {
             "type": "string",
-            "pattern": "^[0-9]+$"
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
+          },
+          "placements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "next_level",
+                "sponsored_collection"
+              ]
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
           },
           "frequencyCap": {
             "type": "integer",
             "minimum": 1,
             "maximum": 10
+          },
+          "impressionCommitment": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000000
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
-          "name",
           "advertiserId",
-          "creativeId",
-          "countries",
+          "billing",
+          "name",
+          "includeCountries",
+          "excludeCountries",
           "startsAt",
           "endsAt",
-          "currency",
-          "budgetMinor",
-          "frequencyCap"
+          "totalBudgetMinor",
+          "dailyBudgetMinor",
+          "placements",
+          "priority",
+          "frequencyCap",
+          "impressionCommitment"
         ]
       },
       "MetricPage": {
@@ -8183,18 +8842,32 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
           "name": {
             "type": "string",
             "minLength": 1,
             "maxLength": 100
           },
-          "countries": {
+          "includeCountries": {
             "type": "array",
             "items": {
               "type": "string",
               "pattern": "^[A-Z]{2}$"
             },
-            "maxItems": 249
+            "maxItems": 249,
+            "uniqueItems": true
+          },
+          "excludeCountries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            "maxItems": 249,
+            "uniqueItems": true
           },
           "startsAt": {
             "type": "string",
@@ -8204,17 +8877,56 @@
             "type": "string",
             "format": "date-time"
           },
-          "budgetMinor": {
+          "totalBudgetMinor": {
             "type": "string",
-            "pattern": "^[0-9]+$"
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
+          },
+          "dailyBudgetMinor": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
+          },
+          "placements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "next_level",
+                "sponsored_collection"
+              ]
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
           },
           "frequencyCap": {
             "type": "integer",
             "minimum": 1,
             "maximum": 10
+          },
+          "impressionCommitment": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000000
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
-        "required": []
+        "required": [
+          "expectedVersion"
+        ],
+        "minProperties": 2
       },
       "CampaignItem": {
         "type": "object",
@@ -8245,11 +8957,13 @@
           },
           "budgetMinor": {
             "type": "string",
-            "pattern": "^[0-9]+$"
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
           },
-          "spentMinor": {
+          "spentMilliMinor": {
             "type": "string",
-            "pattern": "^[0-9]+$"
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
           }
         },
         "required": [
@@ -8258,7 +8972,7 @@
           "status",
           "currency",
           "budgetMinor",
-          "spentMinor"
+          "spentMilliMinor"
         ]
       },
       "CampaignPage": {
@@ -8379,6 +9093,7 @@
             "enum": [
               "pending",
               "ready",
+              "failed",
               "expired"
             ]
           },
@@ -8386,7 +9101,9 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "uri"
+                "format": "uri",
+                "pattern": "^https://",
+                "maxLength": 2048
               },
               {
                 "type": "null"
@@ -8410,6 +9127,41 @@
           "status",
           "downloadUrl",
           "expiresAt"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "ready"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "downloadUrl": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "expiresAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "downloadUrl": {
+                  "type": "null"
+                },
+                "expiresAt": {
+                  "type": "null"
+                }
+              }
+            }
+          }
         ]
       },
       "Usage": {
@@ -8508,8 +9260,7 @@
                 },
                 "region": {
                   "type": "string",
-                  "minLength": 1,
-                  "maxLength": 80
+                  "pattern": "^[A-Z]{2}[A-Z0-9-]{0,14}$"
                 }
               },
               "required": [
@@ -8518,10 +9269,16 @@
               ]
             },
             "maxItems": 249
+          },
+          "geoVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
           }
         },
         "required": [
-          "items"
+          "items",
+          "geoVersion"
         ]
       },
       "AdminMediaItem": {
@@ -8651,6 +9408,782 @@
           "items",
           "cursor"
         ]
+      },
+      "RankBoard": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "world",
+              "country",
+              "region"
+            ]
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z]{2}[A-Z0-9-]{0,14}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          },
+          "periodStart": {
+            "type": "string",
+            "format": "date"
+          },
+          "challengeId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "geoVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "scope",
+          "country",
+          "region",
+          "period",
+          "periodStart",
+          "challengeId",
+          "geoVersion"
+        ]
+      },
+      "GeographicRankPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "board": {
+            "$ref": "#/components/schemas/RankBoard"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RankEntry"
+            },
+            "maxItems": 100
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "board",
+          "items",
+          "cursor",
+          "asOf"
+        ]
+      },
+      "NearMeRankPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "board": {
+            "$ref": "#/components/schemas/RankBoard"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "player": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RankEntry"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "neighbors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RankEntry"
+            },
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "board",
+          "asOf",
+          "player",
+          "neighbors"
+        ]
+      },
+      "ReauthenticatedRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reauthProof": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 2048
+          }
+        },
+        "required": []
+      },
+      "AccountDeletionStatus": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "processing",
+              "complete"
+            ]
+          },
+          "requestedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "receiptExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "requestedAt",
+          "receiptExpiresAt"
+        ]
+      },
+      "PrivatePuzzleState": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "ready",
+              "rejected",
+              "revoked",
+              "expired"
+            ]
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "expiresAt"
+        ]
+      },
+      "PrivatePuzzlePlay": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "leagueId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mediaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assetVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "grid": {
+            "type": "string",
+            "enum": [
+              "2x3",
+              "3x4",
+              "4x6",
+              "5x7",
+              "6x9",
+              "8x12"
+            ]
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967295
+          },
+          "generatorVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "rulesetVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "leagueId",
+          "mediaId",
+          "assetVersion",
+          "grid",
+          "seed",
+          "generatorVersion",
+          "rulesetVersion",
+          "expiresAt"
+        ]
+      },
+      "ShareGrant": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "puzzleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "grantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "puzzleId",
+          "grantId",
+          "expiresAt"
+        ]
+      },
+      "AdOpportunityRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "completionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "placement": {
+            "type": "string",
+            "enum": [
+              "next_level",
+              "sponsored_collection"
+            ]
+          }
+        },
+        "required": [
+          "completionId",
+          "placement"
+        ]
+      },
+      "AdOpportunity": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "opportunityId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "opportunityId",
+          "expiresAt"
+        ]
+      },
+      "DirectAdDecision": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "const": "direct"
+          },
+          "decisionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "opportunityId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "creativeUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://",
+            "maxLength": 2048
+          },
+          "destinationUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://",
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "token": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 2048
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "channel",
+          "decisionId",
+          "opportunityId",
+          "creativeUrl",
+          "destinationUrl",
+          "token",
+          "expiresAt"
+        ]
+      },
+      "NativeAdDecision": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "const": "native_network"
+          },
+          "decisionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "opportunityId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "token": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 2048
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "channel",
+          "decisionId",
+          "opportunityId",
+          "token",
+          "expiresAt"
+        ]
+      },
+      "AdDecisionClaim": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "AdEventReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "accepted_for_validation",
+              "duplicate",
+              "ignored"
+            ]
+          }
+        },
+        "required": [
+          "eventId",
+          "status"
+        ]
+      },
+      "CreativeRevision": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mediaVariantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "locale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 35
+          },
+          "destinationUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://",
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mediaVariantId",
+          "locale",
+          "destinationUrl"
+        ]
+      },
+      "CampaignBilling": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "cpm",
+              "cpc",
+              "fixed"
+            ]
+          },
+          "priceMinor": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        },
+        "required": [
+          "model",
+          "priceMinor",
+          "currency"
+        ]
+      },
+      "CreativeRevisionResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "revision"
+        ]
+      },
+      "CampaignReportRow": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "creativeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "requested": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "served": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "viewable": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "clicks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sponsorCompletions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "invalid": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "spendMilliMinor": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
+          },
+          "estimatedReach": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "day",
+          "country",
+          "creativeId",
+          "currency",
+          "requested",
+          "served",
+          "viewable",
+          "clicks",
+          "sponsorCompletions",
+          "invalid",
+          "spendMilliMinor",
+          "estimatedReach"
+        ]
+      },
+      "CampaignReport": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampaignReportRow"
+            },
+            "maxItems": 1000
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "items",
+          "cursor",
+          "asOf"
+        ]
+      },
+      "AccountDeletionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "receipt": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "description": "Canonical base64url without padding for 32 cryptographically random bytes."
+          },
+          "reauthProof": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "id",
+          "receipt"
+        ]
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Request or parameter validation failed.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unauthenticated": {
+        "description": "Authentication failed.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Access is forbidden.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Resource or authorized view not found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "Request state or idempotency key conflicts.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Request rate limit exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "Service temporarily unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
       }
     }
   }

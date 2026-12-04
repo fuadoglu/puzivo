@@ -4,28 +4,55 @@
     {
       "id": "AT-FOUND-001",
       "requirement": "PUZ-FOUND-001",
-      "criteria": "Fresh checkout frozen install, expo-doctor and native dev builds; record exact versions and failures.",
+      "criteria": "Fresh frozen install, Expo compatibility checks, portable lint/typecheck/tests/builds and real browser smoke; record exact versions and known failures.",
       "status": "NOT_VERIFIED",
-      "evidence": []
+      "evidence": [],
+      "requiredChecks": [
+        "frozen-install",
+        "workspace-check",
+        "workspace-build",
+        "browser-smoke",
+        "expo-compatibility",
+        "expo-bundle"
+      ]
     },
     {
       "id": "AT-FOUND-002",
       "requirement": "PUZ-FOUND-002",
       "criteria": "CI on clean branch runs required checks; failed check prevents readiness.",
       "status": "NOT_VERIFIED",
-      "evidence": []
+      "evidence": [],
+      "requiredChecks": [
+        "workspace-ci",
+        "required-check-enforcement"
+      ]
     },
     {
       "id": "AT-FOUND-003",
       "requirement": "PUZ-FOUND-003",
       "criteria": "Record current source, account limits and usage alarms; no paid resource created.",
       "status": "NOT_VERIFIED",
-      "evidence": []
+      "evidence": [],
+      "requiredChecks": [
+        "provider-limits",
+        "account-limits-and-alerts"
+      ]
+    },
+    {
+      "id": "AT-FOUND-004",
+      "requirement": "PUZ-FOUND-004",
+      "criteria": "Build and launch development builds on iOS and Android; exercise Hermes and installed native modules.",
+      "status": "BLOCKED",
+      "evidence": [],
+      "requiredChecks": [
+        "ios-dev-build",
+        "android-dev-build"
+      ]
     },
     {
       "id": "AT-GAME-001",
       "requirement": "PUZ-GAME-001",
-      "criteria": "Every supported grid renders without stretch or coordinate mirroring.",
+      "criteria": "Accept supported portrait profiles and reject invalid dimensions and out-of-bounds coordinates without mirroring game state.",
       "status": "NOT_VERIFIED",
       "evidence": []
     },
@@ -48,7 +75,13 @@
       "requirement": "PUZ-GAME-004",
       "criteria": "100k seeded property cases; identical golden vectors across runtimes.",
       "status": "NOT_VERIFIED",
-      "evidence": []
+      "evidence": [],
+      "requiredChecks": [
+        "generator-properties",
+        "node-golden-vectors",
+        "browser-golden-vectors",
+        "hermes-golden-vectors"
+      ]
     },
     {
       "id": "AT-GAME-005",
@@ -95,7 +128,7 @@
     {
       "id": "AT-UX-005",
       "requirement": "PUZ-UX-005",
-      "criteria": "VoiceOver/TalkBack checks, 200% text, RTL, high contrast, both orientations of hand use.",
+      "criteria": "VoiceOver/TalkBack checks, 200% text, RTL, high contrast, both orientations of hand use. Verify every supported grid renders without stretch or coordinate mirroring.",
       "status": "NOT_VERIFIED",
       "evidence": []
     },
@@ -396,7 +429,7 @@
     {
       "id": "AT-REL-001",
       "requirement": "PUZ-REL-001",
-      "criteria": "G0–G8 evidence, staging smoke, owner approval before publishing.",
+      "criteria": "G0–G7 verified; signed builds, staging smoke and owner approval supply G8 evidence before publishing.",
       "status": "NOT_VERIFIED",
       "evidence": []
     },

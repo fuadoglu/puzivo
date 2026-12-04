@@ -4,7 +4,7 @@
     {
       "id": "P01-001",
       "phase": "P01",
-      "title": "Toolchain",
+      "title": "Portable toolchain",
       "dependsOn": [],
       "requirements": [
         "PUZ-FOUND-001"
@@ -12,7 +12,7 @@
       "acceptanceTests": [
         "AT-FOUND-001"
       ],
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "evidence": [],
       "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
     },
@@ -37,9 +37,7 @@
       "id": "P01-003",
       "phase": "P01",
       "title": "Cost",
-      "dependsOn": [
-        "P01-002"
-      ],
+      "dependsOn": [],
       "requirements": [
         "PUZ-FOUND-003"
       ],
@@ -51,13 +49,28 @@
       "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
     },
     {
+      "id": "P01-004",
+      "phase": "P01",
+      "title": "Native development builds",
+      "dependsOn": [
+        "P01-001"
+      ],
+      "requirements": [
+        "PUZ-FOUND-004"
+      ],
+      "acceptanceTests": [
+        "AT-FOUND-004"
+      ],
+      "status": "BLOCKED",
+      "evidence": [],
+      "spec": "tasks/P01-004.md"
+    },
+    {
       "id": "P02-001",
       "phase": "P02",
       "title": "Portrait",
       "dependsOn": [
-        "P01-001",
-        "P01-002",
-        "P01-003"
+        "P01-001"
       ],
       "requirements": [
         "PUZ-GAME-001"
@@ -74,9 +87,6 @@
       "phase": "P02",
       "title": "Swap",
       "dependsOn": [
-        "P01-001",
-        "P01-002",
-        "P01-003",
         "P02-001"
       ],
       "requirements": [
@@ -94,9 +104,6 @@
       "phase": "P02",
       "title": "Merge",
       "dependsOn": [
-        "P01-001",
-        "P01-002",
-        "P01-003",
         "P02-002"
       ],
       "requirements": [
@@ -114,9 +121,6 @@
       "phase": "P02",
       "title": "Generator",
       "dependsOn": [
-        "P01-001",
-        "P01-002",
-        "P01-003",
         "P02-003"
       ],
       "requirements": [
@@ -134,9 +138,6 @@
       "phase": "P02",
       "title": "Replay",
       "dependsOn": [
-        "P01-001",
-        "P01-002",
-        "P01-003",
         "P02-004"
       ],
       "requirements": [
@@ -154,9 +155,6 @@
       "phase": "P02",
       "title": "Difficulty",
       "dependsOn": [
-        "P01-001",
-        "P01-002",
-        "P01-003",
         "P02-005"
       ],
       "requirements": [
@@ -418,15 +416,7 @@
       "phase": "P06",
       "title": "Schema",
       "dependsOn": [
-        "P01-001",
-        "P01-002",
-        "P01-003",
-        "P02-001",
-        "P02-002",
-        "P02-003",
-        "P02-004",
-        "P02-005",
-        "P02-006"
+        "P01-001"
       ],
       "requirements": [
         "PUZ-API-001"
@@ -443,16 +433,7 @@
       "phase": "P06",
       "title": "Contract",
       "dependsOn": [
-        "P01-001",
-        "P01-002",
-        "P01-003",
-        "P02-001",
-        "P02-002",
-        "P02-003",
-        "P02-004",
-        "P02-005",
-        "P02-006",
-        "P06-001"
+        "P01-001"
       ],
       "requirements": [
         "PUZ-API-002"
@@ -469,16 +450,9 @@
       "phase": "P06",
       "title": "Transactions",
       "dependsOn": [
-        "P01-001",
-        "P01-002",
-        "P01-003",
-        "P02-001",
-        "P02-002",
-        "P02-003",
-        "P02-004",
-        "P02-005",
-        "P02-006",
-        "P06-002"
+        "P06-001",
+        "P06-002",
+        "P02-005"
       ],
       "requirements": [
         "PUZ-API-003"
@@ -495,15 +469,6 @@
       "phase": "P06",
       "title": "Authorization",
       "dependsOn": [
-        "P01-001",
-        "P01-002",
-        "P01-003",
-        "P02-001",
-        "P02-002",
-        "P02-003",
-        "P02-004",
-        "P02-005",
-        "P02-006",
         "P06-003"
       ],
       "requirements": [
@@ -917,14 +882,8 @@
       "phase": "P11",
       "title": "Local",
       "dependsOn": [
-        "P08-001",
-        "P08-002",
-        "P08-003",
-        "P08-004",
-        "P10-001",
-        "P10-002",
-        "P10-003",
-        "P10-004"
+        "P03-001",
+        "P05-001"
       ],
       "requirements": [
         "PUZ-PRIVATE-001"
@@ -941,15 +900,10 @@
       "phase": "P11",
       "title": "Share",
       "dependsOn": [
-        "P08-001",
-        "P08-002",
-        "P08-003",
-        "P08-004",
-        "P10-001",
-        "P10-002",
-        "P10-003",
-        "P10-004",
-        "P11-001"
+        "P11-001",
+        "P06-004",
+        "P07-002",
+        "P08-002"
       ],
       "requirements": [
         "PUZ-PRIVATE-002"
@@ -1098,7 +1052,8 @@
         "P08-002",
         "P08-003",
         "P08-004",
-        "P12-003"
+        "P12-003",
+        "P01-004"
       ],
       "requirements": [
         "PUZ-ADS-004"
@@ -1115,15 +1070,7 @@
       "phase": "P12",
       "title": "Reports",
       "dependsOn": [
-        "P07-001",
-        "P07-002",
-        "P07-003",
-        "P07-004",
-        "P08-001",
-        "P08-002",
-        "P08-003",
-        "P08-004",
-        "P12-004"
+        "P12-003"
       ],
       "requirements": [
         "PUZ-ADS-005"
@@ -1140,23 +1087,7 @@
       "phase": "P13",
       "title": "RBAC",
       "dependsOn": [
-        "P09-001",
-        "P09-002",
-        "P09-003",
-        "P09-004",
-        "P10-001",
-        "P10-002",
-        "P10-003",
-        "P10-004",
-        "P11-001",
-        "P11-002",
-        "P11-003",
-        "P11-004",
-        "P12-001",
-        "P12-002",
-        "P12-003",
-        "P12-004",
-        "P12-005"
+        "P06-004"
       ],
       "requirements": [
         "PUZ-ADMIN-001"
@@ -1173,24 +1104,13 @@
       "phase": "P13",
       "title": "CMS",
       "dependsOn": [
-        "P09-001",
-        "P09-002",
-        "P09-003",
+        "P13-001",
+        "P08-004",
         "P09-004",
-        "P10-001",
-        "P10-002",
-        "P10-003",
         "P10-004",
-        "P11-001",
-        "P11-002",
         "P11-003",
-        "P11-004",
-        "P12-001",
-        "P12-002",
         "P12-003",
-        "P12-004",
-        "P12-005",
-        "P13-001"
+        "P12-005"
       ],
       "requirements": [
         "PUZ-ADMIN-002"
@@ -1243,7 +1163,9 @@
       "dependsOn": [
         "P13-001",
         "P13-002",
-        "P13-003"
+        "P13-003",
+        "P11-004",
+        "P12-004"
       ],
       "requirements": [
         "PUZ-QA-001"
@@ -1354,7 +1276,10 @@
       ],
       "status": "NOT_STARTED",
       "evidence": [],
-      "spec": "docs/testing/QUALITY.md"
+      "spec": "docs/testing/QUALITY.md",
+      "requiredGates": [
+        "G8"
+      ]
     }
   ]
 }

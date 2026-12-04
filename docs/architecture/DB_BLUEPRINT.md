@@ -25,3 +25,5 @@ See [access matrix](../security/ACCESS_MATRIX.md), [API baseline](../../contract
 
 ## Executable-design draft
 See [core schema draft](../../specs/database/core.sql). It is intentionally outside migrations; run only in an isolated scratch Postgres database, never production. Deny all client access until reviewed policies and role tests exist. The draft covers core integrity relationships, not complete release schema. P06 must convert to Supabase migrations, implement RPC authorization and transactional operations, pgTAP and migration tests. SQL has not been executed in this authoring environment.
+
+The disposable check runs via `bash scripts/check-blueprint.sh` using the Supabase PostgreSQL 17.11 image already installed locally. It exercises deferred league ownership, scope-preserving asset references, private invite/grant integrity, budget and terminal ledger constraints, and deny-by-default grants and RLS. The draft bounds stored balances. P06 and P12 must implement atomic transactional updates and verify role-scoped writes and concurrent reservation, settlement and release before production.

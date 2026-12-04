@@ -4,8 +4,8 @@
     {
       "id": "PUZ-FOUND-001",
       "title": "Toolchain",
-      "shall": "Pin stable Expo 58 candidate, compatible native packages and Node LTS; freeze lockfile.",
-      "acceptance": "Fresh checkout frozen install, expo-doctor and native dev builds; record exact versions and failures.",
+      "shall": "Pin the portable workspace and SDK-compatible Expo dependencies with an exact lockfile.",
+      "acceptance": "Fresh frozen install, portable builds and browser smoke, with Expo dependency and bundle checks.",
       "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md",
       "task": "P01-001",
       "test": "AT-FOUND-001",
@@ -33,6 +33,17 @@
       "test": "AT-FOUND-003",
       "priority": "MUST",
       "status": "NOT_STARTED"
+    },
+    {
+      "id": "PUZ-FOUND-004",
+      "shall": "Build and launch the pinned Expo workspace using supported iOS and Android toolchains.",
+      "acceptance": "iOS and Android development builds launch successfully with native-library smoke evidence.",
+      "status": "BLOCKED",
+      "task": "P01-004",
+      "test": "AT-FOUND-004",
+      "spec": "tasks/P01-004.md",
+      "title": "Native development builds",
+      "priority": "MUST"
     },
     {
       "id": "PUZ-GAME-001",
@@ -510,7 +521,7 @@
     {
       "id": "PUZ-ADS-003",
       "title": "Ledger",
-      "shall": "Atomic reservation, settlement, expiry and dedup in minor currency units.",
+      "shall": "Reserve, settle, release and deduplicate atomically in exact fixed-point units; round at invoicing.",
       "acceptance": "Parallel decisions cannot exceed budget; duplicate event never bills twice.",
       "spec": "docs/product/ADVERTISING.md",
       "task": "P12-003",

@@ -6,3 +6,5 @@ Read [product](product/PRODUCT_SPEC.md), [UX](ux/UX_SPEC.md), [game](game/GAME_R
 
 ## Executable blueprints and planning
 [Execution plans](../PLANS.md), [SQL draft](../specs/database/core.sql), [reference game](../specs/reference-engine.mjs), [reference domain](../specs/reference-domain.mjs), [verification evidence](../reports/foundation/2026-12-04.md). These are not production application components.
+
+[Verification and contract decisions](adr/0003-verification-and-contract-boundaries.md) cover the portable/native split, release ordering and domain contract decisions.
