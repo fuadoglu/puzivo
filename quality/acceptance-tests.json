@@ -268,8 +268,14 @@
       "id": "AT-API-004",
       "requirement": "PUZ-API-004",
       "criteria": "Cross-tenant/anonymous/registered/admin matrix tests; no unauthorized write.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p06-authorization-matrix-2026-12-04.json"
+      ],
+      "requiredChecks": [
+        "api-authorization-database-matrix",
+        "api-authorization-live-matrix"
+      ]
     },
     {
       "id": "AT-ID-001",
