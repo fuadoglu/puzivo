@@ -26,3 +26,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Moderation intake decisions](adr/0010-p06-moderation-intake.md) cover report scope, atomic retries, write limits and player blocks.
 
 [Creative provenance decisions](adr/0011-p06-ad-creative-provenance.md) cover advertiser ownership, immutable revisions and destination approval.
+
+[Versioned contract decisions](adr/0012-p06-versioned-contract-verification.md) cover credential declarations, strict payloads and shared errors.

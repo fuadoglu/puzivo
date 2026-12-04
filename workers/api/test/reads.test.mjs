@@ -78,6 +78,8 @@ before(async () => {
       const chunks = [];
       for await (const chunk of request) chunks.push(chunk);
       call.body = JSON.parse(Buffer.concat(chunks));
+      if (fault === "bootstrap-rate-limit")
+        return send(response, 200, { status: 429 });
       return send(response, 200, {
         status: 200,
         body: {
@@ -530,6 +532,30 @@ test("identity bootstrap rejects client-selected identity and country fields", a
   assert.equal(response.response.status, 400);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].url.pathname, "/auth/v1/user");
+});
+
+test("generated client receives a correlated rate error and browser-visible retry delay", async () => {
+  fault = "bootstrap-rate-limit";
+  const client = createPuzivoClient(`${apiOrigin}/v1`);
+  const result = await client.POST("/identity/bootstrap", {
+    headers: {
+      Authorization: `Bearer ${token()}`,
+      "Idempotency-Key": "boot-limit",
+      Origin: web,
+    },
+    body: { installationId: id(12), locale: "en" },
+  });
+  assert.equal(result.response.status, 429);
+  assert.equal(result.response.headers.get("retry-after"), "60");
+  assert.match(
+    result.response.headers.get("access-control-expose-headers"),
+    /Retry-After/,
+  );
+  assert.equal(
+    result.response.headers.get("x-request-id"),
+    result.error.requestId,
+  );
+  assert.equal(result.error.code, "rate_limited");
 });
 
 test("campaign list exposes version and exact decimal strings through the generated client", async () => {

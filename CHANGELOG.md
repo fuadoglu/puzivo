@@ -16,6 +16,7 @@
 - Added an isolated PostgreSQL backup and restore regression check for data, schema, role grants and disabled feature flags.
 - Hardened the foundation’s evidence checks, task dependencies and release ordering while preserving native and owner approval gates.
 - Extended OpenAPI for geographic ranking windows, account deletion and export, private puzzle invites and ad authorization and accounting. Added a generated typed Fetch client and schema checks.
+- Audited all versioned operations for credential and standard-error declarations. Added negative checks for every JSON request body and exposed retry timing to approved browser origins.
 - Pinned and verified the portable Expo, React, TypeScript and pnpm workspace. Added local browser checks and configured read-only CI.
 - Implemented and verified the shared portrait engine, visual adjacency, group moves, seeded generator, replay checks and bounded Relax difficulty.
 - Added identity and account lifecycle migrations, with pgTAP checks for fresh and upgrade paths on Supabase PostgreSQL.

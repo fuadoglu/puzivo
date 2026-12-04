@@ -10,7 +10,7 @@ const api = JSON.parse(
 const defs = JSON.parse(JSON.stringify(api.components.schemas), (key, value) =>
   key === "$ref" ? value.replace("#/components/schemas/", "#/$defs/") : value,
 );
-const ajv = new Ajv2020({ strict: true, strictTypes: false });
+const ajv = new Ajv2020({ strict: true, strictTypes: false, allErrors: true });
 addFormats(ajv);
 const ref = "https://schemas.puzivo.test/v1";
 ajv.addSchema({ $id: ref, $defs: defs });
@@ -27,6 +27,71 @@ function schema(name) {
 
 test("all component schemas compile under JSON Schema 2020-12", () => {
   for (const name of Object.keys(defs)) schema(name);
+});
+
+test("each versioned operation enforces its credential and standard error contract", () => {
+  const publicReads = new Set([
+    "/bootstrap",
+    "/catalog",
+    "/countries",
+    "/rankings",
+  ]);
+  const signedIn = [{ bearerAuth: [] }];
+  for (const [path, pathItem] of Object.entries(api.paths)) {
+    for (const [method, operation] of Object.entries(pathItem)) {
+      if (!operation.operationId) continue;
+      const label = `${method.toUpperCase()} ${path}`;
+      const credential = operation.security ?? api.security;
+      const expected =
+        method === "get" && publicReads.has(path)
+          ? []
+          : path === "/account/deletions/{id}"
+            ? [{ deletionReceipt: [] }]
+            : signedIn;
+      assert.deepEqual(credential, expected, label);
+      if (expected.length) assert.ok(operation.responses["401"], label);
+      for (const [status, spec] of Object.entries(operation.responses)) {
+        if (Number(status) < 400) continue;
+        const response = spec.$ref
+          ? api.components.responses[spec.$ref.split("/").at(-1)]
+          : spec;
+        assert.equal(
+          response.content["application/json"].schema.$ref,
+          "#/components/schemas/Error",
+          `${label} ${status}`,
+        );
+        if (status === "429")
+          assert.equal(
+            response.headers["Retry-After"].schema.type,
+            "integer",
+            label,
+          );
+      }
+    }
+  }
+});
+
+test("every declared JSON request rejects injected top-level fields", () => {
+  for (const [path, pathItem] of Object.entries(api.paths)) {
+    for (const [method, operation] of Object.entries(pathItem)) {
+      const request = operation.requestBody;
+      if (!request) continue;
+      const label = `${method.toUpperCase()} ${path}`;
+      assert.equal(request.required, true, label);
+      const validator = schema(
+        request.content["application/json"].schema.$ref.split("/").at(-1),
+      );
+      assert.equal(validator({ puzivoUnexpectedField: true }), false, label);
+      assert.ok(
+        validator.errors.some(
+          ({ keyword, params }) =>
+            keyword === "additionalProperties" &&
+            params.additionalProperty === "puzivoUnexpectedField",
+        ),
+        label,
+      );
+    }
+  }
 });
 
 test("profile patches allow only nickname and locale preferences", () => {

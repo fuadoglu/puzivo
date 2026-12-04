@@ -115,7 +115,7 @@ export default {
     const callerOrigin = request.headers.get("origin");
     if (allowedOrigin && allowedOrigin === callerOrigin) {
       headers.set("access-control-allow-origin", allowedOrigin);
-      headers.set("access-control-expose-headers", "X-Request-Id");
+      headers.set("access-control-expose-headers", "X-Request-Id, Retry-After");
     }
     const error = (status: number, code: string, message: string) =>
       result({ code, message, requestId }, status, headers);
