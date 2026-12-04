@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source scripts/supabase-test-images.sh
 
 gateway_port="${PUZIVO_SMOKE_GATEWAY_PORT:-54827}"
 gateway_url="http://127.0.0.1:${gateway_port}"
@@ -17,12 +18,15 @@ cleanup() {
 }
 
 pnpm --filter @puzivo/api... build
+database_image="$(puzivo_test_image postgres)"
+rest_image="$(puzivo_test_image postgrest)"
+auth_image="$(puzivo_test_image gotrue)"
 docker network create "$network" >/dev/null
 trap cleanup EXIT
 
-docker run --detach --rm --pull=missing --network "$network" --name "$database" \
+docker run --detach --rm --pull=never --network "$network" --name "$database" \
   --env POSTGRES_HOST_AUTH_METHOD=trust --entrypoint docker-entrypoint.sh \
-  public.ecr.aws/supabase/postgres@sha256:7c31363a3f7434ff14945f1b8a4880e6eca8b362e197e88b87c476c77aa3cf8c \
+  "$database_image" \
   postgres -c listen_addresses='*' >/dev/null
 for ((attempt = 0; attempt < 30; attempt++)); do
   if docker exec "$database" sh -c 'case "$(cat /proc/1/comm)" in postgres|.postgres-wrapp) exit 0;; *) exit 1;; esac' &&
@@ -36,14 +40,14 @@ for migration in supabase/migrations/*.sql; do
 done
 
 # Publish only test HTTP ports on loopback. The database has no published port.
-docker run --detach --rm --pull=missing --network "$network" --name "$rest" \
+docker run --detach --rm --pull=never --network "$network" --name "$rest" \
   --publish "127.0.0.1::3000" \
   --env "PGRST_DB_URI=postgres://authenticator@${database}/postgres" \
   --env PGRST_DB_SCHEMAS=public --env PGRST_DB_ANON_ROLE=anon \
   --env PGRST_DB_USE_LEGACY_GUCS=false --env "PGRST_JWT_SECRET=$secret" \
-  public.ecr.aws/supabase/postgrest@sha256:1347d7552b88f17832912c06afbf7c43209af6eeeb60834b04aae12c9bd9d5cc >/dev/null
+  "$rest_image" >/dev/null
 
-docker run --detach --pull=missing --network "$network" --name "$auth" \
+docker run --detach --pull=never --network "$network" --name "$auth" \
   --publish "127.0.0.1::9999" \
   --env GOTRUE_API_HOST=0.0.0.0 --env GOTRUE_API_PORT=9999 \
   --env "API_EXTERNAL_URL=${gateway_url}/auth/v1" --env "GOTRUE_SITE_URL=$gateway_url" \
@@ -53,7 +57,7 @@ docker run --detach --pull=missing --network "$network" --name "$auth" \
   --env GOTRUE_JWT_AUD=authenticated --env GOTRUE_JWT_DEFAULT_GROUP_NAME=authenticated \
   --env GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED=true \
   --env GOTRUE_MAILER_AUTOCONFIRM=true \
-  public.ecr.aws/supabase/gotrue@sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b >/dev/null
+  "$auth_image" >/dev/null
 
 rest_url="http://$(docker port "$rest" 3000/tcp)"
 auth_url="http://$(docker port "$auth" 9999/tcp)"

@@ -7,8 +7,9 @@ case "${1:-}" in
   *) printf '%s\n' 'Usage: scripts/check-database.sh blueprint|identity' >&2; exit 2 ;;
 esac
 
-image="public.ecr.aws/supabase/postgres@sha256:7c31363a3f7434ff14945f1b8a4880e6eca8b362e197e88b87c476c77aa3cf8c"
-container="$(docker run --detach --rm --pull=missing --network none \
+source scripts/supabase-test-images.sh
+image="$(puzivo_test_image postgres)"
+container="$(docker run --detach --rm --pull=never --network none \
   --env POSTGRES_HOST_AUTH_METHOD=trust --entrypoint docker-entrypoint.sh "$image" \
   postgres -c listen_addresses=)"
 trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
