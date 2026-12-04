@@ -1,0 +1,3 @@
+# README visual assets
+
+Original, repository-hosted SVG documentation graphics for PUZIVO. The hero and 20 icons use the proposed charcoal / soft-lime palette; these are documentation assets, not final app-store branding or a third-party icon pack. Icons share a 32×32 viewBox and rounded lime tile for contrast in both GitHub themes. No external font files, trackers, scripts, or image-service dependency. The hero uses system font fallbacks. Keep decorative icons alt-empty when the adjacent heading supplies the label; the hero has meaningful alternative text. Production UI icon library selection remains governed by the architecture and licensing review.

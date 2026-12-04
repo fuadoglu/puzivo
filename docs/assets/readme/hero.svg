@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+<title id="title">PUZIVO — Relax. Connect. Compete.</title><desc id="desc">PUZIVO wordmark with a six-piece portrait puzzle motif, dark charcoal background and soft lime accent.</desc>
+<rect width="1200" height="340" rx="28" fill="#101113"/>
+<rect x="24" y="24" width="1152" height="292" rx="18" fill="none" stroke="#39423A"/>
+<g transform="translate(72 59)">
+<rect width="170" height="222" rx="25" fill="#DAF69B"/>
+<g fill="#263A29"><rect x="25" y="25" width="56" height="51" rx="9"/><rect x="89" y="25" width="56" height="51" rx="9"/><rect x="25" y="84" width="56" height="51" rx="9"/><rect x="89" y="84" width="56" height="51" rx="9"/><rect x="25" y="143" width="56" height="51" rx="9"/></g>
+<rect x="100" y="151" width="56" height="51" rx="9" fill="#6B914D" transform="rotate(-13 128 176.5)"/>
+</g>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
+<text x="295" y="155" font-size="100" font-weight="750" letter-spacing="-4" fill="#DAF69B">PUZIVO.</text>
+<text x="300" y="209" font-size="28" fill="#F5F5EF">Relax. Connect. Compete.</text>
+<text x="302" y="258" font-size="20" letter-spacing="2" fill="#B2BDB0">www.puzivo.me</text>
+</g>
+<g fill="none" stroke="#DAF69B" stroke-opacity=".13" stroke-width="2"><path d="M1000 52h110v110h-110zM1000 177h110v110h-110zM875 177h110v110H875z"/><rect x="875" y="52" width="110" height="110" rx="12" transform="rotate(12 930 107)"/></g>
+</svg>
