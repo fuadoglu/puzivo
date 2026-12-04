@@ -10,6 +10,7 @@
 - Added advertiser-scoped MFA campaign drafts, exact budgets, versioned edits and emergency pause. Verified campaign access and disabled ad delivery against local Supabase.
 - Added immutable ad creative provenance with advertiser ownership, media rights and approved HTTPS destination checks.
 - Added MFA-protected creative drafts with atomic revision numbers, idempotent retries and audit history.
+- Added protected direct-ad accounting with exact CPM and CPC charges, atomic daily and lifetime caps, and immutable settlement or release history.
 - Added optional online identity bootstrap with verified installation ownership, stable player numbers and idempotent retries.
 - Added signed nickname and shipped-locale preferences with protected idempotent retries and no dependence on country assignment.
 - Added private, scoped report intake and player blocking with atomic receipts and write limits. Verified restricted catalog and membership access against local Supabase.

@@ -28,3 +28,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Creative provenance decisions](adr/0011-p06-ad-creative-provenance.md) cover advertiser ownership, immutable revisions and destination approval.
 
 [Versioned contract decisions](adr/0012-p06-versioned-contract-verification.md) cover credential declarations, strict payloads and shared errors.
+
+[Direct-ad accounting decisions](adr/0013-p06-direct-ad-accounting.md) cover fixed-point amounts, exact-once balance updates and verified settlement events.

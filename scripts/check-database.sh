@@ -47,6 +47,7 @@ if [[ "$suite" == blueprint ]]; then
   exit
 fi
 
+docker cp supabase/tests/accounting/seed.sql "$container:/tmp/puzivo-ad-accounting-seed.sql"
 database -c 'CREATE DATABASE puzivo_upgrade TEMPLATE postgres;'
 for migration in supabase/migrations/*.sql; do
   database < "$migration"
@@ -107,3 +108,5 @@ target_restore_schema="$(restore_schema puzivo_restore)"
 diff -u <(printf '%s\n' "$source_restore_schema") <(printf '%s\n' "$target_restore_schema")
 database -d puzivo_restore < supabase/tests/restore/verify.sql
 printf 'Disposable logical backup and verification passed in %s seconds.\n' "$((SECONDS - started))"
+
+database -U supabase_admin -d postgres < supabase/tests/accounting/concurrency.sql

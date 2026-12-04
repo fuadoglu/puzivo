@@ -21,3 +21,5 @@ Online identity bootstrap binds an installation to the validated Supabase Auth s
 Moderation intake accepts signed, scoped reports and blocks using the roster’s opaque membership ID. The database stores one report per actor, action and idempotency key, with bounded new attempts. Acknowledgements are private. The existing block relation enforces access across the private league and puzzle paths. [ADR-0010](../adr/0010-p06-moderation-intake.md).
 
 Ad creative revisions bind a campaign to media with matching advertiser ownership and valid rights. Clickable revisions require an exact approved HTTPS host. The delivery path must recheck rights and destination approvals at publication and use. [ADR-0011](../adr/0011-p06-ad-creative-provenance.md).
+
+Direct-ad accounting uses exact fixed-point charges, an immutable per-decision ledger and synchronized daily and lifetime balances. A decision can settle once after the required verified event or release once. A reserve is required at decision commit. Delivery, client event verification and reporting remain behind their respective gates. [ADR-0013](../adr/0013-p06-direct-ad-accounting.md).
