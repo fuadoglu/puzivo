@@ -207,7 +207,8 @@
         "reports/verification/p06-discovery-2026-12-04.json",
         "reports/verification/p06-private-sharing-2026-12-04.json",
         "reports/verification/p06-private-leagues-2026-12-04.json",
-        "reports/verification/p06-advertising-2026-12-04.json"
+        "reports/verification/p06-advertising-2026-12-04.json",
+        "reports/verification/p06-identity-bootstrap-2026-12-04.json"
       ]
     },
     {
@@ -221,7 +222,8 @@
         "reports/verification/p06-discovery-2026-12-04.json",
         "reports/verification/p06-private-sharing-2026-12-04.json",
         "reports/verification/p06-private-leagues-2026-12-04.json",
-        "reports/verification/p06-advertising-2026-12-04.json"
+        "reports/verification/p06-advertising-2026-12-04.json",
+        "reports/verification/p06-identity-bootstrap-2026-12-04.json"
       ]
     },
     {
