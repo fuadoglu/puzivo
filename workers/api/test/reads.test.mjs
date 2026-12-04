@@ -817,8 +817,21 @@ test("CORS preflight is scoped to the configured site and read methods", async (
     );
   }
   assert.equal(
-    (await fetch(`${apiOrigin}/v1/profile`, { method: "PATCH" })).status,
+    (await fetch(`${apiOrigin}/v1/profile`, { method: "PUT" })).status,
     405,
+  );
+  const mutation = await fetch(`${apiOrigin}/v1/profile`, {
+    method: "OPTIONS",
+    headers: { Origin: web, "Access-Control-Request-Method": "PATCH" },
+  });
+  assert.equal(mutation.status, 204);
+  assert.equal(
+    mutation.headers.get("access-control-allow-methods"),
+    "GET, PATCH",
+  );
+  assert.match(
+    mutation.headers.get("access-control-allow-headers"),
+    /Idempotency-Key/,
   );
   assert.equal(calls.length, 0);
 });

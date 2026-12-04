@@ -8,7 +8,7 @@ import {
   readCountries,
   readOfficialResult,
 } from "./discovery.js";
-import { readProfile, runIdentityBootstrap } from "./identity.js";
+import { readProfile, runIdentity } from "./identity.js";
 import { leagueRoute, runLeague } from "./leagues.js";
 import { moderationRoute, runModeration } from "./moderation.js";
 import { privateSharingRoute, runPrivateSharing } from "./private-sharing.js";
@@ -135,11 +135,15 @@ export default {
     )?.[1];
     const sharing = privateSharingRoute(url.pathname);
     const league = leagueRoute(url.pathname);
-    const identity = url.pathname === "/v1/identity/bootstrap";
+    const profileRoute = url.pathname === "/v1/profile";
+    const bootstrapIdentity = url.pathname === "/v1/identity/bootstrap";
+    const identity =
+      bootstrapIdentity || (profileRoute && request.method === "PATCH");
     const moderation = moderationRoute(url.pathname);
     const commands = advertising ?? sharing ?? league;
-    const methods =
-      identity || moderation
+    const methods = profileRoute
+      ? ["GET", "PATCH"]
+      : bootstrapIdentity || moderation
         ? ["POST"]
         : commands
           ? Object.keys(commands.actions)
@@ -174,7 +178,8 @@ export default {
       headers.set("access-control-allow-methods", methods.join(", "));
       headers.set(
         "access-control-allow-headers",
-        (commands || identity || moderation) && requestedMethod !== "GET"
+        (commands || profileRoute || identity || moderation) &&
+          requestedMethod !== "GET"
           ? "Authorization, Content-Type, Idempotency-Key"
           : "Authorization",
       );
@@ -191,7 +196,7 @@ export default {
 
     try {
       const command = identity
-        ? await runIdentityBootstrap(request, url, env)
+        ? await runIdentity(request, url, env)
         : moderation
           ? await runModeration(request, url, moderation, env)
           : advertising
@@ -204,7 +209,9 @@ export default {
       if (command) {
         const { status, body } = command;
         const resource = identity
-          ? "identity bootstrap"
+          ? bootstrapIdentity
+            ? "identity bootstrap"
+            : "profile update"
           : moderation
             ? "moderation"
             : advertising
@@ -233,7 +240,7 @@ export default {
                 : league
                   ? "Your league role does not permit this action."
                   : identity
-                    ? "This account cannot initialize an online profile."
+                    ? "This account cannot change its online profile."
                     : moderation
                       ? "This account cannot submit a moderation request."
                       : "This account is not eligible for private sharing.",

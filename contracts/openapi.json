@@ -2864,7 +2864,7 @@
       },
       "patch": {
         "operationId": "updateProfile",
-        "summary": "update Profile",
+        "summary": "Update own profile preferences",
         "tags": [
           "Player"
         ],
@@ -2901,6 +2901,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Profile"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -2975,7 +2983,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Updates the signed-in caller’s nickname or selected shipped locale. A repeated idempotency key for the same update returns the current profile without applying the old patch again."
       }
     },
     "/profile/country": {
@@ -8705,7 +8714,8 @@
               {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 40
+                "maxLength": 40,
+                "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001F\\u007F-\\u009F\\u202A-\\u202E\\u2066-\\u2069]+$"
               },
               {
                 "type": "null"
@@ -8715,10 +8725,12 @@
           "locale": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 35
+            "maxLength": 35,
+            "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
           }
         },
-        "required": []
+        "required": [],
+        "minProperties": 1
       },
       "CountryChange": {
         "type": "object",

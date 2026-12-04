@@ -85,10 +85,40 @@ export async function checkIdentity({
   assert.equal(assigned.locale, "en");
   assert.notEqual(assigned.playerNumber, profile.playerNumber);
 
+  const preferences = "/v1/profile";
+  await status(401, preferences, null, "PATCH", "missing-auth", {
+    locale: "en",
+  });
+  await status(400, preferences, guest, "PATCH", "unsupported", {
+    locale: "az",
+  });
+  await status(400, preferences, guest, "PATCH", "country", {
+    rankingCountry: "AZ",
+  });
+  const renamed = { nickname: "Sınaq oyunçu", locale: "EN" };
+  const updates = await Promise.all([
+    call(preferences, guest, "PATCH", "rename", renamed),
+    call(preferences, guest, "PATCH", "rename", renamed),
+  ]);
+  const changed = { ...profile, nickname: renamed.nickname, locale: "en" };
+  for (const update of updates) {
+    assert.equal(update.status, 200);
+    assert.deepEqual(update.body, changed);
+    assert.equal(update.headers.get("cache-control"), "private, no-store");
+  }
+  await status(409, preferences, guest, "PATCH", "rename", { nickname: null });
+  await status(200, preferences, guest, "PATCH", "clear", { nickname: null });
+  assert.deepEqual(
+    await status(200, preferences, guest, "PATCH", "rename", renamed),
+    profile,
+  );
+  assert.deepEqual(await status(200, preferences, registered), assigned);
+
   sql(
     `UPDATE puzivo.profiles SET access_state = 'deleting' WHERE id = '${guest.id}';`,
   );
   await status(404, path, guest, "POST", "initial-a", args);
+  await status(404, preferences, guest, "PATCH", "rename", renamed);
   await status(404, "/v1/profile", guest);
   assert.equal(
     sql(
@@ -97,6 +127,6 @@ export async function checkIdentity({
     "1",
   );
   console.log(
-    "Local Supabase identity bootstrap passed. Concurrent retries, installation ownership, profile scope and deletion state were verified.",
+    "Local Supabase identity bootstrap and preferences passed. Concurrent retries, installation ownership, profile and locale scope and deletion state were verified.",
   );
 }

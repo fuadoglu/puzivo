@@ -29,6 +29,22 @@ test("all component schemas compile under JSON Schema 2020-12", () => {
   for (const name of Object.keys(defs)) schema(name);
 });
 
+test("profile patches allow only nickname and locale preferences", () => {
+  const accepts = schema("ProfilePatch");
+  assert.equal(accepts({ nickname: "Sınaq oyunçu", locale: "en" }), true);
+  assert.equal(accepts({ nickname: null }), true);
+  for (const invalid of [
+    {},
+    { nickname: "" },
+    { nickname: "name\u202e" },
+    { nickname: " name" },
+    { locale: "en_US" },
+    { locale: "en", rankingCountry: "AZ" },
+  ]) {
+    assert.equal(accepts(invalid), false);
+  }
+});
+
 test("ad request, decisions and events constrain client-supplied data", () => {
   const request = { opportunityId: fixtureId, locale: "az" };
   assert.equal(schema("AdRequest")(request), true);

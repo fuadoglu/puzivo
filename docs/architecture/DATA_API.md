@@ -16,4 +16,6 @@ Advertising uses scoped MFA RPCs for campaign listing, draft creation and editin
 
 Online identity bootstrap binds an installation to the validated Supabase Auth subject and provisions one profile. Retries preserve player numbers and existing profile values. The signed bootstrap endpoint is independent of offline launch, country assignment and provider account linking. [ADR-0009](../adr/0009-p06-identity-bootstrap.md).
 
+`PATCH /v1/profile` accepts a nullable nickname and an exact shipped locale, matched case-insensitively. A receipt binds each request key to its patch. A retry returns the current profile without replaying an earlier edit. Shipped locale selection, ranking country and advertiser geography use separate contracts.
+
 Moderation intake accepts signed, scoped reports and blocks using the roster’s opaque membership ID. The database stores one report per actor, action and idempotency key, with bounded new attempts. Acknowledgements are private. The existing block relation enforces access across the private league and puzzle paths. [ADR-0010](../adr/0010-p06-moderation-intake.md).

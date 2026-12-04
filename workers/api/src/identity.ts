@@ -51,7 +51,37 @@ export function readProfile(
   };
 }
 
-export async function runIdentityBootstrap(
+function localeTag(value: unknown): value is string {
+  return (
+    typeof value === "string" &&
+    value.length <= 35 &&
+    /^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(value)
+  );
+}
+
+function profilePatch(value: unknown): boolean {
+  if (!record(value)) return false;
+  const keys = Object.keys(value);
+  if (
+    !keys.length ||
+    keys.some((key) => key !== "nickname" && key !== "locale")
+  )
+    return false;
+  if (Object.hasOwn(value, "nickname") && value.nickname !== null) {
+    const nickname = value.nickname;
+    if (
+      typeof nickname !== "string" ||
+      !nickname.length ||
+      [...nickname].length > 40 ||
+      nickname.trim() !== nickname ||
+      /[\p{Cc}\u202a-\u202e\u2066-\u2069]/u.test(nickname)
+    )
+      return false;
+  }
+  return !Object.hasOwn(value, "locale") || localeTag(value.locale);
+}
+
+export async function runIdentity(
   request: Request,
   url: URL,
   env: Env,
@@ -75,25 +105,33 @@ export async function runIdentityBootstrap(
   } catch {
     return { status: 400 };
   }
-  if (
-    !exact(body, "installationId", "locale") ||
-    typeof body.installationId !== "string" ||
-    !uuid.test(body.installationId) ||
-    typeof body.locale !== "string" ||
-    body.locale.length > 35 ||
-    !/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(body.locale)
-  )
-    return { status: 400 };
-
-  const response = await requestJson(
-    new URL("/rest/v1/rpc/puzivo_identity_bootstrap", player.config.base),
-    player.config.key,
-    player.token,
-    {
+  let rpc: string;
+  let args: Record<string, unknown>;
+  if (request.method === "PATCH") {
+    if (!profilePatch(body)) return { status: 400 };
+    rpc = "puzivo_update_profile";
+    args = { patch: body, request_key: key };
+  } else {
+    if (
+      !exact(body, "installationId", "locale") ||
+      typeof body.installationId !== "string" ||
+      !uuid.test(body.installationId) ||
+      !localeTag(body.locale)
+    )
+      return { status: 400 };
+    rpc = "puzivo_identity_bootstrap";
+    args = {
       installation_id: body.installationId,
       requested_locale: body.locale,
       request_key: key,
-    },
+    };
+  }
+
+  const response = await requestJson(
+    new URL(`/rest/v1/rpc/${rpc}`, player.config.base),
+    player.config.key,
+    player.token,
+    args,
   );
   if (response.status === 401 || response.status === 429)
     return { status: response.status };
