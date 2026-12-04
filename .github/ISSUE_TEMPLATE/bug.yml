@@ -1,0 +1,15 @@
+name: Bug report
+description: Reproducible defect
+body:
+  - type: input
+    id: requirement
+    attributes:
+      label: Requirement or task ID
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reproduction, expected, actual, device/environment, redacted evidence
+    validations:
+      required: true

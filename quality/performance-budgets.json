@@ -1,0 +1,22 @@
+{
+  "status": "TARGETS_NOT_MEASURED",
+  "referenceDevices": "P03 selects low/mid/high iOS and Android; report models and OS",
+  "targets": {
+    "coldStartP75Ms": 2000,
+    "frameP95Ms": 16.7,
+    "gestureFeedbackP95Ms": 50,
+    "localGeneratorP95Ms": 100,
+    "cachedApiP95Ms": 400,
+    "crashFreeSessionPercent": 99.9,
+    "workerDailyRequestsFree": 100000,
+    "workerCpuMsFree": 10,
+    "dbFreeMB": 500,
+    "r2FreeGBMonth": 10
+  },
+  "rules": [
+    "Measure on release build",
+    "Report percentiles and sample size",
+    "No changing target to hide failure",
+    "Cost alarms at 50/70/85 percent"
+  ]
+}

@@ -1,0 +1,2 @@
+# ADR-0002 — Machine-verifiable foundation
+Accepted design baseline: JSON registries (no parser dependencies), DAG and acceptance mapping, Node standard-library validators, JSON OpenAPI 3.1, reference-only executable permutation model, CI governance. Alternative prose-only rejected due to trace gaps. No fake production code; actual runtime evidence separate. Advanced Codex custom agent syntax deferred until verified. Dependency patch lock deferred to reproducible native build. 

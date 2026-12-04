@@ -1,0 +1,15 @@
+name: Engineering task
+description: Traceable implementation task
+body:
+  - type: input
+    id: task
+    attributes:
+      label: Task ID from registry
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria, dependencies, commands, security and rollback
+    validations:
+      required: true

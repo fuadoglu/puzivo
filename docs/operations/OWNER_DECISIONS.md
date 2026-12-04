@@ -1,0 +1,4 @@
+# Owner decisions and blockers
+Fixed: PUZIVO, puzivo.me, portrait, one-finger, optional registration, multilingual, global/country ranks, own leagues, private photo invites, automatic difficulty, direct geo ads, free-first.
+Open before affected release: repository private visibility (owner action), trademark clearance/domain ownership, legal entity/markets and age policy, private media moderation provider/response team, store accounts/signing, consent provider/ad network configuration, content licenses, privacy/retention legal review, paid upgrade budgets, release authorization. None blocks isolated local game engineering. 
+Engineering choices pending evidence: SDK exact patches, group gesture UX, 2:3 vs 3:4 portrait, score timing calibration, device fairness, hosted processor cost, final ad caps and difficulty. Use ADR, do not silently override fixed constraints. 

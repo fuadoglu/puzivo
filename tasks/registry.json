@@ -1,0 +1,1360 @@
+{
+  "version": 2,
+  "tasks": [
+    {
+      "id": "P01-001",
+      "phase": "P01",
+      "title": "Toolchain",
+      "dependsOn": [],
+      "requirements": [
+        "PUZ-FOUND-001"
+      ],
+      "acceptanceTests": [
+        "AT-FOUND-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
+    },
+    {
+      "id": "P01-002",
+      "phase": "P01",
+      "title": "CI",
+      "dependsOn": [
+        "P01-001"
+      ],
+      "requirements": [
+        "PUZ-FOUND-002"
+      ],
+      "acceptanceTests": [
+        "AT-FOUND-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
+    },
+    {
+      "id": "P01-003",
+      "phase": "P01",
+      "title": "Cost",
+      "dependsOn": [
+        "P01-002"
+      ],
+      "requirements": [
+        "PUZ-FOUND-003"
+      ],
+      "acceptanceTests": [
+        "AT-FOUND-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
+    },
+    {
+      "id": "P02-001",
+      "phase": "P02",
+      "title": "Portrait",
+      "dependsOn": [
+        "P01-001",
+        "P01-002",
+        "P01-003"
+      ],
+      "requirements": [
+        "PUZ-GAME-001"
+      ],
+      "acceptanceTests": [
+        "AT-GAME-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/game/GAME_RULES.md"
+    },
+    {
+      "id": "P02-002",
+      "phase": "P02",
+      "title": "Swap",
+      "dependsOn": [
+        "P01-001",
+        "P01-002",
+        "P01-003",
+        "P02-001"
+      ],
+      "requirements": [
+        "PUZ-GAME-002"
+      ],
+      "acceptanceTests": [
+        "AT-GAME-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/game/GAME_RULES.md"
+    },
+    {
+      "id": "P02-003",
+      "phase": "P02",
+      "title": "Merge",
+      "dependsOn": [
+        "P01-001",
+        "P01-002",
+        "P01-003",
+        "P02-002"
+      ],
+      "requirements": [
+        "PUZ-GAME-003"
+      ],
+      "acceptanceTests": [
+        "AT-GAME-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/game/GAME_RULES.md"
+    },
+    {
+      "id": "P02-004",
+      "phase": "P02",
+      "title": "Generator",
+      "dependsOn": [
+        "P01-001",
+        "P01-002",
+        "P01-003",
+        "P02-003"
+      ],
+      "requirements": [
+        "PUZ-GAME-004"
+      ],
+      "acceptanceTests": [
+        "AT-GAME-004"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/game/GAME_RULES.md"
+    },
+    {
+      "id": "P02-005",
+      "phase": "P02",
+      "title": "Replay",
+      "dependsOn": [
+        "P01-001",
+        "P01-002",
+        "P01-003",
+        "P02-004"
+      ],
+      "requirements": [
+        "PUZ-GAME-005"
+      ],
+      "acceptanceTests": [
+        "AT-GAME-005"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/game/GAME_RULES.md"
+    },
+    {
+      "id": "P02-006",
+      "phase": "P02",
+      "title": "Difficulty",
+      "dependsOn": [
+        "P01-001",
+        "P01-002",
+        "P01-003",
+        "P02-005"
+      ],
+      "requirements": [
+        "PUZ-GAME-006"
+      ],
+      "acceptanceTests": [
+        "AT-GAME-006"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/game/GAME_RULES.md"
+    },
+    {
+      "id": "P03-001",
+      "phase": "P03",
+      "title": "First play",
+      "dependsOn": [
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006"
+      ],
+      "requirements": [
+        "PUZ-UX-001"
+      ],
+      "acceptanceTests": [
+        "AT-UX-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/ux/UX_SPEC.md"
+    },
+    {
+      "id": "P03-002",
+      "phase": "P03",
+      "title": "Gestures",
+      "dependsOn": [
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006",
+        "P03-001"
+      ],
+      "requirements": [
+        "PUZ-UX-002"
+      ],
+      "acceptanceTests": [
+        "AT-UX-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/ux/UX_SPEC.md"
+    },
+    {
+      "id": "P03-003",
+      "phase": "P03",
+      "title": "Completion",
+      "dependsOn": [
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006",
+        "P03-002"
+      ],
+      "requirements": [
+        "PUZ-UX-003"
+      ],
+      "acceptanceTests": [
+        "AT-UX-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/ux/UX_SPEC.md"
+    },
+    {
+      "id": "P03-004",
+      "phase": "P03",
+      "title": "Navigation",
+      "dependsOn": [
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006",
+        "P03-003"
+      ],
+      "requirements": [
+        "PUZ-UX-004"
+      ],
+      "acceptanceTests": [
+        "AT-UX-004"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/ux/UX_SPEC.md"
+    },
+    {
+      "id": "P03-005",
+      "phase": "P03",
+      "title": "Accessibility",
+      "dependsOn": [
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006",
+        "P03-004"
+      ],
+      "requirements": [
+        "PUZ-UX-005"
+      ],
+      "acceptanceTests": [
+        "AT-UX-005"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/ux/UX_SPEC.md"
+    },
+    {
+      "id": "P04-001",
+      "phase": "P04",
+      "title": "Language",
+      "dependsOn": [
+        "P03-001",
+        "P03-002",
+        "P03-003",
+        "P03-004",
+        "P03-005"
+      ],
+      "requirements": [
+        "PUZ-L10N-001"
+      ],
+      "acceptanceTests": [
+        "AT-L10N-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/IDENTITY_GEO.md"
+    },
+    {
+      "id": "P04-002",
+      "phase": "P04",
+      "title": "Design",
+      "dependsOn": [
+        "P03-001",
+        "P03-002",
+        "P03-003",
+        "P03-004",
+        "P03-005",
+        "P04-001"
+      ],
+      "requirements": [
+        "PUZ-L10N-002"
+      ],
+      "acceptanceTests": [
+        "AT-L10N-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/IDENTITY_GEO.md"
+    },
+    {
+      "id": "P04-003",
+      "phase": "P04",
+      "title": "Translation",
+      "dependsOn": [
+        "P03-001",
+        "P03-002",
+        "P03-003",
+        "P03-004",
+        "P03-005",
+        "P04-002"
+      ],
+      "requirements": [
+        "PUZ-L10N-003"
+      ],
+      "acceptanceTests": [
+        "AT-L10N-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/IDENTITY_GEO.md"
+    },
+    {
+      "id": "P05-001",
+      "phase": "P05",
+      "title": "Autosave",
+      "dependsOn": [
+        "P03-001",
+        "P03-002",
+        "P03-003",
+        "P03-004",
+        "P03-005"
+      ],
+      "requirements": [
+        "PUZ-OFF-001"
+      ],
+      "acceptanceTests": [
+        "AT-OFF-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
+    },
+    {
+      "id": "P05-002",
+      "phase": "P05",
+      "title": "Catalog",
+      "dependsOn": [
+        "P03-001",
+        "P03-002",
+        "P03-003",
+        "P03-004",
+        "P03-005",
+        "P05-001"
+      ],
+      "requirements": [
+        "PUZ-OFF-002"
+      ],
+      "acceptanceTests": [
+        "AT-OFF-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
+    },
+    {
+      "id": "P05-003",
+      "phase": "P05",
+      "title": "Sync",
+      "dependsOn": [
+        "P03-001",
+        "P03-002",
+        "P03-003",
+        "P03-004",
+        "P03-005",
+        "P05-002"
+      ],
+      "requirements": [
+        "PUZ-OFF-003"
+      ],
+      "acceptanceTests": [
+        "AT-OFF-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
+    },
+    {
+      "id": "P06-001",
+      "phase": "P06",
+      "title": "Schema",
+      "dependsOn": [
+        "P01-001",
+        "P01-002",
+        "P01-003",
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006"
+      ],
+      "requirements": [
+        "PUZ-API-001"
+      ],
+      "acceptanceTests": [
+        "AT-API-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/architecture/DATA_API.md"
+    },
+    {
+      "id": "P06-002",
+      "phase": "P06",
+      "title": "Contract",
+      "dependsOn": [
+        "P01-001",
+        "P01-002",
+        "P01-003",
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006",
+        "P06-001"
+      ],
+      "requirements": [
+        "PUZ-API-002"
+      ],
+      "acceptanceTests": [
+        "AT-API-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/architecture/DATA_API.md"
+    },
+    {
+      "id": "P06-003",
+      "phase": "P06",
+      "title": "Transactions",
+      "dependsOn": [
+        "P01-001",
+        "P01-002",
+        "P01-003",
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006",
+        "P06-002"
+      ],
+      "requirements": [
+        "PUZ-API-003"
+      ],
+      "acceptanceTests": [
+        "AT-API-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/architecture/DATA_API.md"
+    },
+    {
+      "id": "P06-004",
+      "phase": "P06",
+      "title": "Authorization",
+      "dependsOn": [
+        "P01-001",
+        "P01-002",
+        "P01-003",
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006",
+        "P06-003"
+      ],
+      "requirements": [
+        "PUZ-API-004"
+      ],
+      "acceptanceTests": [
+        "AT-API-004"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/architecture/DATA_API.md"
+    },
+    {
+      "id": "P07-001",
+      "phase": "P07",
+      "title": "Guest",
+      "dependsOn": [
+        "P04-001",
+        "P04-002",
+        "P04-003",
+        "P05-001",
+        "P05-002",
+        "P05-003",
+        "P06-001",
+        "P06-002",
+        "P06-003",
+        "P06-004"
+      ],
+      "requirements": [
+        "PUZ-ID-001"
+      ],
+      "acceptanceTests": [
+        "AT-ID-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/IDENTITY_GEO.md"
+    },
+    {
+      "id": "P07-002",
+      "phase": "P07",
+      "title": "Account",
+      "dependsOn": [
+        "P04-001",
+        "P04-002",
+        "P04-003",
+        "P05-001",
+        "P05-002",
+        "P05-003",
+        "P06-001",
+        "P06-002",
+        "P06-003",
+        "P06-004",
+        "P07-001"
+      ],
+      "requirements": [
+        "PUZ-ID-002"
+      ],
+      "acceptanceTests": [
+        "AT-ID-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/IDENTITY_GEO.md"
+    },
+    {
+      "id": "P07-003",
+      "phase": "P07",
+      "title": "Geo",
+      "dependsOn": [
+        "P04-001",
+        "P04-002",
+        "P04-003",
+        "P05-001",
+        "P05-002",
+        "P05-003",
+        "P06-001",
+        "P06-002",
+        "P06-003",
+        "P06-004",
+        "P07-002"
+      ],
+      "requirements": [
+        "PUZ-ID-003"
+      ],
+      "acceptanceTests": [
+        "AT-ID-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/IDENTITY_GEO.md"
+    },
+    {
+      "id": "P07-004",
+      "phase": "P07",
+      "title": "Privacy",
+      "dependsOn": [
+        "P04-001",
+        "P04-002",
+        "P04-003",
+        "P05-001",
+        "P05-002",
+        "P05-003",
+        "P06-001",
+        "P06-002",
+        "P06-003",
+        "P06-004",
+        "P07-003"
+      ],
+      "requirements": [
+        "PUZ-ID-004"
+      ],
+      "acceptanceTests": [
+        "AT-ID-004"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/IDENTITY_GEO.md"
+    },
+    {
+      "id": "P08-001",
+      "phase": "P08",
+      "title": "Upload",
+      "dependsOn": [
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006",
+        "P06-001",
+        "P06-002",
+        "P06-003",
+        "P06-004"
+      ],
+      "requirements": [
+        "PUZ-MEDIA-001"
+      ],
+      "acceptanceTests": [
+        "AT-MEDIA-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/MEDIA.md"
+    },
+    {
+      "id": "P08-002",
+      "phase": "P08",
+      "title": "Process",
+      "dependsOn": [
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006",
+        "P06-001",
+        "P06-002",
+        "P06-003",
+        "P06-004",
+        "P08-001"
+      ],
+      "requirements": [
+        "PUZ-MEDIA-002"
+      ],
+      "acceptanceTests": [
+        "AT-MEDIA-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/MEDIA.md"
+    },
+    {
+      "id": "P08-003",
+      "phase": "P08",
+      "title": "Profiles",
+      "dependsOn": [
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006",
+        "P06-001",
+        "P06-002",
+        "P06-003",
+        "P06-004",
+        "P08-002"
+      ],
+      "requirements": [
+        "PUZ-MEDIA-003"
+      ],
+      "acceptanceTests": [
+        "AT-MEDIA-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/MEDIA.md"
+    },
+    {
+      "id": "P08-004",
+      "phase": "P08",
+      "title": "Catalog",
+      "dependsOn": [
+        "P02-001",
+        "P02-002",
+        "P02-003",
+        "P02-004",
+        "P02-005",
+        "P02-006",
+        "P06-001",
+        "P06-002",
+        "P06-003",
+        "P06-004",
+        "P08-003"
+      ],
+      "requirements": [
+        "PUZ-MEDIA-004"
+      ],
+      "acceptanceTests": [
+        "AT-MEDIA-004"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/MEDIA.md"
+    },
+    {
+      "id": "P09-001",
+      "phase": "P09",
+      "title": "Sessions",
+      "dependsOn": [
+        "P07-001",
+        "P07-002",
+        "P07-003",
+        "P07-004",
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004"
+      ],
+      "requirements": [
+        "PUZ-RANK-001"
+      ],
+      "acceptanceTests": [
+        "AT-RANK-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/COMPETITION.md"
+    },
+    {
+      "id": "P09-002",
+      "phase": "P09",
+      "title": "Scoring",
+      "dependsOn": [
+        "P07-001",
+        "P07-002",
+        "P07-003",
+        "P07-004",
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004",
+        "P09-001"
+      ],
+      "requirements": [
+        "PUZ-RANK-002"
+      ],
+      "acceptanceTests": [
+        "AT-RANK-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/COMPETITION.md"
+    },
+    {
+      "id": "P09-003",
+      "phase": "P09",
+      "title": "Boards",
+      "dependsOn": [
+        "P07-001",
+        "P07-002",
+        "P07-003",
+        "P07-004",
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004",
+        "P09-002"
+      ],
+      "requirements": [
+        "PUZ-RANK-003"
+      ],
+      "acceptanceTests": [
+        "AT-RANK-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/COMPETITION.md"
+    },
+    {
+      "id": "P09-004",
+      "phase": "P09",
+      "title": "Integrity",
+      "dependsOn": [
+        "P07-001",
+        "P07-002",
+        "P07-003",
+        "P07-004",
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004",
+        "P09-003"
+      ],
+      "requirements": [
+        "PUZ-RANK-004"
+      ],
+      "acceptanceTests": [
+        "AT-RANK-004"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/COMPETITION.md"
+    },
+    {
+      "id": "P10-001",
+      "phase": "P10",
+      "title": "Create",
+      "dependsOn": [
+        "P09-001",
+        "P09-002",
+        "P09-003",
+        "P09-004"
+      ],
+      "requirements": [
+        "PUZ-LEAGUE-001"
+      ],
+      "acceptanceTests": [
+        "AT-LEAGUE-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/COMPETITION.md"
+    },
+    {
+      "id": "P10-002",
+      "phase": "P10",
+      "title": "Invite",
+      "dependsOn": [
+        "P09-001",
+        "P09-002",
+        "P09-003",
+        "P09-004",
+        "P10-001"
+      ],
+      "requirements": [
+        "PUZ-LEAGUE-002"
+      ],
+      "acceptanceTests": [
+        "AT-LEAGUE-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/COMPETITION.md"
+    },
+    {
+      "id": "P10-003",
+      "phase": "P10",
+      "title": "Season",
+      "dependsOn": [
+        "P09-001",
+        "P09-002",
+        "P09-003",
+        "P09-004",
+        "P10-002"
+      ],
+      "requirements": [
+        "PUZ-LEAGUE-003"
+      ],
+      "acceptanceTests": [
+        "AT-LEAGUE-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/COMPETITION.md"
+    },
+    {
+      "id": "P10-004",
+      "phase": "P10",
+      "title": "Social",
+      "dependsOn": [
+        "P09-001",
+        "P09-002",
+        "P09-003",
+        "P09-004",
+        "P10-003"
+      ],
+      "requirements": [
+        "PUZ-LEAGUE-004"
+      ],
+      "acceptanceTests": [
+        "AT-LEAGUE-004"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/COMPETITION.md"
+    },
+    {
+      "id": "P11-001",
+      "phase": "P11",
+      "title": "Local",
+      "dependsOn": [
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004",
+        "P10-001",
+        "P10-002",
+        "P10-003",
+        "P10-004"
+      ],
+      "requirements": [
+        "PUZ-PRIVATE-001"
+      ],
+      "acceptanceTests": [
+        "AT-PRIVATE-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/MEDIA.md"
+    },
+    {
+      "id": "P11-002",
+      "phase": "P11",
+      "title": "Share",
+      "dependsOn": [
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004",
+        "P10-001",
+        "P10-002",
+        "P10-003",
+        "P10-004",
+        "P11-001"
+      ],
+      "requirements": [
+        "PUZ-PRIVATE-002"
+      ],
+      "acceptanceTests": [
+        "AT-PRIVATE-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/MEDIA.md"
+    },
+    {
+      "id": "P11-003",
+      "phase": "P11",
+      "title": "Revoke",
+      "dependsOn": [
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004",
+        "P10-001",
+        "P10-002",
+        "P10-003",
+        "P10-004",
+        "P11-002"
+      ],
+      "requirements": [
+        "PUZ-PRIVATE-003"
+      ],
+      "acceptanceTests": [
+        "AT-PRIVATE-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/MEDIA.md"
+    },
+    {
+      "id": "P11-004",
+      "phase": "P11",
+      "title": "Processor",
+      "dependsOn": [
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004",
+        "P10-001",
+        "P10-002",
+        "P10-003",
+        "P10-004",
+        "P11-003"
+      ],
+      "requirements": [
+        "PUZ-PRIVATE-004"
+      ],
+      "acceptanceTests": [
+        "AT-PRIVATE-004"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/MEDIA.md"
+    },
+    {
+      "id": "P12-001",
+      "phase": "P12",
+      "title": "Eligibility",
+      "dependsOn": [
+        "P07-001",
+        "P07-002",
+        "P07-003",
+        "P07-004",
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004"
+      ],
+      "requirements": [
+        "PUZ-ADS-001"
+      ],
+      "acceptanceTests": [
+        "AT-ADS-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/ADVERTISING.md"
+    },
+    {
+      "id": "P12-002",
+      "phase": "P12",
+      "title": "Campaign",
+      "dependsOn": [
+        "P07-001",
+        "P07-002",
+        "P07-003",
+        "P07-004",
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004",
+        "P12-001"
+      ],
+      "requirements": [
+        "PUZ-ADS-002"
+      ],
+      "acceptanceTests": [
+        "AT-ADS-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/ADVERTISING.md"
+    },
+    {
+      "id": "P12-003",
+      "phase": "P12",
+      "title": "Ledger",
+      "dependsOn": [
+        "P07-001",
+        "P07-002",
+        "P07-003",
+        "P07-004",
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004",
+        "P12-002"
+      ],
+      "requirements": [
+        "PUZ-ADS-003"
+      ],
+      "acceptanceTests": [
+        "AT-ADS-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/ADVERTISING.md"
+    },
+    {
+      "id": "P12-004",
+      "phase": "P12",
+      "title": "Network",
+      "dependsOn": [
+        "P07-001",
+        "P07-002",
+        "P07-003",
+        "P07-004",
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004",
+        "P12-003"
+      ],
+      "requirements": [
+        "PUZ-ADS-004"
+      ],
+      "acceptanceTests": [
+        "AT-ADS-004"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/ADVERTISING.md"
+    },
+    {
+      "id": "P12-005",
+      "phase": "P12",
+      "title": "Reports",
+      "dependsOn": [
+        "P07-001",
+        "P07-002",
+        "P07-003",
+        "P07-004",
+        "P08-001",
+        "P08-002",
+        "P08-003",
+        "P08-004",
+        "P12-004"
+      ],
+      "requirements": [
+        "PUZ-ADS-005"
+      ],
+      "acceptanceTests": [
+        "AT-ADS-005"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/ADVERTISING.md"
+    },
+    {
+      "id": "P13-001",
+      "phase": "P13",
+      "title": "RBAC",
+      "dependsOn": [
+        "P09-001",
+        "P09-002",
+        "P09-003",
+        "P09-004",
+        "P10-001",
+        "P10-002",
+        "P10-003",
+        "P10-004",
+        "P11-001",
+        "P11-002",
+        "P11-003",
+        "P11-004",
+        "P12-001",
+        "P12-002",
+        "P12-003",
+        "P12-004",
+        "P12-005"
+      ],
+      "requirements": [
+        "PUZ-ADMIN-001"
+      ],
+      "acceptanceTests": [
+        "AT-ADMIN-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/ADMIN.md"
+    },
+    {
+      "id": "P13-002",
+      "phase": "P13",
+      "title": "CMS",
+      "dependsOn": [
+        "P09-001",
+        "P09-002",
+        "P09-003",
+        "P09-004",
+        "P10-001",
+        "P10-002",
+        "P10-003",
+        "P10-004",
+        "P11-001",
+        "P11-002",
+        "P11-003",
+        "P11-004",
+        "P12-001",
+        "P12-002",
+        "P12-003",
+        "P12-004",
+        "P12-005",
+        "P13-001"
+      ],
+      "requirements": [
+        "PUZ-ADMIN-002"
+      ],
+      "acceptanceTests": [
+        "AT-ADMIN-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/ADMIN.md"
+    },
+    {
+      "id": "P13-003",
+      "phase": "P13",
+      "title": "Ops",
+      "dependsOn": [
+        "P09-001",
+        "P09-002",
+        "P09-003",
+        "P09-004",
+        "P10-001",
+        "P10-002",
+        "P10-003",
+        "P10-004",
+        "P11-001",
+        "P11-002",
+        "P11-003",
+        "P11-004",
+        "P12-001",
+        "P12-002",
+        "P12-003",
+        "P12-004",
+        "P12-005",
+        "P13-002"
+      ],
+      "requirements": [
+        "PUZ-ADMIN-003"
+      ],
+      "acceptanceTests": [
+        "AT-ADMIN-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/product/ADMIN.md"
+    },
+    {
+      "id": "P14-001",
+      "phase": "P14",
+      "title": "Security",
+      "dependsOn": [
+        "P13-001",
+        "P13-002",
+        "P13-003"
+      ],
+      "requirements": [
+        "PUZ-QA-001"
+      ],
+      "acceptanceTests": [
+        "AT-QA-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/testing/QUALITY.md"
+    },
+    {
+      "id": "P14-002",
+      "phase": "P14",
+      "title": "Performance",
+      "dependsOn": [
+        "P13-001",
+        "P13-002",
+        "P13-003",
+        "P14-001"
+      ],
+      "requirements": [
+        "PUZ-QA-002"
+      ],
+      "acceptanceTests": [
+        "AT-QA-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/testing/QUALITY.md"
+    },
+    {
+      "id": "P14-003",
+      "phase": "P14",
+      "title": "Compliance",
+      "dependsOn": [
+        "P13-001",
+        "P13-002",
+        "P13-003",
+        "P14-002"
+      ],
+      "requirements": [
+        "PUZ-QA-003"
+      ],
+      "acceptanceTests": [
+        "AT-QA-003"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/testing/QUALITY.md"
+    },
+    {
+      "id": "P14-004",
+      "phase": "P14",
+      "title": "Recovery",
+      "dependsOn": [
+        "P13-001",
+        "P13-002",
+        "P13-003",
+        "P14-003"
+      ],
+      "requirements": [
+        "PUZ-QA-004"
+      ],
+      "acceptanceTests": [
+        "AT-QA-004"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/testing/QUALITY.md"
+    },
+    {
+      "id": "P15-001",
+      "phase": "P15",
+      "title": "Release",
+      "dependsOn": [
+        "P14-001",
+        "P14-002",
+        "P14-003",
+        "P14-004"
+      ],
+      "requirements": [
+        "PUZ-REL-001"
+      ],
+      "acceptanceTests": [
+        "AT-REL-001"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/testing/QUALITY.md"
+    },
+    {
+      "id": "P15-002",
+      "phase": "P15",
+      "title": "Operations",
+      "dependsOn": [
+        "P14-001",
+        "P14-002",
+        "P14-003",
+        "P14-004",
+        "P15-001"
+      ],
+      "requirements": [
+        "PUZ-REL-002"
+      ],
+      "acceptanceTests": [
+        "AT-REL-002"
+      ],
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "spec": "docs/testing/QUALITY.md"
+    }
+  ]
+}

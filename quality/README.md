@@ -1,0 +1,2 @@
+# Quality registry
+Run `node scripts/validate-foundation.mjs` and `node --test scripts/foundation.test.mjs` from repo root. Structural checks are not semantic proof, release gates or application tests. JSON registries are authoritative for task/test status; evidence is required for VERIFIED and dependencies must be verified. ROADMAP is phase overview, STATUS summary. No manual status promotion without evidence. P01 adds full CI/build/test toolchain. 

@@ -1,0 +1,411 @@
+{
+  "version": 2,
+  "tests": [
+    {
+      "id": "AT-FOUND-001",
+      "requirement": "PUZ-FOUND-001",
+      "criteria": "Fresh checkout frozen install, expo-doctor and native dev builds; record exact versions and failures.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-FOUND-002",
+      "requirement": "PUZ-FOUND-002",
+      "criteria": "CI on clean branch runs required checks; failed check prevents readiness.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-FOUND-003",
+      "requirement": "PUZ-FOUND-003",
+      "criteria": "Record current source, account limits and usage alarms; no paid resource created.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-GAME-001",
+      "requirement": "PUZ-GAME-001",
+      "criteria": "Every supported grid renders without stretch or coordinate mirroring.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-GAME-002",
+      "requirement": "PUZ-GAME-002",
+      "criteria": "Permutation conserved; invalid operation no-op; every board constructively solvable.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-GAME-003",
+      "requirement": "PUZ-GAME-003",
+      "criteria": "Golden adjacency tests including row-wrap, split and rejoin.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-GAME-004",
+      "requirement": "PUZ-GAME-004",
+      "criteria": "100k seeded property cases; identical golden vectors across runtimes.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-GAME-005",
+      "requirement": "PUZ-GAME-005",
+      "criteria": "Malformed, stale, tampered and duplicate submissions rejected; final identity required.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-GAME-006",
+      "requirement": "PUZ-GAME-006",
+      "criteria": "Ranked challenge invariant under player preferences; difficulty can decrease in Relax.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-UX-001",
+      "requirement": "PUZ-UX-001",
+      "criteria": "Fresh offline launch reaches playable curated 2x3 puzzle, no network dependency.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-UX-002",
+      "requirement": "PUZ-UX-002",
+      "criteria": "Real device task success with both hands and small screens; accidental drops no-op.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-UX-003",
+      "requirement": "PUZ-UX-003",
+      "criteria": "No forced transition; final state saved before celebration.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-UX-004",
+      "requirement": "PUZ-UX-004",
+      "criteria": "First-time users find core flows without external explanation.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-UX-005",
+      "requirement": "PUZ-UX-005",
+      "criteria": "VoiceOver/TalkBack checks, 200% text, RTL, high contrast, both orientations of hand use.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-L10N-001",
+      "requirement": "PUZ-L10N-001",
+      "criteria": "Mixed device/geo test vectors and 30 locale key completeness; locale never changes geo.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-L10N-002",
+      "requirement": "PUZ-L10N-002",
+      "criteria": "Visual regression on phone sizes, long labels and RTL; no hidden controls.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-L10N-003",
+      "requirement": "PUZ-L10N-003",
+      "criteria": "All enabled locales pass coverage and linguistic review before enablement.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-OFF-001",
+      "requirement": "PUZ-OFF-001",
+      "criteria": "Kill process mid-write, restart and recover consistent state without duplicate move.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-OFF-002",
+      "requirement": "PUZ-OFF-002",
+      "criteria": "Airplane mode play and resume; storage eviction does not lose current game.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-OFF-003",
+      "requirement": "PUZ-OFF-003",
+      "criteria": "Network loss and duplicate retry preserve progress without score duplication.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-API-001",
+      "requirement": "PUZ-API-001",
+      "criteria": "Fresh and upgrade migration pgTAP, rollback rehearsal and schema drift check.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-API-002",
+      "requirement": "PUZ-API-002",
+      "criteria": "OpenAPI lint, generated client check, negative payload/auth contract tests.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-API-003",
+      "requirement": "PUZ-API-003",
+      "criteria": "Concurrent requests produce one effect; mismatched same key returns 409.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-API-004",
+      "requirement": "PUZ-API-004",
+      "criteria": "Cross-tenant/anonymous/registered/admin matrix tests; no unauthorized write.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-ID-001",
+      "requirement": "PUZ-ID-001",
+      "criteria": "Offline launch works, parallel bootstrap yields one profile and unique player number.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-ID-002",
+      "requirement": "PUZ-ID-002",
+      "criteria": "Link preserves history; merge collision does not double score; uninstall limitation shown.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-ID-003",
+      "requirement": "PUZ-ID-003",
+      "criteria": "Travel, spoofed header, unknown geo, VPN uncertainty and cooldown tests.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-ID-004",
+      "requirement": "PUZ-ID-004",
+      "criteria": "Guest and registered deletion remove access and private assets; audit lawful retention.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-MEDIA-001",
+      "requirement": "PUZ-MEDIA-001",
+      "criteria": "Partial batch failure isolated; retry idempotent; unlicensed asset cannot publish.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-MEDIA-002",
+      "requirement": "PUZ-MEDIA-002",
+      "criteria": "Malformed and oversized image rejected; all published outputs normalized and hashed.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-MEDIA-003",
+      "requirement": "PUZ-MEDIA-003",
+      "criteria": "One asset yields deterministic profiles; old challenge retains original hash.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-MEDIA-004",
+      "requirement": "PUZ-MEDIA-004",
+      "criteria": "Archived assets stop new games; immutable old challenge/replay retained per policy.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-RANK-001",
+      "requirement": "PUZ-RANK-001",
+      "criteria": "Expired, repeated, wrong-version and incomplete attempts rejected.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-RANK-002",
+      "requirement": "PUZ-RANK-002",
+      "criteria": "Stable ties, best 15/21 and seasonal boundary tests; no offline/custom global credit.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-RANK-003",
+      "requirement": "PUZ-RANK-003",
+      "criteria": "Same frozen results project correctly; country change cannot rewrite season.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-RANK-004",
+      "requirement": "PUZ-RANK-004",
+      "criteria": "Synthetic impossible moves rejected; suspicious legal replay can be held, no bot-proof claim.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-LEAGUE-001",
+      "requirement": "PUZ-LEAGUE-001",
+      "criteria": "Create/join/leave/transfer with correct ACL; no orphaned ownership.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-LEAGUE-002",
+      "requirement": "PUZ-LEAGUE-002",
+      "criteria": "Concurrent max-use, replay and revoked token tests.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-LEAGUE-003",
+      "requirement": "PUZ-LEAGUE-003",
+      "criteria": "Rollover and corrections deterministic; no cross-league leakage.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-LEAGUE-004",
+      "requirement": "PUZ-LEAGUE-004",
+      "criteria": "Rate limits and blocked user restrictions enforced.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-PRIVATE-001",
+      "requirement": "PUZ-PRIVATE-001",
+      "criteria": "Network inspection confirms zero private photo traffic in local mode.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-PRIVATE-002",
+      "requirement": "PUZ-PRIVATE-002",
+      "criteria": "Unapproved photo inaccessible, membership checked before signed URL.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-PRIVATE-003",
+      "requirement": "PUZ-PRIVATE-003",
+      "criteria": "New access denied immediately; previously downloaded copy limitation documented.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-PRIVATE-004",
+      "requirement": "PUZ-PRIVATE-004",
+      "criteria": "Abuse tests and recovery evidence; feature stays disabled until trusted pipeline ready.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-ADS-001",
+      "requirement": "PUZ-ADS-001",
+      "criteria": "Unknown/spoofed geo denied, first session/game/competition never interrupted.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-ADS-002",
+      "requirement": "PUZ-ADS-002",
+      "criteria": "Date, country, language, budget and pause test; explicit sponsorship label.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-ADS-003",
+      "requirement": "PUZ-ADS-003",
+      "criteria": "Parallel decisions cannot exceed budget; duplicate event never bills twice.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-ADS-004",
+      "requirement": "PUZ-ADS-004",
+      "criteria": "Consent denied, no-fill, crash and direct success paths do not double-show.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-ADS-005",
+      "requirement": "PUZ-ADS-005",
+      "criteria": "Verified fixture reconciliation; no raw player identity in advertiser report.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-ADMIN-001",
+      "requirement": "PUZ-ADMIN-001",
+      "criteria": "Role matrix and denied cross-role endpoints tested server-side.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-ADMIN-002",
+      "requirement": "PUZ-ADMIN-002",
+      "criteria": "End-to-end admin workflows, no fake values; pause/rollback tested.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-ADMIN-003",
+      "requirement": "PUZ-ADMIN-003",
+      "criteria": "Quota warnings, immutable history and safe destructive action confirmation.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-QA-001",
+      "requirement": "PUZ-QA-001",
+      "criteria": "No open critical/high defects; independent review when available.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-QA-002",
+      "requirement": "PUZ-QA-002",
+      "criteria": "Named devices and 1k/5k/10k DAU scenarios; actual percentiles and limits.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-QA-003",
+      "requirement": "PUZ-QA-003",
+      "criteria": "Owner-approved evidence and unresolved blockers recorded; no unsupported claims.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-QA-004",
+      "requirement": "PUZ-QA-004",
+      "criteria": "Staging recovery and rollback proven with measured RPO/RTO.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-REL-001",
+      "requirement": "PUZ-REL-001",
+      "criteria": "G0–G8 evidence, staging smoke, owner approval before publishing.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    {
+      "id": "AT-REL-002",
+      "requirement": "PUZ-REL-002",
+      "criteria": "Canary stop/rollback, incident owner and documented metrics.",
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    }
+  ]
+}
