@@ -6,6 +6,7 @@
 - Added versioned worldwide catalog and own-profile reads backed by Supabase RLS, HTTP contract tests and a disposable real-service smoke check.
 - Added public bootstrap and versioned country reference data, plus signed-in official challenge discovery and own-session result polling. Verified the read paths against local Supabase Auth and PostgREST.
 - Added standalone private puzzle metadata, invitations, grants and revocation behind a database switch that defaults to disabled. Verified access controls and concurrent redemption against disposable local Supabase.
+- Added private leagues with scoped membership and roster reads, owner transfer, member management and hashed invitations. Verified roles and concurrent invite caps against local Supabase.
 - Hardened the foundation’s evidence checks, task dependencies and release ordering while preserving native and owner approval gates.
 - Extended OpenAPI for geographic ranking windows, account deletion and export, private puzzle invites and ad authorization and accounting. Added a generated typed Fetch client and schema checks.
 - Pinned and verified the portable Expo, React, TypeScript and pnpm workspace. Added local browser checks and configured read-only CI.

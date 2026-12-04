@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "revision": "a5107b334a879e968d8a177185201b1fd884177d",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, pnpm 11.27.0, disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "p06-private-league-migrations",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "150 pgTAP assertions passed on each of fresh and populated upgrade databases, including 31 league cases. Seven additive rollback rehearsals and schema comparison passed.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-private-league-contract",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "18 Worker HTTP tests and five generated-client tests passed. OpenAPI lint and foundation validation passed.",
+      "subjects": ["P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-private-league-supabase-http",
+      "command": "bash scripts/check-read-integration.sh",
+      "result": "12 league operations passed with signed guest and registered accounts. A direct outsider got 404, a concurrent last-use race made one membership, and transfer, revocation, leave, removal and roster isolation passed while hosted photo sharing stayed disabled.",
+      "subjects": ["P06-001", "AT-API-001", "P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}
