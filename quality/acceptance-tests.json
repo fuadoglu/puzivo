@@ -200,7 +200,7 @@
       "id": "AT-API-001",
       "requirement": "PUZ-API-001",
       "criteria": "Fresh and upgrade migration pgTAP, rollback rehearsal and schema drift check.",
-      "status": "NOT_VERIFIED",
+      "status": "VERIFIED",
       "evidence": [
         "reports/verification/p06-identity-2026-12-04.json",
         "reports/verification/p06-reads-2026-12-04.json",
@@ -217,7 +217,14 @@
         "reports/verification/p06-ad-accounting-2026-12-04.json",
         "reports/verification/p06-league-seasons-2026-12-04.json",
         "reports/verification/p06-official-score-ledger-2026-12-04.json",
-        "reports/verification/p06-ranking-country-history-2026-12-04.json"
+        "reports/verification/p06-ranking-country-history-2026-12-04.json",
+        "reports/verification/p06-schema-acceptance-2026-12-04.json"
+      ],
+      "requiredChecks": [
+        "api-schema-migrations",
+        "api-schema-security",
+        "api-schema-recovery-and-race",
+        "api-schema-supabase-http"
       ]
     },
     {
