@@ -12,6 +12,28 @@
     "typecheck": {
       "dependsOn": ["^build"],
       "outputs": []
+    },
+    "@puzivo/api-client#build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/contracts/openapi.json"],
+      "outputs": ["dist/**", "generated/schema.ts"]
+    },
+    "@puzivo/api-client#typecheck": {
+      "dependsOn": ["build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/contracts/openapi.json"],
+      "outputs": []
+    },
+    "@puzivo/api-client#test": {
+      "dependsOn": ["build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/contracts/openapi.json"],
+      "outputs": []
+    },
+    "@puzivo/game-engine#test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/specs/generator-vectors.json"
+      ],
+      "outputs": []
     }
   }
 }

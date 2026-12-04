@@ -7,7 +7,7 @@ Deny all unspecified rights. Guest means authenticated anonymous account, not un
 | Official result | public sanitized rank | own submit via server | same | same | audited correction, never direct update |
 | Private media | none | own upload to quarantine | read via short signed URL if granted | revoke/delete | moderator case-scoped access |
 | League | no private metadata | create/join via invite | own league read/leave | manage roles/invite/transfer | moderator scoped |
-| Invite token | redeem via server with auth | redeem | no raw token list | issue/revoke | audited support |
+| Invite token | none | redeem via server with auth | no raw token list | issue/revoke | audited support |
 | Campaign | none | eligible creative only | same | same | ad manager scoped CRUD |
 | Budget ledger | none | none | none | none | analyst aggregate; privileged service transaction |
 | Audit | none | none | none | none | security/admin read; append-only service |

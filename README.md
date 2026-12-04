@@ -20,7 +20,7 @@ Portrait-first picture puzzle game · Global social competition platform
 </div>
 
 > [!IMPORTANT]
-> **Layihə statusu / Project status:** Foundation 2.0 — pre-implementation. Aşağıdakı məhsul imkanları planlaşdırılan release əhatəsidir; hazır tətbiq, canlı API və market buraxılışı deyil. / The capabilities below describe the planned release scope, not an already deployed application, live API, or store release. See [STATUS.md](STATUS.md) and [verification evidence](reports/foundation/2026-12-04.md). Website and support address are designated contacts; their operational availability has not been verified.
+> **Layihə statusu / Project status:** Foundation 2.0 hardening and early implementation. Aşağıdakı məhsul imkanları planlaşdırılan release əhatəsidir; hazır tətbiq, canlı API və market buraxılışı deyil. / The capabilities below describe the planned release scope, not an already deployed application, live API, or store release. See [STATUS.md](STATUS.md) and [verification evidence](reports/foundation/2026-12-04.md). Website and support address are designated contacts; their operational availability has not been verified.
 
 ---
 
@@ -136,7 +136,7 @@ Qonaq progressi lokal saxlanılır, online hesab yarandıqda sabit public oyunç
 | Engineering | pnpm, Turborepo, GitHub Actions |
 | QA | Vitest, fast-check, Playwright, Maestro, pgTAP, k6 |
 
-SDK 58 ilkin namizəddir; dəqiq stabil versiyalar, lisenziyalar, lockfile və native uyğunluq P01-də faktiki build ilə təsdiqlənəcək. Bu cədvəl artıq quraşdırılmış dependency siyahısı deyil.
+SDK 58.1.1 və uyğun paketlər lockfile-da sabitlənib. Native development build və cihaz yoxlamaları P01-004-ə daxildir.
 
 [Texniki arxitektura](docs/architecture/TECHNICAL_ARCHITECTURE.md) · [Technology matrix](docs/architecture/TECHNOLOGY_MATRIX.md) · [ADR](docs/adr/0001-baseline.md).
 
@@ -214,7 +214,7 @@ Təhlükəsizlik boşluğu üçün [SECURITY.md](SECURITY.md) qaydalarına əmə
 
 ## <img src="docs/assets/readme/icons/book.svg" width="24" height="24" alt=""> 09 · Repository və mühəndislik idarəetməsi
 
-Repository hazırda Foundation 2.0 mərhələsindədir. Mövcud əsas struktur:
+Repository Foundation 2.0 bazası üzərində ilk tətbiq modullarını qurur. İcra vəziyyəti STATUS.md-də qeyd olunur.
 
 ```text
 puzivo/
@@ -277,7 +277,7 @@ G0–G8 gate-ləri sənəd, arxitektura, mühərrik, UX, funksionallıq, təhlü
 
 ## <img src="docs/assets/readme/icons/terminal.svg" width="24" height="24" alt=""> 11 · Developer və Codex üçün başlanğıc
 
-Hazırkı mərhələdə yalnız foundation yoxlamalarını icra etmək mümkündür. Node.js 22+ və Git lazımdır; mobil build üçün gələcək toolchain P01-də müəyyən edilir.
+Foundation yoxlamaları və portativ workspace build-i Node.js 24.22.2 ilə işləyir. Quraşdırma və build əmrləri üçün [lokal development təlimatına](docs/operations/DEVELOPMENT.md) baxın.
 
 ```bash
 git clone https://github.com/fuadoglu/puzivo.git
@@ -420,7 +420,7 @@ Guest progress is stored locally; a permanent public player number is allocated 
 | Engineering | pnpm, Turborepo, GitHub Actions |
 | QA | Vitest, fast-check, Playwright, Maestro, pgTAP, k6 |
 
-SDK 58 is the initial candidate. Exact stable dependencies, licensing, lockfile and native compatibility require P01 verification and actual builds. This is not an installed dependency inventory.
+The lockfile pins Expo 58.1.1 and its portable workspace dependencies. P01-004 tracks native development builds and device checks.
 
 [Technical architecture](docs/architecture/TECHNICAL_ARCHITECTURE.md) · [Technology matrix](docs/architecture/TECHNOLOGY_MATRIX.md) · [ADR](docs/adr/0001-baseline.md).
 
@@ -482,7 +482,7 @@ Follow [SECURITY.md](SECURITY.md) for vulnerability reporting; never publish cre
 
 ## <img src="docs/assets/readme/icons/book.svg" width="24" height="24" alt=""> 09 · Repository and engineering governance
 
-Foundation 2.0 is the current documented baseline. The [repository tree above](#az-repo) distinguishes existing specifications and executable foundation checks from future production packages.
+Foundation 2.0 underpins the workspace and early implementation. STATUS records the verified tasks and outstanding runtime evidence.
 
 | Governing artifact | Purpose |
 |---|---|
@@ -497,7 +497,7 @@ Foundation 2.0 is the current documented baseline. The [repository tree above](#
 | [Foundation audit](docs/audit/FOUNDATION_V2.md) / [Evidence](reports/foundation/2026-12-04.md) | Audit and actual evidence |
 | [Owner decisions](docs/operations/OWNER_DECISIONS.md) | Outstanding decisions and release blockers |
 
-The target monorepo will grow into `apps/mobile`, `apps/web`, `apps/admin`, shared `packages/`, `workers/`, `media-worker/`, `supabase/` and infrastructure configuration. These are planned modules, not existing production apps.
+The monorepo contains the mobile, web and admin build entry points, plus shared engine and API packages. Workers, media processing and deployment infrastructure are planned.
 
 <a id="en-roadmap"></a>
 
@@ -528,7 +528,7 @@ G0–G8 require actual evidence for specifications, architecture, engine, UX, fu
 
 ## <img src="docs/assets/readme/icons/terminal.svg" width="24" height="24" alt=""> 11 · Getting started — developers and Codex
 
-At this phase, only the foundation checks are executable. Git and Node.js 22+ are required; the mobile toolchain will be pinned in P01.
+Use Git and Node.js 24.22.2. The [local development guide](docs/operations/DEVELOPMENT.md) covers the locked workspace, portable builds and native prerequisites.
 
 ```bash
 git clone https://github.com/fuadoglu/puzivo.git
@@ -537,7 +537,7 @@ node scripts/validate-foundation.mjs
 node --test scripts/foundation.test.mjs
 ```
 
-The checks require no dependency installation, server credentials or paid infrastructure. There is not yet a command to launch the production app.
+The foundation commands run before dependency installation. Workspace builds and browser smoke run locally without cloud credentials.
 
 **Codex:** read [AGENTS.md](AGENTS.md), [PRODUCT_CONSTITUTION.md](PRODUCT_CONSTITUTION.md), [PLANS.md](PLANS.md), [STATUS.md](STATUS.md), [ROADMAP.md](ROADMAP.md) and [CODEX_HANDOFF.md](CODEX_HANDOFF.md). Start with [P01-001](tasks/P01-001.md), then take dependency-ready tasks from the registry. Every change requires applicable tests, red-team review, evidence, ADR and status updates. No paid provisioning or production release without owner approval.
 

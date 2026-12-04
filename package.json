@@ -1,6 +1,7 @@
 {
   "name": "puzivo",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@11.27.0",
   "engines": {
     "node": "24.22.2"
@@ -14,7 +15,8 @@
     "test": "node scripts/validate-foundation.mjs && node --test scripts/foundation.test.mjs && turbo run test",
     "build": "turbo run build",
     "test:browser": "playwright test",
-    "check:expo": "pnpm --filter @puzivo/mobile check:expo"
+    "check:expo": "pnpm --filter @puzivo/mobile check:expo",
+    "test:hermes": "pnpm --filter @puzivo/game-engine build && pnpm --filter @puzivo/web exec vite build --config ../../tests/hermes/vite.config.mjs && node scripts/run-hermes-vectors.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

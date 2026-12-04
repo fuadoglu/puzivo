@@ -7828,12 +7828,20 @@
             "items": {
               "$ref": "#/components/schemas/Move"
             },
-            "maxItems": 2000
+            "maxItems": 2000,
+            "minItems": 1
+          },
+          "replayVersion": {
+            "type": "string",
+            "enum": [
+              "replay-v1"
+            ]
           }
         },
         "required": [
           "nonce",
-          "moves"
+          "moves",
+          "replayVersion"
         ]
       },
       "RankEntry": {
@@ -8324,12 +8332,14 @@
           "totalBudgetMinor": {
             "type": "string",
             "pattern": "^(0|[1-9][0-9]{0,18})$",
-            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
+            "description": "Base 10 integer minor units. The server bounds the value at 9223372036854775 before converting to milli-minor units.",
+            "maxLength": 16
           },
           "dailyBudgetMinor": {
             "type": "string",
             "pattern": "^(0|[1-9][0-9]{0,18})$",
-            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
+            "description": "Base 10 integer minor units. The server bounds the value at 9223372036854775 before converting to milli-minor units.",
+            "maxLength": 16
           },
           "placements": {
             "type": "array",
@@ -8880,12 +8890,14 @@
           "totalBudgetMinor": {
             "type": "string",
             "pattern": "^(0|[1-9][0-9]{0,18})$",
-            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
+            "description": "Base 10 integer minor units. The server bounds the value at 9223372036854775 before converting to milli-minor units.",
+            "maxLength": 16
           },
           "dailyBudgetMinor": {
             "type": "string",
             "pattern": "^(0|[1-9][0-9]{0,18})$",
-            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
+            "description": "Base 10 integer minor units. The server bounds the value at 9223372036854775 before converting to milli-minor units.",
+            "maxLength": 16
           },
           "placements": {
             "type": "array",
@@ -9932,7 +9944,8 @@
           "priceMinor": {
             "type": "string",
             "pattern": "^(0|[1-9][0-9]{0,18})$",
-            "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
+            "description": "Base 10 integer minor units. The server bounds the value at 9223372036854775 before converting to milli-minor units.",
+            "maxLength": 16
           },
           "currency": {
             "type": "string",
@@ -10083,7 +10096,7 @@
           },
           "receipt": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
             "description": "Canonical base64url without padding for 32 cryptographically random bytes."
           },
           "reauthProof": {

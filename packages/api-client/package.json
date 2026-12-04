@@ -1,0 +1,27 @@
+{
+  "name": "@puzivo/api-client",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "generate": "openapi-typescript ../../contracts/openapi.json -o generated/schema.ts",
+    "build": "pnpm generate && pnpm -w exec tsc -p packages/api-client/tsconfig.json",
+    "typecheck": "pnpm -w exec tsc --noEmit -p packages/api-client/tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "openapi-typescript": "7.13.0"
+  },
+  "dependencies": {
+    "openapi-fetch": "0.17.0"
+  }
+}
