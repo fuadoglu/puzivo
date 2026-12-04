@@ -118,3 +118,7 @@ jobs:
       - name: Build, launch and exercise the development app
         shell: bash
         run: bash scripts/check-native-development.sh ${{ matrix.platform }}
+      - name: Verify fresh offline first play on Android
+        if: matrix.platform == 'android'
+        shell: bash
+        run: bash scripts/check-android-first-play.sh
