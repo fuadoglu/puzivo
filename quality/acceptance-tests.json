@@ -22,9 +22,9 @@
       "id": "AT-FOUND-002",
       "requirement": "PUZ-FOUND-002",
       "criteria": "CI on clean branch runs required checks; failed check prevents readiness.",
-      "status": "NOT_VERIFIED",
+      "status": "VERIFIED",
       "evidence": [
-        "reports/verification/p01-portable-2026-12-04.json"
+        "reports/verification/p01-ci-2026-12-04.json"
       ],
       "requiredChecks": [
         "workspace-ci",

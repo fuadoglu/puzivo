@@ -21,7 +21,7 @@
       "task": "P01-002",
       "test": "AT-FOUND-002",
       "priority": "MUST",
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-FOUND-003",

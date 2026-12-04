@@ -31,9 +31,9 @@
       "acceptanceTests": [
         "AT-FOUND-002"
       ],
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "evidence": [
-        "reports/verification/p01-portable-2026-12-04.json"
+        "reports/verification/p01-ci-2026-12-04.json"
       ],
       "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
     },
