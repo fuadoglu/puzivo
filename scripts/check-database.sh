@@ -20,7 +20,15 @@ database() {
 
 dump_schema() {
   docker exec "$container" pg_dump -U postgres -d "$1" --schema=puzivo --schema=public \
-    --schema-only --no-owner | sed -E '/^\\(un)?restrict /d'
+    --schema=puzivo_rpc --schema-only --no-owner | sed -E '/^\\(un)?restrict /d'
+}
+
+restore_schema() {
+  # pg_dump may add redundant grouping during a parse/dump cycle. PostgreSQL's
+  # pretty printer normalizes CHECK expression grouping for the restore diff.
+  dump_schema "$1" | sed -E '/^[[:space:]]*$/d; /^[[:space:]]+CONSTRAINT .* CHECK \(/d'
+  database -d "$1" -c "SELECT conrelid::regclass, conname, pg_get_constraintdef(oid, true)
+    FROM pg_constraint WHERE contype = 'c' AND connamespace = 'puzivo'::regnamespace ORDER BY conrelid::regclass::text, conname"
 }
 
 for ((attempt = 0; attempt < 30; attempt++)); do
@@ -87,3 +95,15 @@ fresh_schema="$(dump_schema postgres)"
 upgrade_schema="$(dump_schema puzivo_upgrade)"
 diff -u <(printf '%s\n' "$fresh_schema") <(printf '%s\n' "$upgrade_schema")
 printf '%s\n' 'Fresh and upgrade schema match. Existing identity, installation and catalog data were preserved.'
+
+database -d puzivo_upgrade < supabase/tests/restore/seed.sql
+archive=/tmp/puzivo-restore-fixture.dump
+started=$SECONDS
+docker exec "$container" sh -c 'umask 077; pg_dump -U postgres -d puzivo_upgrade --format=custom --file="$1"' sh "$archive"
+database -c 'CREATE DATABASE puzivo_restore TEMPLATE template0;'
+docker exec "$container" pg_restore -U supabase_admin -d puzivo_restore --single-transaction "$archive"
+source_restore_schema="$(restore_schema puzivo_upgrade)"
+target_restore_schema="$(restore_schema puzivo_restore)"
+diff -u <(printf '%s\n' "$source_restore_schema") <(printf '%s\n' "$target_restore_schema")
+database -d puzivo_restore < supabase/tests/restore/verify.sql
+printf 'Disposable logical backup and verification passed in %s seconds.\n' "$((SECONDS - started))"
