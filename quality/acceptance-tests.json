@@ -203,7 +203,8 @@
       "status": "NOT_VERIFIED",
       "evidence": [
         "reports/verification/p06-identity-2026-12-04.json",
-        "reports/verification/p06-reads-2026-12-04.json"
+        "reports/verification/p06-reads-2026-12-04.json",
+        "reports/verification/p06-discovery-2026-12-04.json"
       ]
     },
     {
@@ -213,7 +214,8 @@
       "status": "NOT_VERIFIED",
       "evidence": [
         "reports/verification/p01-portable-2026-12-04.json",
-        "reports/verification/p06-reads-2026-12-04.json"
+        "reports/verification/p06-reads-2026-12-04.json",
+        "reports/verification/p06-discovery-2026-12-04.json"
       ]
     },
     {
