@@ -23,3 +23,5 @@ Moderation intake accepts signed, scoped reports and blocks using the roster’s
 Ad creative revisions bind a campaign to media with matching advertiser ownership and valid rights. Clickable revisions require an exact approved HTTPS host. The delivery path must recheck rights and destination approvals at publication and use. [ADR-0011](../adr/0011-p06-ad-creative-provenance.md).
 
 Direct-ad accounting uses exact fixed-point charges, an immutable per-decision ledger and synchronized daily and lifetime balances. A decision can settle once after the required verified event or release once. A reserve is required at decision commit. Delivery, client event verification and reporting remain behind their respective gates. [ADR-0013](../adr/0013-p06-direct-ad-accounting.md).
+
+Private league season tables enforce UTC boundaries and nonoverlap. Publication freezes the curated schedule, and finalization seals scoped standings. Account removal clears the historical membership link while preserving anonymous totals. [ADR-0014](../adr/0014-p06-private-league-seasons.md).

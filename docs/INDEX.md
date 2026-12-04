@@ -30,3 +30,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Versioned contract decisions](adr/0012-p06-versioned-contract-verification.md) cover credential declarations, strict payloads and shared errors.
 
 [Direct-ad accounting decisions](adr/0013-p06-direct-ad-accounting.md) cover fixed-point amounts, exact-once balance updates and verified settlement events.
+
+[Private league season decisions](adr/0014-p06-private-league-seasons.md) cover UTC cadence, frozen schedules and standings snapshots.
