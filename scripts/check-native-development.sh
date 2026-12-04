@@ -34,4 +34,14 @@ for attempt in $(seq 1 40); do
 done
 curl --fail --silent http://127.0.0.1:8081/status
 pnpm --filter @puzivo/mobile exec expo "run:$platform" --device "$device" --no-bundler
+
+# The build command starts the dev launcher using its default LAN address.
+# Both virtual devices in this workflow can reach Metro through loopback.
+launch_url='exp+puzivo://?__expo_url=http%3A%2F%2F127.0.0.1%3A8081&__expo_disable_onboarding=1&__expo_disable_fab=1'
+if [[ "$platform" == ios ]]; then
+  xcrun simctl openurl "$device" "$launch_url"
+else
+  adb -s "$device" reverse tcp:8081 tcp:8081
+  adb -s "$device" shell am start -W -a android.intent.action.VIEW -d "'${launch_url}'" me.puzivo.app
+fi
 maestro --device "$device" test tests/native/development.yaml
