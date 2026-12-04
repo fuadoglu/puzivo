@@ -9,6 +9,7 @@ const actor = "aaaaaaaa-0000-4000-8000-000000000001";
 const other = "aaaaaaaa-0000-4000-8000-000000000002";
 const cdn = "https://cdn.example.test";
 const web = "https://www.example.test";
+const admin = "https://admin.example.test";
 const id = (position) =>
   `bbbbbbbb-0000-4000-8000-${String(position).padStart(12, "0")}`;
 const available = Array.from({ length: 51 }, (_, index) => ({
@@ -73,6 +74,46 @@ before(async () => {
     calls.push(call);
     if (request.headers.apikey !== "sb_publishable_fixture")
       return send(response, 403, {});
+    if (url.pathname === "/rest/v1/rpc/puzivo_ad_delivery") {
+      const chunks = [];
+      for await (const chunk of request) chunks.push(chunk);
+      call.body = JSON.parse(Buffer.concat(chunks));
+      return send(
+        response,
+        200,
+        fault === "unexpected-ad"
+          ? { status: 200, body: { channel: "native" } }
+          : { status: 204 },
+      );
+    }
+    if (url.pathname === "/rest/v1/rpc/puzivo_ad_campaign_action") {
+      const chunks = [];
+      for await (const chunk of request) chunks.push(chunk);
+      call.body = JSON.parse(Buffer.concat(chunks));
+      if (call.body.action_name === "list") {
+        const campaign = {
+          id: id(1),
+          name: "Campaign",
+          status: "draft",
+          currency: "KWD",
+          version: 2,
+          budgetMinor: "9223372036854775",
+          spentMilliMinor: "0",
+        };
+        return send(response, 200, {
+          status: 200,
+          body: [
+            fault === "campaign-private-row"
+              ? { ...campaign, internalActor: other }
+              : campaign,
+          ],
+        });
+      }
+      return send(response, 200, {
+        status: 200,
+        body: { id: id(1), status: "draft" },
+      });
+    }
     if (url.pathname === "/rest/v1/rpc/puzivo_league_action") {
       const chunks = [];
       for await (const chunk of request) chunks.push(chunk);
@@ -234,6 +275,7 @@ before(async () => {
           SUPABASE_PUBLISHABLE_KEY: "sb_publishable_fixture",
           CATALOG_CDN_URL: cdn,
           WEB_ORIGIN: web,
+          ADMIN_WEB_ORIGIN: admin,
         },
       );
       response.writeHead(result.status, Object.fromEntries(result.headers));
@@ -425,6 +467,114 @@ test("generated client receives an opaque league membership ID and private heade
     args: { id: id(1), after: id(1) },
     request_key: null,
   });
+});
+
+test("campaign list exposes version and exact decimal strings through the generated client", async () => {
+  const client = createPuzivoClient(`${apiOrigin}/v1`);
+  const headers = { authorization: `Bearer ${token()}` };
+  const response = await client.GET("/admin/campaigns", { headers });
+  assert.equal(
+    response.response.headers.get("cache-control"),
+    "private, no-store",
+  );
+  assert.deepEqual(response.data, {
+    items: [
+      {
+        id: id(1),
+        name: "Campaign",
+        status: "draft",
+        currency: "KWD",
+        version: 2,
+        budgetMinor: "9223372036854775",
+        spentMilliMinor: "0",
+      },
+    ],
+    cursor: null,
+  });
+  fault = "campaign-private-row";
+  assert.equal(
+    (await client.GET("/admin/campaigns", { headers })).response.status,
+    503,
+  );
+});
+
+test("campaign updates reject numeric money and invalid payload fields before the RPC", async () => {
+  const route = new URL(`/v1/admin/campaigns/${id(1)}`, apiOrigin);
+  const headers = {
+    authorization: `Bearer ${token()}`,
+    "content-type": "application/json",
+    "idempotency-key": "patch",
+  };
+  for (const entry of [
+    { expectedVersion: 1, totalBudgetMinor: 200 },
+    { expectedVersion: 1, totalBudgetMinor: "9223372036854776" },
+    { expectedVersion: 1, spentMilliMinor: "0" },
+    { expectedVersion: 1, includeCountries: ["AZ", "AZ"] },
+  ]) {
+    assert.equal(
+      (
+        await fetch(route, {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify(entry),
+        })
+      ).status,
+      400,
+    );
+  }
+  assert.ok(calls.every((call) => call.url.pathname === "/auth/v1/user"));
+  const valid = await fetch(route, {
+    method: "PATCH",
+    headers,
+    body: JSON.stringify({
+      expectedVersion: 1,
+      totalBudgetMinor: "9223372036854775",
+    }),
+  });
+  assert.equal(valid.status, 200);
+  assert.equal(
+    calls.at(-1).body.args.changes.totalBudgetMinor,
+    "9223372036854775",
+  );
+});
+
+test("disabled advertising discards client geo and rejects unexpected payloads", async () => {
+  const route = new URL("/v1/ads/decision", apiOrigin);
+  const decide = () =>
+    fetch(route, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${token()}`,
+        "content-type": "application/json",
+        "idempotency-key": "decision",
+        "cf-ipcountry": "AZ",
+      },
+      body: JSON.stringify({ opportunityId: id(1), locale: "az" }),
+    });
+  const disabled = await decide();
+  assert.equal(disabled.status, 204);
+  assert.equal(await disabled.text(), "");
+  assert.equal(disabled.headers.get("cache-control"), "private, no-store");
+  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[1].body, {});
+  assert.equal(calls[1].headers["cf-ipcountry"], undefined);
+  fault = "unexpected-ad";
+  assert.equal((await decide()).status, 503);
+});
+
+test("campaign CORS uses the configured admin origin", async () => {
+  const route = new URL(`/v1/admin/campaigns/${id(1)}`, apiOrigin);
+  const preflight = (origin) =>
+    fetch(route, {
+      method: "OPTIONS",
+      headers: { origin, "access-control-request-method": "PATCH" },
+    });
+  assert.equal((await preflight(web)).status, 403);
+  const allowed = await preflight(admin);
+  assert.equal(allowed.status, 204);
+  assert.equal(allowed.headers.get("access-control-allow-origin"), admin);
+  assert.equal(allowed.headers.get("access-control-allow-methods"), "PATCH");
+  assert.equal(calls.length, 0);
 });
 
 test("league page validation rejects invalid requests and unexpected upstream member fields", async () => {

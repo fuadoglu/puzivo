@@ -1,4 +1,5 @@
 import type { components } from "@puzivo/api-client";
+import { advertisingRoute, runAdvertising } from "./advertising.js";
 import {
   challengeCursor,
   pageSize,
@@ -136,6 +137,7 @@ function readProfile(
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    const advertising = advertisingRoute(url.pathname);
     const requestId = crypto.randomUUID();
     const headers = new Headers({
       "cache-control": "private, no-store",
@@ -143,7 +145,11 @@ export default {
       "x-request-id": requestId,
       vary: "Origin",
     });
-    const allowedOrigin = origin(env.WEB_ORIGIN);
+    const allowedOrigin = origin(
+      advertising?.scope === "management"
+        ? env.ADMIN_WEB_ORIGIN
+        : env.WEB_ORIGIN,
+    );
     const callerOrigin = request.headers.get("origin");
     if (allowedOrigin && allowedOrigin === callerOrigin) {
       headers.set("access-control-allow-origin", allowedOrigin);
@@ -167,7 +173,7 @@ export default {
     )?.[1];
     const sharing = privateSharingRoute(url.pathname);
     const league = leagueRoute(url.pathname);
-    const commands = sharing ?? league;
+    const commands = advertising ?? sharing ?? league;
     const methods = commands ? Object.keys(commands.actions) : ["GET"];
     if (
       !sessionId &&
@@ -213,16 +219,24 @@ export default {
     }
 
     try {
-      const command = league
-        ? await runLeague(request, url, league, env)
-        : sharing
-          ? await runPrivateSharing(request, url, sharing, env)
-          : null;
+      const command = advertising
+        ? await runAdvertising(request, url, advertising, env)
+        : league
+          ? await runLeague(request, url, league, env)
+          : sharing
+            ? await runPrivateSharing(request, url, sharing, env)
+            : null;
       if (command) {
         const { status, body } = command;
-        const resource = league ? "league" : "private puzzle";
+        const resource = advertising
+          ? "advertising"
+          : league
+            ? "league"
+            : "private puzzle";
         if (body) return Response.json(body, { status, headers });
         switch (status) {
+          case 204:
+            return new Response(null, { status, headers });
           case 400:
             return error(
               400,
@@ -235,17 +249,21 @@ export default {
             return error(
               403,
               "forbidden",
-              league
-                ? "Your league role does not permit this action."
-                : "This account is not eligible for private sharing.",
+              advertising
+                ? "An authorized advertising account is required."
+                : league
+                  ? "Your league role does not permit this action."
+                  : "This account is not eligible for private sharing.",
             );
           case 404:
             return error(
               404,
               "not_found",
-              league
-                ? "League resource unavailable."
-                : "Private puzzle resource unavailable.",
+              advertising
+                ? "Advertising resource unavailable."
+                : league
+                  ? "League resource unavailable."
+                  : "Private puzzle resource unavailable.",
             );
           case 409:
             return error(

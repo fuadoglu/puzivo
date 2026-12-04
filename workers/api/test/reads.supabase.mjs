@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import worker from "../dist/index.js";
+import { checkAdvertising } from "./advertising.supabase.mjs";
 import { checkLeagues } from "./leagues.supabase.mjs";
 import { checkPrivateSharing } from "./private-sharing.supabase.mjs";
 
@@ -248,6 +249,13 @@ try {
     database,
     owner: first,
     player: second,
+  });
+  await checkAdvertising({
+    gateway,
+    restOrigin,
+    authOrigin,
+    database,
+    player: first,
   });
 } finally {
   await new Promise((resolve) => server.close(resolve));

@@ -7,6 +7,7 @@ export type Env = Readonly<{
   SUPABASE_PUBLISHABLE_KEY?: string;
   CATALOG_CDN_URL?: string;
   WEB_ORIGIN?: string;
+  ADMIN_WEB_ORIGIN?: string;
 }>;
 
 export function record(value: unknown): value is Record<string, unknown> {

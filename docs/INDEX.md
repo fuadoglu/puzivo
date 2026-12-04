@@ -18,3 +18,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Standalone private sharing decisions](adr/0006-p06-private-puzzle-sharing.md) cover the disabled default, authenticated grants, invitation retries and owner revocation.
 
 [Private league decisions](adr/0007-p06-private-leagues.md) cover membership IDs, owner transfer, role limits and invitation admission.
+
+[Advertising foundation decisions](adr/0008-p06-advertising-foundation.md) cover advertiser-scoped MFA, exact budgets, draft edits and disabled delivery.

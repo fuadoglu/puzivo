@@ -148,10 +148,22 @@ test("sensitive endpoints preserve their declared security and narrow public ran
   );
   assert.deepEqual(security("/media/{id}/access", "get"), signedIn);
   assert.deepEqual(security("/ads/decisions/{id}/claim", "post"), signedIn);
+  assert.deepEqual(security("/ads/opportunities", "post"), signedIn);
+  assert.deepEqual(security("/ads/decision", "post"), signedIn);
+  assert.deepEqual(security("/admin/campaigns", "get"), signedIn);
   assert.equal(api.components.securitySchemes.deletionReceipt.in, "header");
-  assert.deepEqual(api.paths["/ads/decision"].post.responses["204"], {
-    description: "No channel authorized. Continue play.",
-  });
+  const noStore = {
+    "Cache-Control": { schema: { type: "string", const: "private, no-store" } },
+  };
+  for (const [path, description] of [
+    ["/ads/decision", "No channel authorized. Continue play."],
+    ["/ads/opportunities", "Transition continues without an ad."],
+  ]) {
+    assert.deepEqual(api.paths[path].post.responses["204"], {
+      description,
+      headers: noStore,
+    });
+  }
 });
 
 test("typed transport preserves the versioned path and puts deletion credentials in headers", async () => {

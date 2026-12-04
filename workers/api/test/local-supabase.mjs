@@ -52,7 +52,7 @@ export function localSupabase({ gateway, authOrigin, database }) {
     return {
       status: response.status,
       headers: response.headers,
-      body: await response.json(),
+      body: response.status === 204 ? null : await response.json(),
     };
   }
 

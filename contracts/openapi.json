@@ -1941,7 +1941,7 @@
       "post": {
         "operationId": "decideAd",
         "summary": "Decide ad",
-        "description": "Derive placement and consent from authoritative server state and country from trusted edge metadata. Atomically select a single delivery channel for an opportunity. Reserve direct spend within daily and lifetime budgets. Issue a native network permit only on an eligible native no-direct path; the native SDK must independently verify current consent before initialization or request. A 204 closes the opportunity and grants no fallback.",
+        "description": "Derive placement and consent from authoritative server state and country from trusted edge metadata. Atomically select a single delivery channel for an opportunity. Reserve direct spend within daily and lifetime budgets. Issue a native network permit only on an eligible native no-direct path; the native SDK must independently verify current consent before initialization or request. A 204 closes the opportunity and grants no fallback. Disabled delivery returns 204 with no opportunity or permit.",
         "x-requirements": [
           "PUZ-ADS-001",
           "PUZ-ADS-003",
@@ -1988,7 +1988,15 @@
             "$ref": "#/components/responses/Unavailable"
           },
           "204": {
-            "description": "No channel authorized. Continue play."
+            "description": "No channel authorized. Continue play.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
           }
         },
         "parameters": [
@@ -1999,7 +2007,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -2295,7 +2304,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -2316,6 +2326,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -2392,8 +2410,10 @@
           }
         },
         "x-requirements": [
-          "PUZ-ADS-002"
-        ]
+          "PUZ-ADS-002",
+          "PUZ-ADMIN-001"
+        ],
+        "description": "Require advertiser-scoped ad manager access and MFA. Create a draft with trusted currency and geography references and exact budget bounds."
       },
       "get": {
         "operationId": "listCampaigns",
@@ -2402,7 +2422,8 @@
           "Admin"
         ],
         "x-requirements": [
-          "PUZ-ADS-002"
+          "PUZ-ADS-002",
+          "PUZ-ADMIN-001"
         ],
         "parameters": [
           {
@@ -2422,6 +2443,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CampaignPage"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -2496,7 +2525,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Require a registered MFA session and advertiser-scoped ad manager grant. List only authorized campaigns. Use version for optimistic draft editing."
       }
     },
     "/admin/campaigns/{id}/pause": {
@@ -2523,7 +2553,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -2534,6 +2565,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -2610,8 +2649,10 @@
           }
         },
         "x-requirements": [
-          "PUZ-ADS-002"
-        ]
+          "PUZ-ADS-002",
+          "PUZ-ADMIN-001"
+        ],
+        "description": "Require advertiser-scoped ad manager access and MFA. Immediately pause active campaigns and acknowledge already paused campaigns, even when delivery is disabled."
       }
     },
     "/admin/metrics": {
@@ -6145,7 +6186,8 @@
           "Admin"
         ],
         "x-requirements": [
-          "PUZ-ADS-002"
+          "PUZ-ADS-002",
+          "PUZ-ADMIN-001"
         ],
         "parameters": [
           {
@@ -6164,7 +6206,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -6185,6 +6228,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -6259,7 +6310,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Require advertiser-scoped ad manager access and MFA. Patch drafts only and reject a stale expectedVersion."
       }
     },
     "/admin/campaigns/{id}/activate": {
@@ -7276,7 +7328,7 @@
       "post": {
         "operationId": "createAdOpportunity",
         "summary": "Create ad opportunity",
-        "description": "Request an explicit transition opportunity. The server confirms the qualifying completion, session, first-session exemption, policy and caps. Reuse the same server opportunity for a retried transition. Return no fill when eligibility cannot be established.",
+        "description": "Request an explicit transition opportunity. The server confirms the qualifying completion, session, first-session exemption, policy and caps. Reuse the same server opportunity for a retried transition. Return no fill when eligibility cannot be established. Disabled delivery returns 204 with no opportunity or permit.",
         "x-requirements": [
           "PUZ-ADS-001",
           "PUZ-ADS-003",
@@ -7323,7 +7375,15 @@
             "$ref": "#/components/responses/Unavailable"
           },
           "204": {
-            "description": "Transition continues without an ad."
+            "description": "Transition continues without an ad.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
           }
         },
         "parameters": [
@@ -7334,7 +7394,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -9019,7 +9080,8 @@
         "properties": {
           "expectedVersion": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "maximum": 2147483647
           },
           "name": {
             "type": "string",
@@ -9141,6 +9203,11 @@
             "type": "string",
             "pattern": "^(0|[1-9][0-9]{0,18})$",
             "description": "Base 10 integer. The server rejects values outside signed BIGINT bounds and validates the applicable currency and exponent."
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
           }
         },
         "required": [
@@ -9149,7 +9216,8 @@
           "status",
           "currency",
           "budgetMinor",
-          "spentMilliMinor"
+          "spentMilliMinor",
+          "version"
         ]
       },
       "CampaignPage": {

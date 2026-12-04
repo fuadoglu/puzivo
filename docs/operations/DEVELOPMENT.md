@@ -32,4 +32,6 @@ The same command verifies private sharing using synthetic guest and registered a
 
 The league fixture checks roster isolation, role changes, ownership transfer, invitation expiry and concurrent final-use redemption. It also verifies that the hosted photo-sharing switch stays disabled while league operations run.
 
+The advertising fixture enrolls TOTP with disposable Supabase Auth and verifies MFA and advertiser scope through the Worker and PostgREST. It checks exact budgets, stale-version races, audit records and emergency pause. Player delivery remains fail-closed. To configure a local administration frontend, set the Worker’s separate `ADMIN_WEB_ORIGIN` for campaign CORS.
+
 The Worker also implements public `GET /v1/bootstrap` and `GET /v1/countries`, and authenticated `GET /v1/challenges` and `GET /v1/sessions/{id}/result`. Use an active Supabase player profile for competition reads. Existing local game startup remains independent of these routes.
