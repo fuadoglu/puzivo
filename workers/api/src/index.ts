@@ -270,7 +270,10 @@ export default {
               "retry-after",
               moderation?.action === "report"
                 ? "3600"
-                : league || identity || moderation
+                : league ||
+                    identity ||
+                    moderation ||
+                    advertising?.actions.POST === "creative"
                   ? "60"
                   : "5",
             );

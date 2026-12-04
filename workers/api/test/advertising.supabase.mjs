@@ -7,6 +7,7 @@ const fixtures = {
   primary: "aff00000-0000-4000-8000-000000000001",
   secondary: "aff00000-0000-4000-8000-000000000002",
   transition: "aff00000-0000-4000-8000-000000000003",
+  media: "aff00000-0000-4000-8000-000000000004",
 };
 
 function totp(secret) {
@@ -205,10 +206,72 @@ export async function checkAdvertising({
     FROM puzivo.ad_campaigns WHERE id = '${created.id}';`),
     "9223372036854775000:5000000:3",
   );
+  const creativePath = `${path}/creatives`;
+  const creative = {
+    mediaVariantId: fixtures.media,
+    locale: "en",
+    destinationUrl: "https://sponsor.example.test/play",
+  };
+  sql(`INSERT INTO puzivo.ad_approved_media(id, advertiser_id, object_key, sha256, license_ref)
+      VALUES ('${fixtures.media}', '${fixtures.primary}', 'ad-creative/${fixtures.media}/' || repeat('b',64) || '.webp', repeat('b',64), 'fixture');
+    INSERT INTO puzivo.ad_destination_hosts(advertiser_id, host) VALUES ('${fixtures.primary}', 'sponsor.example.test');`);
+  await status(403, creativePath, user, "POST", "aal1-creative", creative);
+  await status(
+    404,
+    creativePath,
+    otherManager,
+    "POST",
+    "foreign-creative",
+    creative,
+  );
+  await status(400, creativePath, manager, "POST", "spoof-host", {
+    ...creative,
+    destinationUrl: "https://sponsor.example.test@other.example.test",
+  });
+  await status(400, creativePath, manager, "POST", "uncleared-host", {
+    ...creative,
+    destinationUrl: "https://uncleared.example.test",
+  });
+  const duplicate = await Promise.all([
+    status(201, creativePath, manager, "POST", "draft-creative", creative),
+    status(201, creativePath, manager, "POST", "draft-creative", creative),
+  ]);
+  assert.match(duplicate[0].id, uuid);
+  assert.deepEqual(duplicate[0], { id: duplicate[1].id, revision: 1 });
+  await status(409, creativePath, manager, "POST", "draft-creative", {
+    ...creative,
+    destinationUrl: null,
+  });
+  sql(
+    `INSERT INTO puzivo.ad_manager_grants VALUES ('${otherUser.id}', '${fixtures.primary}');`,
+  );
+  const revisions = await Promise.all([
+    status(201, creativePath, manager, "POST", "second-revision", creative),
+    status(201, creativePath, otherManager, "POST", "third-revision", creative),
+  ]);
+  assert.deepEqual(revisions.map(({ revision }) => revision).sort(), [2, 3]);
+  sql(
+    `DELETE FROM puzivo.ad_manager_grants WHERE player_id = '${otherUser.id}' AND advertiser_id = '${fixtures.primary}';`,
+  );
+  await status(
+    404,
+    creativePath,
+    otherManager,
+    "POST",
+    "third-revision",
+    creative,
+  );
+  assert.equal(
+    sql(
+      `SELECT count(*) FROM puzivo.ad_creative_audit JOIN puzivo.ad_creative_revisions ON id = creative_id WHERE campaign_id = '${created.id}';`,
+    ),
+    "3",
+  );
   await status(409, `${path}/pause`, manager, "POST", "draft-pause");
   sql(
     `UPDATE puzivo.ad_campaigns SET state = 'active' WHERE id = '${created.id}';`,
   );
+  await status(409, creativePath, manager, "POST", "active-creative", creative);
   await status(
     204,
     "/v1/ads/decision",
@@ -311,6 +374,6 @@ export async function checkAdvertising({
     "f",
   );
   console.log(
-    "Local Supabase advertising passed with verified TOTP sessions. Advertiser scope, exact budgets, concurrent edits, audit, pause and disabled no-fill behavior were verified.",
+    "Local Supabase advertising passed with verified TOTP sessions. Advertiser scope, exact budgets, concurrent edits and creative revisions, audit, pause and disabled no-fill behavior were verified.",
   );
 }

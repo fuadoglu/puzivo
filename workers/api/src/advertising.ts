@@ -10,13 +10,14 @@ import {
 } from "./supabase.js";
 
 type Schemas = components["schemas"];
-type Body = Schemas["CampaignPage" | "Ack"];
+type Body = Schemas["CampaignPage" | "Ack" | "CreativeRevisionResult"];
 type CampaignItem = Schemas["CampaignItem"];
 type Action =
   | "list"
   | "create"
   | "patch"
   | "pause"
+  | "creative"
   | "opportunity"
   | "decision";
 type Route = Readonly<{
@@ -45,13 +46,20 @@ export function advertisingRoute(path: string): Route | null {
     return { scope: "player", actions: { POST: "decision" } };
   if (path === "/v1/admin/campaigns")
     return { scope: "management", actions: { GET: "list", POST: "create" } };
-  const match = path.match(/^\/v1\/admin\/campaigns\/([^/]+)(\/pause)?$/);
+  const match = path.match(
+    /^\/v1\/admin\/campaigns\/([^/]+)(\/pause|\/creatives)?$/,
+  );
   const key = match?.[1];
   if (!key) return null;
   return {
     id: key,
     scope: "management",
-    actions: match[2] ? { POST: "pause" } : { PATCH: "patch" },
+    actions:
+      match[2] === "/creatives"
+        ? { POST: "creative" }
+        : match[2] === "/pause"
+          ? { POST: "pause" }
+          : { PATCH: "patch" },
   };
 }
 
@@ -200,11 +208,35 @@ async function argumentsFor(
     return null;
   let value: unknown;
   try {
-    value = await parseBoundedJson(request.body, 8192);
+    value = await parseBoundedJson(
+      request.body,
+      action === "creative" ? 4096 : 8192,
+    );
   } catch {
     return null;
   }
   if (action === "create") return createCampaign(value);
+  if (action === "creative") {
+    if (
+      !exact(value, "mediaVariantId", "locale", "destinationUrl") ||
+      !id(value.mediaVariantId) ||
+      typeof value.locale !== "string" ||
+      value.locale.length > 35 ||
+      !/^[a-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/.test(value.locale)
+    )
+      return null;
+    const destination = value.destinationUrl;
+    if (
+      destination !== null &&
+      (typeof destination !== "string" ||
+        new TextEncoder().encode(destination).byteLength > 2048 ||
+        !/^https:\/\/[a-z0-9.-]+(?:[/?]|$)/.test(destination) ||
+        /[\\#\s\p{Cc}]/u.test(destination) ||
+        !URL.canParse(destination))
+    )
+      return null;
+    return { campaign_key: route.id, creative: value };
+  }
   if (action === "patch") {
     if (!record(value) || !integer(value.expectedVersion, 1, maxVersion))
       return null;
@@ -315,12 +347,18 @@ export async function runAdvertising(
     new URL(
       delivery
         ? "/rest/v1/rpc/puzivo_ad_delivery"
-        : "/rest/v1/rpc/puzivo_ad_campaign_action",
+        : action === "creative"
+          ? "/rest/v1/rpc/puzivo_ad_create_creative"
+          : "/rest/v1/rpc/puzivo_ad_campaign_action",
       player.config.base,
     ),
     player.config.key,
     player.token,
-    delivery ? {} : { action_name: action, args, request_key: key },
+    delivery
+      ? {}
+      : action === "creative"
+        ? { ...args, request_key: key }
+        : { action_name: action, args, request_key: key },
   );
   if (response.status === 401 || response.status === 429)
     return { status: response.status };
@@ -333,17 +371,37 @@ export async function runAdvertising(
       [400, 401, 403, 404, 409, 429, 503].includes(status))
   )
     return { status };
-  if (delivery || status !== 200 || !exact(response.data, "status", "body"))
+  const expectedStatus = action === "creative" ? 201 : 200;
+  if (
+    delivery ||
+    status !== expectedStatus ||
+    !exact(response.data, "status", "body")
+  )
     return { status: 503 };
+  if (action === "creative") {
+    if (
+      !exact(body, "id", "revision") ||
+      !id(body.id) ||
+      typeof body.revision !== "number" ||
+      !integer(body.revision, 1, maxVersion)
+    )
+      return { status: 503 };
+    return {
+      status: expectedStatus,
+      body: { id: body.id, revision: body.revision },
+    };
+  }
   if (action === "list") {
     const campaigns = readCampaigns(body, after);
-    return campaigns ? { status, body: campaigns } : { status: 503 };
+    return campaigns
+      ? { status: expectedStatus, body: campaigns }
+      : { status: 503 };
   }
   const ackStatus = action === "pause" ? "completed" : "draft";
   return exact(body, "id", "status") &&
     id(body.id) &&
     body.status === ackStatus &&
     (!route.id || route.id === body.id)
-    ? { status, body: { id: body.id, status: ackStatus } }
+    ? { status: expectedStatus, body: { id: body.id, status: ackStatus } }
     : { status: 503 };
 }

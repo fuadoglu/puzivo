@@ -7538,7 +7538,7 @@
       "post": {
         "operationId": "createCampaignCreative",
         "summary": "Create campaign creative",
-        "description": "Ad manager with MFA creates an immutable revision from approved ad-scope media. Validate HTTPS destinations against the allowlist; publishing is subject to campaign approval.",
+        "description": "Ad manager with MFA creates an immutable draft revision from current, approved media belonging to the same advertiser. HTTPS destinations require an exact advertiser-approved host. Publication is subject to campaign approval.",
         "x-requirements": [
           "PUZ-ADS-002",
           "PUZ-ADS-003",
@@ -10189,14 +10189,15 @@
           "locale": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 35
+            "maxLength": 35,
+            "pattern": "^[a-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
           },
           "destinationUrl": {
             "anyOf": [
               {
                 "type": "string",
                 "format": "uri",
-                "pattern": "^https://",
+                "pattern": "^https://[a-z0-9.-]+(?:[/?][^\\s#\\\\]*)?$",
                 "maxLength": 2048
               },
               {
