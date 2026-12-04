@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHmac, randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import worker from "../dist/index.js";
 import { checkAdvertising } from "./advertising.supabase.mjs";
@@ -7,12 +8,26 @@ import { checkIdentity } from "./identity.supabase.mjs";
 import { checkLeagues } from "./leagues.supabase.mjs";
 import { checkModeration } from "./moderation.supabase.mjs";
 import { checkPrivateSharing } from "./private-sharing.supabase.mjs";
+import { checkRanked } from "./ranked.supabase.mjs";
 
 const [gatewayOrigin, restOrigin, authOrigin, database] = process.argv.slice(2);
 const gateway = new URL(gatewayOrigin);
+const encode = (value) =>
+  Buffer.from(JSON.stringify(value)).toString("base64url");
+const signingSecret = process.env.PUZIVO_TEST_JWT_SECRET;
+assert.ok(
+  signingSecret,
+  "disposable Supabase test requires its ephemeral JWT signer",
+);
+const servicePayload = `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ role: "service_role", exp: Math.floor(Date.now() / 1000) + 1800 })}`;
+const serviceSignature = createHmac("sha256", signingSecret)
+  .update(servicePayload)
+  .digest("base64url");
 const env = {
   SUPABASE_URL: gateway.origin,
   SUPABASE_PUBLISHABLE_KEY: "sb_publishable_local_integration",
+  SUPABASE_RANKED_SECRET_KEY: `${servicePayload}.${serviceSignature}`,
+  RANKED_NONCE_SECRET: randomBytes(32).toString("hex"),
   CATALOG_CDN_URL: "https://cdn.example.test",
 };
 
@@ -261,6 +276,15 @@ try {
   });
   await checkIdentity({ gateway, restOrigin, authOrigin, database });
   await checkModeration({ gateway, restOrigin, authOrigin, database });
+  await checkRanked({
+    gateway,
+    restOrigin,
+    authOrigin,
+    database,
+    fixtureId,
+    first,
+    second,
+  });
 } finally {
   await new Promise((resolve) => server.close(resolve));
 }

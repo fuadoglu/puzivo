@@ -263,7 +263,7 @@
       "task": "P06-003",
       "test": "AT-API-003",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "PUZ-API-004",

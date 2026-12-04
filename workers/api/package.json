@@ -9,6 +9,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@puzivo/api-client": "workspace:*"
+    "@puzivo/api-client": "workspace:*",
+    "@puzivo/game-engine": "workspace:*"
   }
 }

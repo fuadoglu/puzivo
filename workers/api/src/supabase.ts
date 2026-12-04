@@ -5,6 +5,8 @@ const maxJsonBytes = 65536;
 export type Env = Readonly<{
   SUPABASE_URL?: string;
   SUPABASE_PUBLISHABLE_KEY?: string;
+  SUPABASE_RANKED_SECRET_KEY?: string;
+  RANKED_NONCE_SECRET?: string;
   CATALOG_CDN_URL?: string;
   WEB_ORIGIN?: string;
   ADMIN_WEB_ORIGIN?: string;

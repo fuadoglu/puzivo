@@ -12,6 +12,7 @@ import { readProfile, runIdentity } from "./identity.js";
 import { leagueRoute, runLeague } from "./leagues.js";
 import { moderationRoute, runModeration } from "./moderation.js";
 import { privateSharingRoute, runPrivateSharing } from "./private-sharing.js";
+import { rankedRoute, runRanked } from "./ranked.js";
 import {
   authenticatePlayer,
   type Env,
@@ -140,10 +141,11 @@ export default {
     const identity =
       bootstrapIdentity || (profileRoute && request.method === "PATCH");
     const moderation = moderationRoute(url.pathname);
+    const ranked = rankedRoute(url.pathname);
     const commands = advertising ?? sharing ?? league;
     const methods = profileRoute
       ? ["GET", "PATCH"]
-      : bootstrapIdentity || moderation
+      : bootstrapIdentity || moderation || ranked
         ? ["POST"]
         : commands
           ? Object.keys(commands.actions)
@@ -153,6 +155,7 @@ export default {
       !commands &&
       !identity &&
       !moderation &&
+      !ranked &&
       ![
         "/v1/catalog",
         "/v1/profile",
@@ -178,7 +181,7 @@ export default {
       headers.set("access-control-allow-methods", methods.join(", "));
       headers.set(
         "access-control-allow-headers",
-        (commands || profileRoute || identity || moderation) &&
+        (commands || profileRoute || identity || moderation || ranked) &&
           requestedMethod !== "GET"
           ? "Authorization, Content-Type, Idempotency-Key"
           : "Authorization",
@@ -195,30 +198,34 @@ export default {
     }
 
     try {
-      const command = identity
-        ? await runIdentity(request, url, env)
-        : moderation
-          ? await runModeration(request, url, moderation, env)
-          : advertising
-            ? await runAdvertising(request, url, advertising, env)
-            : league
-              ? await runLeague(request, url, league, env)
-              : sharing
-                ? await runPrivateSharing(request, url, sharing, env)
-                : null;
+      const command = ranked
+        ? await runRanked(request, url, ranked, env)
+        : identity
+          ? await runIdentity(request, url, env)
+          : moderation
+            ? await runModeration(request, url, moderation, env)
+            : advertising
+              ? await runAdvertising(request, url, advertising, env)
+              : league
+                ? await runLeague(request, url, league, env)
+                : sharing
+                  ? await runPrivateSharing(request, url, sharing, env)
+                  : null;
       if (command) {
         const { status, body } = command;
-        const resource = identity
-          ? bootstrapIdentity
-            ? "identity bootstrap"
-            : "profile update"
-          : moderation
-            ? "moderation"
-            : advertising
-              ? "advertising"
-              : league
-                ? "league"
-                : "private puzzle";
+        const resource = ranked
+          ? "ranked play"
+          : identity
+            ? bootstrapIdentity
+              ? "identity bootstrap"
+              : "profile update"
+            : moderation
+              ? "moderation"
+              : advertising
+                ? "advertising"
+                : league
+                  ? "league"
+                  : "private puzzle";
         if (body) return Response.json(body, { status, headers });
         switch (status) {
           case 204:
@@ -235,29 +242,33 @@ export default {
             return error(
               403,
               "forbidden",
-              advertising
-                ? "An authorized advertising account is required."
-                : league
-                  ? "Your league role does not permit this action."
-                  : identity
-                    ? "This account cannot change its online profile."
-                    : moderation
-                      ? "This account cannot submit a moderation request."
-                      : "This account is not eligible for private sharing.",
+              ranked
+                ? "Ranked play is unavailable for this account."
+                : advertising
+                  ? "An authorized advertising account is required."
+                  : league
+                    ? "Your league role does not permit this action."
+                    : identity
+                      ? "This account cannot change its online profile."
+                      : moderation
+                        ? "This account cannot submit a moderation request."
+                        : "This account is not eligible for private sharing.",
             );
           case 404:
             return error(
               404,
               "not_found",
-              advertising
-                ? "Advertising resource unavailable."
-                : league
-                  ? "League resource unavailable."
-                  : identity
-                    ? "Online profile unavailable."
-                    : moderation
-                      ? "Moderation target unavailable."
-                      : "Private puzzle resource unavailable.",
+              ranked
+                ? "The ranked challenge or session is unavailable."
+                : advertising
+                  ? "Advertising resource unavailable."
+                  : league
+                    ? "League resource unavailable."
+                    : identity
+                      ? "Online profile unavailable."
+                      : moderation
+                        ? "Moderation target unavailable."
+                        : "Private puzzle resource unavailable.",
             );
           case 409:
             return error(
@@ -273,6 +284,7 @@ export default {
                 : league ||
                     identity ||
                     moderation ||
+                    ranked ||
                     advertising?.actions.POST === "creative"
                   ? "60"
                   : "5",

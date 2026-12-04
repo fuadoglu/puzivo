@@ -75,4 +75,4 @@ done
 curl --fail --silent --show-error --max-time 5 "$auth_url/health" >/dev/null
 curl --fail --silent --show-error --max-time 5 "$rest_url/puzivo_catalog_public?limit=1" >/dev/null
 
-node workers/api/test/reads.supabase.mjs "$gateway_url" "$rest_url" "$auth_url" "$database"
+PUZIVO_TEST_JWT_SECRET="$secret" node workers/api/test/reads.supabase.mjs "$gateway_url" "$rest_url" "$auth_url" "$database"

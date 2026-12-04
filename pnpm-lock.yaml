@@ -165,6 +165,9 @@ importers:
       '@puzivo/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
+      '@puzivo/game-engine':
+        specifier: workspace:*
+        version: link:../../packages/game-engine
 
 packages:
 
