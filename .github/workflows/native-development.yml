@@ -5,14 +5,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: native-development-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   native:
     name: ${{ matrix.platform }} development smoke
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
+    concurrency:
+      group: native-development-${{ github.ref }}-${{ matrix.platform }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       matrix:
@@ -79,6 +79,8 @@ jobs:
           echo "$JAVA_HOME/bin" >> "$GITHUB_PATH"
           java -version
           sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install --yes --no-install-recommends libpulse0
           sdk_root="${ANDROID_HOME:?Android SDK directory is required}"
           for path in "$sdk_root"/cmdline-tools/*/bin; do
             if [[ -x "$path/sdkmanager" && -x "$path/avdmanager" ]]; then
