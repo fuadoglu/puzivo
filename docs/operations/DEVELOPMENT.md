@@ -18,6 +18,8 @@ Run `bash scripts/check-blueprint.sh` to evaluate database draft constraints in 
 
 The shared engine runs with strict TypeScript and exposes deterministic grid, move, generator and replay APIs. `pnpm --filter @puzivo/game-engine test` runs local property and validation checks. `pnpm test:browser` also exercises golden vectors in Chromium after the workspace build. For matching Hermes vectors, set `HERMES_BIN` to a standalone runtime built from [Hermes 260318099.0.5](https://github.com/facebook/hermes/tree/hermes-v260318099.0.5) and run `pnpm test:hermes`.
 
+Ranked Worker integration uses `SUPABASE_RANKED_SECRET_KEY` as a server-only credential and `RANKED_NONCE_SECRET` as a separate 32-byte secret encoded in hexadecimal. The Supabase smoke command creates disposable test credentials and enables ranked play only in its synthetic database. Production ranked rollout requires timing calibration and owner approval. [Supabase backend API keys](https://supabase.com/docs/guides/getting-started/api-keys).
+
 The API client is generated locally from `contracts/openapi.json`. Use `pnpm --filter @puzivo/api-client build` to rebuild it. The transport takes an explicit HTTPS or loopback HTTP base URL. Consumers supply auth and idempotency headers for the operations that require them.
 
 Run `bash scripts/check-database.sh identity` for fresh and upgrade checks of the checked-in identity and lifecycle migrations. The runner uses Supabase PostgreSQL 17.11 and pgTAP, compares schema dumps and verifies transactional rollback of the additive lifecycle migration locally.

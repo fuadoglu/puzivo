@@ -31,3 +31,5 @@ An accepted official result posts one award to the score ledger. The original re
 Ranking-country history records explicit confirmed changes against the sealed geography dataset. A synchronized profile update runs only for an inserted history row. Withdrawal clears the current preference immediately while preserving the confirmation interval. [ADR-0016](../adr/0016-p06-ranking-country-history.md).
 
 Private media jobs and variants pin processing to the authorized upload revision. The schema records bounded leases, required outputs and purge confirmation. Those records support the hosted processor and signed-media workflows under their own dependencies. [ADR-0017](../adr/0017-p06-private-media-storage.md).
+
+Ranked transactions use a verified actor from the Worker and a backend-only RPC. Start receipts fix the challenge and expire with the licensed asset window. Replay verification uses the shared engine and a server timing bound. The SQL transaction calculates and records the result and award once. [ADR-0018](../adr/0018-p06-ranked-transactions.md).
