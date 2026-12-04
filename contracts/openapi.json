@@ -1253,7 +1253,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -1274,6 +1275,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/League"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -1351,7 +1360,8 @@
         },
         "x-requirements": [
           "PUZ-LEAGUE-001"
-        ]
+        ],
+        "description": "Create a private league and its owner membership atomically."
       },
       "get": {
         "operationId": "listLeagues",
@@ -1382,6 +1392,14 @@
                   "$ref": "#/components/schemas/LeaguePage"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
             }
           },
           "400": {
@@ -1454,7 +1472,8 @@
               }
             }
           }
-        }
+        },
+        "description": "List only the caller's active private leagues."
       }
     },
     "/leagues/{id}/invites": {
@@ -1481,7 +1500,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -1504,6 +1524,14 @@
                   "$ref": "#/components/schemas/Invite"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
             }
           },
           "400": {
@@ -1579,7 +1607,8 @@
         },
         "x-requirements": [
           "PUZ-LEAGUE-002"
-        ]
+        ],
+        "description": "The owner or a league admin may issue an expiring invitation. The token is disclosed once. Retrying a committed issuance returns 409."
       }
     },
     "/invites/redeem": {
@@ -1597,7 +1626,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -1620,6 +1650,14 @@
                   "$ref": "#/components/schemas/League"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
             }
           },
           "400": {
@@ -1695,7 +1733,8 @@
         },
         "x-requirements": [
           "PUZ-LEAGUE-002"
-        ]
+        ],
+        "description": "Exchange a valid league invitation for membership. Repeated redemption by an active member spends no use. Invitation revocation prevents new admissions."
       }
     },
     "/invites/{id}/revoke": {
@@ -1722,7 +1761,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -1733,6 +1773,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -1810,7 +1858,8 @@
         },
         "x-requirements": [
           "PUZ-LEAGUE-002"
-        ]
+        ],
+        "description": "The owner or a league admin may revoke an invitation scoped to their league. Existing members retain membership."
       }
     },
     "/private-puzzles": {
@@ -3591,6 +3640,14 @@
                   "$ref": "#/components/schemas/League"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
             }
           },
           "400": {
@@ -3663,7 +3720,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Return private league details and the caller's current role. Non-members receive 404."
       },
       "patch": {
         "operationId": "updateLeague",
@@ -3691,7 +3749,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -3712,6 +3771,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/League"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -3786,7 +3853,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Only the owner may change league settings."
       }
     },
     "/leagues/{id}/members": {
@@ -3828,6 +3896,14 @@
                   "$ref": "#/components/schemas/MemberPage"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
             }
           },
           "400": {
@@ -3900,7 +3976,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Active members may list the roster. Member IDs are opaque and scoped to one league."
       }
     },
     "/leagues/{id}/members/{memberId}": {
@@ -3939,7 +4016,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -3960,6 +4038,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -4034,7 +4120,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Only the owner may promote or demote active non-owner members."
       },
       "delete": {
         "operationId": "removeMember",
@@ -4071,7 +4158,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -4082,6 +4170,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -4156,7 +4252,8 @@
               }
             }
           }
-        }
+        },
+        "description": "The owner may remove non-owners. League admins may remove ordinary members. Removed players cannot rejoin by invitation."
       }
     },
     "/leagues/{id}/leave": {
@@ -4186,7 +4283,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -4197,6 +4295,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -4271,7 +4377,8 @@
               }
             }
           }
-        }
+        },
+        "description": "A non-owner may leave. The owner must transfer ownership first. Replaying a prior admission cannot restore membership."
       }
     },
     "/leagues/{id}/transfer": {
@@ -4301,7 +4408,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -4322,6 +4430,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -4396,7 +4512,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Only the current owner may transfer ownership to an active member. The previous owner becomes a league admin."
       }
     },
     "/leagues/{id}/challenges": {
@@ -8624,6 +8741,10 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "memberId": {
+            "type": "string",
+            "format": "uuid"
+          },
           "playerNumber": {
             "type": "string",
             "pattern": "^[0-9]+$"
@@ -8650,6 +8771,7 @@
           }
         },
         "required": [
+          "memberId",
           "playerNumber",
           "nickname",
           "role"

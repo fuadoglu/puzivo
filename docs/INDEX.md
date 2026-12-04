@@ -16,3 +16,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Bootstrap, geography and official competition read decisions](adr/0005-p06-discovery-and-results.md) cover the catalog token, regional mapping, challenge visibility and result ownership.
 
 [Standalone private sharing decisions](adr/0006-p06-private-puzzle-sharing.md) cover the disabled default, authenticated grants, invitation retries and owner revocation.
+
+[Private league decisions](adr/0007-p06-private-leagues.md) cover membership IDs, owner transfer, role limits and invitation admission.

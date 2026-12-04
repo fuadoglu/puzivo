@@ -73,6 +73,35 @@ before(async () => {
     calls.push(call);
     if (request.headers.apikey !== "sb_publishable_fixture")
       return send(response, 403, {});
+    if (url.pathname === "/rest/v1/rpc/puzivo_league_action") {
+      const chunks = [];
+      for await (const chunk of request) chunks.push(chunk);
+      call.body = JSON.parse(Buffer.concat(chunks));
+      if (call.body.action_name === "roster") {
+        const member = {
+          memberId: id(2),
+          playerNumber: "28",
+          nickname: "Guest",
+          role: "member",
+        };
+        const body =
+          fault === "league-private-profile"
+            ? [{ ...member, profileId: other }]
+            : fault === "league-duplicate-member"
+              ? [member, member]
+              : [member];
+        return send(response, 200, { status: 200, body });
+      }
+      return send(response, 200, {
+        status: 200,
+        body: {
+          id: id(1),
+          name: "Picture circle",
+          role: "member",
+          cadence: "weekly",
+        },
+      });
+    }
     if (url.pathname === "/rest/v1/rpc/puzivo_private_sharing") {
       const chunks = [];
       for await (const chunk of request) chunks.push(chunk);
@@ -367,6 +396,98 @@ test("generated client pages published catalog over HTTP from the public project
   );
   assert.equal(second.cursor, null);
   assert.equal(calls[1].url.searchParams.get("id"), `gt.${id(50)}`);
+});
+
+test("generated client receives an opaque league membership ID and private headers", async () => {
+  const client = createPuzivoClient(`${apiOrigin}/v1`);
+  const result = await client.GET("/leagues/{id}/members", {
+    params: { path: { id: id(1) }, query: { cursor: `v1.${id(1)}` } },
+    headers: { authorization: `Bearer ${token()}` },
+  });
+  assert.equal(result.response.status, 200);
+  assert.equal(
+    result.response.headers.get("cache-control"),
+    "private, no-store",
+  );
+  assert.deepEqual(result.data, {
+    items: [
+      {
+        memberId: id(2),
+        playerNumber: "28",
+        nickname: "Guest",
+        role: "member",
+      },
+    ],
+    cursor: null,
+  });
+  assert.deepEqual(calls[1].body, {
+    action_name: "roster",
+    args: { id: id(1), after: id(1) },
+    request_key: null,
+  });
+});
+
+test("league page validation rejects invalid requests and unexpected upstream member fields", async () => {
+  const route = new URL(`/v1/leagues/${id(1)}/members`, apiOrigin);
+  const headers = { authorization: `Bearer ${token()}` };
+  for (const query of [
+    "?cursor=bad",
+    `?cursor=v1.${id(1)}&cursor=v1.${id(2)}`,
+    "?playerId=not-supported",
+  ]) {
+    assert.equal((await fetch(new URL(query, route), { headers })).status, 400);
+  }
+  assert.equal(calls.length, 0);
+  for (const problem of ["league-private-profile", "league-duplicate-member"]) {
+    fault = problem;
+    const response = await fetch(route, { headers });
+    assert.equal(response.status, 503);
+    const error = await response.json();
+    assert.equal(error.code, "unavailable");
+    assert.deepEqual(Object.keys(error).sort(), [
+      "code",
+      "message",
+      "requestId",
+    ]);
+  }
+});
+
+test("league invite tokens are hashed before the RPC and PATCH preflight is scoped", async () => {
+  const opaque = "fixture-opaque-league-invite";
+  const bearer = `Bearer ${token()}`;
+  const response = await fetch(new URL("/v1/invites/redeem", apiOrigin), {
+    method: "POST",
+    headers: {
+      authorization: bearer,
+      "content-type": "application/json",
+      "idempotency-key": "claim",
+    },
+    body: JSON.stringify({ token: opaque }),
+  });
+  assert.equal(response.status, 200);
+  assert.equal(calls[1].headers.authorization, bearer);
+  assert.deepEqual(calls[1].body, {
+    action_name: "redeem",
+    args: { tokenHash: createHash("sha256").update(opaque).digest("hex") },
+    request_key: "claim",
+  });
+  const member = new URL(`/v1/leagues/${id(1)}/members/${id(2)}`, apiOrigin);
+  const preflight = (origin, method) =>
+    fetch(member, {
+      method: "OPTIONS",
+      headers: { origin, "access-control-request-method": method },
+    });
+  const accepted = await preflight(web, "PATCH");
+  assert.equal(accepted.status, 204);
+  assert.equal(
+    accepted.headers.get("access-control-allow-methods"),
+    "PATCH, DELETE",
+  );
+  assert.equal((await preflight(web, "POST")).status, 403);
+  assert.equal(
+    (await preflight("https://other.example.test", "PATCH")).status,
+    403,
+  );
 });
 
 test("invalid catalog queries are rejected before any upstream request", async () => {

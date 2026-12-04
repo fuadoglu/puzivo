@@ -30,4 +30,6 @@ The API Worker implements `GET /v1/catalog` and `GET /v1/profile`. Its environme
 
 The same command verifies private sharing using synthetic guest and registered accounts. The fixture exercises the database switch in its default disabled state, enables it only inside the disposable database, then checks moderation, ownership, concurrent redemption and revocation. No media or hosted services are used.
 
+The league fixture checks roster isolation, role changes, ownership transfer, invitation expiry and concurrent final-use redemption. It also verifies that the hosted photo-sharing switch stays disabled while league operations run.
+
 The Worker also implements public `GET /v1/bootstrap` and `GET /v1/countries`, and authenticated `GET /v1/challenges` and `GET /v1/sessions/{id}/result`. Use an active Supabase player profile for competition reads. Existing local game startup remains independent of these routes.

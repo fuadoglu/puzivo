@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 
-const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
+import { localSupabase, uuid } from "./local-supabase.mjs";
 const asset = "cccc0000-0000-4000-8000-000000000001";
 const missing = "cccc0000-0000-4000-8000-000000000002";
 const prefix = "/v1/private-puzzles";
@@ -15,59 +14,11 @@ export async function checkPrivateSharing({
   owner,
   player,
 }) {
-  function sql(input) {
-    const query = spawnSync(
-      "docker",
-      [
-        "exec",
-        "-i",
-        database,
-        "psql",
-        "-XqAt",
-        "-U",
-        "postgres",
-        "-v",
-        "ON_ERROR_STOP=1",
-      ],
-      { input, encoding: "utf8" },
-    );
-    assert.equal(query.status, 0, query.stderr);
-    return query.stdout.trim();
-  }
-
-  async function signup(credentials) {
-    const response = await fetch(new URL("/signup", authOrigin), {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(credentials),
-    });
-    assert.equal(response.status, 200);
-    const { access_token: bearer, user } = await response.json();
-    assert.match(user.id, uuid);
-    assert.equal(typeof bearer, "string");
-    assert.equal(user.is_anonymous, !credentials.email);
-    return { bearer, id: user.id };
-  }
-
-  async function call(path, actor, method = "GET", key, body) {
-    const headers = new Headers();
-    if (actor) headers.set("authorization", `Bearer ${actor.bearer}`);
-    if (key) headers.set("idempotency-key", key);
-    if (body) headers.set("content-type", "application/json");
-    const response = await fetch(new URL(path, gateway), {
-      method,
-      headers,
-      ...(body ? { body: JSON.stringify(body) } : {}),
-    });
-    assert.equal(response.headers.get("cache-control"), "private, no-store");
-    return { status: response.status, body: await response.json() };
-  }
-
-  async function status(expected, path, actor, method, key, body) {
-    const result = await call(path, actor, method, key, body);
-    assert.equal(result.status, expected, `${method ?? "GET"} ${path}`);
-    return result.body;
-  }
+  const { sql, signup, call, status } = localSupabase({
+    gateway,
+    authOrigin,
+    database,
+  });
 
   const registered = await signup({
     email: "registered@example.test",

@@ -7,6 +7,7 @@ import {
   readCountries,
   readOfficialResult,
 } from "./discovery.js";
+import { leagueRoute, runLeague } from "./leagues.js";
 import { privateSharingRoute, runPrivateSharing } from "./private-sharing.js";
 import {
   authenticatePlayer,
@@ -165,10 +166,12 @@ export default {
       /^\/v1\/sessions\/([^/]+)\/result$/,
     )?.[1];
     const sharing = privateSharingRoute(url.pathname);
-    const methods = sharing ? Object.keys(sharing.actions) : ["GET"];
+    const league = leagueRoute(url.pathname);
+    const commands = sharing ?? league;
+    const methods = commands ? Object.keys(commands.actions) : ["GET"];
     if (
       !sessionId &&
-      !sharing &&
+      !commands &&
       ![
         "/v1/catalog",
         "/v1/profile",
@@ -194,7 +197,7 @@ export default {
       headers.set("access-control-allow-methods", methods.join(", "));
       headers.set(
         "access-control-allow-headers",
-        sharing && requestedMethod !== "GET"
+        commands && requestedMethod !== "GET"
           ? "Authorization, Content-Type, Idempotency-Key"
           : "Authorization",
       );
@@ -210,20 +213,21 @@ export default {
     }
 
     try {
-      if (sharing) {
-        const { status, body } = await runPrivateSharing(
-          request,
-          url,
-          sharing,
-          env,
-        );
+      const command = league
+        ? await runLeague(request, url, league, env)
+        : sharing
+          ? await runPrivateSharing(request, url, sharing, env)
+          : null;
+      if (command) {
+        const { status, body } = command;
+        const resource = league ? "league" : "private puzzle";
         if (body) return Response.json(body, { status, headers });
         switch (status) {
           case 400:
             return error(
               400,
               "invalid_request",
-              "Check the private puzzle request.",
+              `Check the ${resource} request.`,
             );
           case 401:
             return unauthorized();
@@ -231,26 +235,30 @@ export default {
             return error(
               403,
               "forbidden",
-              "This account is not eligible for private sharing.",
+              league
+                ? "Your league role does not permit this action."
+                : "This account is not eligible for private sharing.",
             );
           case 404:
             return error(
               404,
               "not_found",
-              "Private puzzle resource unavailable.",
+              league
+                ? "League resource unavailable."
+                : "Private puzzle resource unavailable.",
             );
           case 409:
             return error(
               409,
               "conflict",
-              "This private puzzle request conflicts with existing state.",
+              `This ${resource} request conflicts with existing state.`,
             );
           case 429:
-            headers.set("retry-after", "5");
+            headers.set("retry-after", league ? "60" : "5");
             return error(
               429,
               "rate_limited",
-              "Retry this private puzzle request later.",
+              `Retry this ${resource} request later.`,
             );
           default:
             return unavailable();

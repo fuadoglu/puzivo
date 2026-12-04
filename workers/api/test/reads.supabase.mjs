@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import worker from "../dist/index.js";
+import { checkLeagues } from "./leagues.supabase.mjs";
 import { checkPrivateSharing } from "./private-sharing.supabase.mjs";
 
 const [gatewayOrigin, restOrigin, authOrigin, database] = process.argv.slice(2);
@@ -233,6 +234,14 @@ try {
     "Bootstrap, countries, catalog, profile, challenge pagination and own-session results passed against local Supabase Auth and PostgREST. Cross-user and invalid-signature reads were denied.",
   );
   await checkPrivateSharing({
+    gateway,
+    restOrigin,
+    authOrigin,
+    database,
+    owner: first,
+    player: second,
+  });
+  await checkLeagues({
     gateway,
     restOrigin,
     authOrigin,
