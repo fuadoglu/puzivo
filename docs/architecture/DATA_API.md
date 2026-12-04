@@ -27,3 +27,5 @@ Direct-ad accounting uses exact fixed-point charges, an immutable per-decision l
 Private league season tables enforce UTC boundaries and nonoverlap. Publication freezes the curated schedule, and finalization seals scoped standings. Account removal clears the historical membership link while preserving anonymous totals. [ADR-0014](../adr/0014-p06-private-league-seasons.md).
 
 An accepted official result posts one award to the score ledger. The original result remains fixed, and audited corrections adjust a bounded effective total. The upgrade backfills already accepted results before later ranking workflows consume the ledger. [ADR-0015](../adr/0015-p06-official-score-ledger.md).
+
+Ranking-country history records explicit confirmed changes against the sealed geography dataset. A synchronized profile update runs only for an inserted history row. Withdrawal clears the current preference immediately while preserving the confirmation interval. [ADR-0016](../adr/0016-p06-ranking-country-history.md).

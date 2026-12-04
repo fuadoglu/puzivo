@@ -34,3 +34,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Private league season decisions](adr/0014-p06-private-league-seasons.md) cover UTC cadence, frozen schedules and standings snapshots.
 
 [Official score ledger decisions](adr/0015-p06-official-score-ledger.md) cover accepted awards, bounded corrections and preserved audit history.
+
+[Ranking-country history decisions](adr/0016-p06-ranking-country-history.md) cover sealed geography versions, confirmation intervals and independent locale and ranking fields.

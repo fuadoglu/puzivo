@@ -94,6 +94,9 @@ test "$(database -d puzivo_upgrade -c "SELECT player_number || ':' || access_sta
 test "$(database -d puzivo_upgrade -c "SELECT l.points_delta || ':' || t.points FROM puzivo.official_score_ledger AS l
   JOIN puzivo.official_score_totals AS t ON t.result_id = l.result_id
   WHERE l.event_id = 'af110000-0000-4000-8000-000000000005' AND l.event_type = 'award'")" = '612:612'
+test "$(database -d puzivo_upgrade -c "SELECT h.country || ':' || p.locale FROM puzivo.ranking_country_history AS h
+  JOIN puzivo.profiles AS p ON p.id = h.player_id
+  WHERE h.player_id = '77777777-7777-4777-8777-777777777777' AND h.action = 'legacy'")" = 'AZ:en'
 for test_sql in supabase/tests/database/*.sql; do
   database -d puzivo_upgrade < "$test_sql"
 done

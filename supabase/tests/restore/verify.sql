@@ -1,7 +1,7 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions, pg_catalog;
-SELECT plan(13);
+SELECT plan(14);
 
 SELECT is((SELECT player_number FROM puzivo.profiles JOIN puzivo.installations ON profile_id = profiles.id
   WHERE installations.id = '88888888-8888-4888-8888-888888888888'), 700::bigint, 'the existing installation and player number survived');
@@ -14,6 +14,8 @@ SELECT is((SELECT m.role FROM puzivo.leagues AS l JOIN puzivo.league_members AS 
   WHERE l.id = 'af060000-0000-4000-8000-000000000004'), 'owner', 'the deferred owner relationship survived');
 SELECT is((SELECT t.points FROM puzivo.official_score_totals AS t JOIN puzivo.official_score_ledger AS l ON l.result_id = t.result_id
   WHERE l.event_id = 'af110000-0000-4000-8000-000000000005' AND l.event_type = 'award'), 612, 'the migrated official award survived restoration');
+SELECT is((SELECT country FROM puzivo.ranking_country_history WHERE player_id = '77777777-7777-4777-8777-777777777777'
+  AND action = 'legacy'), 'AZ', 'the prior versioned ranking country survived restoration');
 SELECT ok(NOT (SELECT enabled FROM puzivo.private_sharing_settings WHERE singleton), 'UGC remains disabled');
 SELECT ok(NOT (SELECT enabled FROM puzivo.ad_delivery_settings WHERE singleton), 'ads remain disabled');
 SELECT ok(NOT has_schema_privilege('authenticated','puzivo','USAGE'), 'database grants still isolate private data');

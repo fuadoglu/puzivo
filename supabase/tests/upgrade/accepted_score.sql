@@ -1,3 +1,4 @@
+UPDATE puzivo.profiles SET ranking_country = 'AZ' WHERE id = '77777777-7777-4777-8777-777777777777';
 INSERT INTO puzivo.catalog_revisions(asset_id,version,sha256,width,height,source_url,license_key,credit,worldwide,state,published_at,rights_expires_at)
 VALUES ('af110000-0000-4000-8000-000000000001', 1, repeat('a',64),960,1440,'https://example.test/score','fixture','fixture',true,
   'published','2026-01-01T00:00:00Z','2026-01-03T00:00:00Z');
