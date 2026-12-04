@@ -1,0 +1,2 @@
+# ADR-0001 — Foundation baseline
+Status: proposed for compatibility validation; owner constraints fixed in constitution. Use shared pure TS game engine with native Expo/Skia and web Canvas, modular monolith Cloudflare/Supabase/R2. Alternatives: Unity (unnecessary engine size/social UI overhead), full native duplication (maintenance), VPS first (fixed operations cost), Next SSR admin (unneeded). Tradeoffs: native dependency compatibility, multiple vendors, free limits, isolated media compute. Validate P01; change only with evidence and ADR. 

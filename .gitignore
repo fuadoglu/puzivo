@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.expo/
+.turbo/
+coverage/
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.jks
+*.keystore
+.DS_Store
+supabase/.temp/
+.wrangler/

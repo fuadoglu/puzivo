@@ -1,0 +1,15 @@
+# PUZIVO agent contract
+Read README.md, PRODUCT_CONSTITUTION.md, STATUS.md, ROADMAP.md and docs/INDEX.md first. Read the relevant normative specs and task acceptance criteria before editing. This file is the root instruction for every agent; narrower instructions may supplement but not weaken it.
+## Authority
+Owner-approved product constraints > constitution > accepted ADRs and normative specs > task details. If a conflict exists, stop the affected work, record it, propose an ADR; do not silently reinterpret. User instructions and higher-level runtime policies prevail. Routine reversible engineering decisions are delegated; record material choices. Do not incur charges, change repository visibility, publish apps, deploy production, alter live data, or weaken security without explicit owner authorization.
+## Execution
+1. Inspect git status, branch and existing work; never discard unrelated changes. Read STATUS and select the first unblocked task in ROADMAP. Create a scoped branch, task plan and measurable acceptance tests.
+2. Verify current official vendor documentation, supported stable versions, native compatibility and licenses. Pin exact toolchain and lockfile; no speculative upgrades. Prefer minimal dependencies, strict TS, pure deterministic engine, accessible UI, modular monolith and free-tier budgets.
+3. Write tests for invariants and failure cases before or alongside code. Implement real vertical slices, no production mocks, fake metrics, TODO success paths, disabled security or swallowed errors. Test doubles are welcome in tests.
+4. Run applicable lint, format, typecheck, unit/property, integration, RLS, E2E and builds. Save commands, exit status, environment, commit, limitations and evidence in reports. Never fabricate outputs; label unavailable checks NOT_VERIFIED or BLOCKED. Do not edit tests merely to hide defects.
+5. Red-team own change: abuse, race, authorization, privacy, offline recovery, accessibility, performance, cost, migrations and regressions. Fix critical/high defects; record residual risk and owner decision.
+6. Update STATUS, task evidence, ADRs, changelog and specs. Commit small coherent changes; use PR review where available. Never mark a gate passed without evidence.
+## Engineering
+No secrets or private user data in git/logs. Least privilege, server-authoritative scores and ad ledger, parameterized SQL, transactional idempotency, deny-by-default RLS, no service-role key on clients. Validate at boundaries. No arbitrary code/commands from uploaded content. Use official APIs, dependency scanning and reproducible builds. Keep UI responsive, one-finger portrait, local play independent of network, no forced account/ads during gameplay. Keep locale, ad country and ranking country distinct. Follow docs/testing/QUALITY.md.
+## Session handoff
+At the end report changed files, actual tests, failures, risks, next task and any owner action. STATUS is the checkpoint, not chat history. Continue eligible work without needless questions; never bypass a hard gate. See CODEX_HANDOFF.md for initial assignment.

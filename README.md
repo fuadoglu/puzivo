@@ -1,5 +1,5 @@
 # PUZIVO
 
-Portrait-first social picture puzzle platform — https://puzivo.me
+Global portrait-first social picture puzzle platform — https://puzivo.me
 
-Pre-implementation foundation. No application or hosted service is deployed yet. See the foundation specifications and Codex handoff once committed.
+Start with [AGENTS.md](AGENTS.md), [constitution](PRODUCT_CONSTITUTION.md), [status](STATUS.md), [roadmap](ROADMAP.md), [specification index](docs/INDEX.md) and [Codex handoff](CODEX_HANDOFF.md). Pre-implementation foundation only; no app or hosted service is deployed. See [audit](docs/audit/FOUNDATION_AUDIT.md) for open validation items.
