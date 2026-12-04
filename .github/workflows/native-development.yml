@@ -79,7 +79,19 @@ jobs:
           echo "$JAVA_HOME/bin" >> "$GITHUB_PATH"
           java -version
           sudo setfacl -m "u:$(id -un):rw" /dev/kvm
-          sdkmanager 'platforms;android-37' 'system-images;android-36;google_apis;x86_64'
+          sdk_root="${ANDROID_HOME:?Android SDK directory is required}"
+          for path in "$sdk_root"/cmdline-tools/*/bin; do
+            if [[ -x "$path/sdkmanager" && -x "$path/avdmanager" ]]; then
+              export PATH="$path:$sdk_root/platform-tools:$sdk_root/emulator:$PATH"
+              printf '%s\n' "$path" "$sdk_root/platform-tools" "$sdk_root/emulator" >> "$GITHUB_PATH"
+              break
+            fi
+          done
+          command -v sdkmanager
+          if [[ ! -d "$sdk_root/platforms/android-37" && ! -d "$sdk_root/platforms/android-37.0" ]]; then
+            sdkmanager 'platforms;android-37'
+          fi
+          sdkmanager 'emulator' 'system-images;android-36;google_apis;x86_64'
           sdkmanager --list_installed
           printf 'no\n' | avdmanager create avd --name puzivo-ci --package 'system-images;android-36;google_apis;x86_64' --device pixel_6
           emulator -version

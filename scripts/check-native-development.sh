@@ -23,6 +23,7 @@ trap cleanup EXIT
 node --version
 pnpm --version
 maestro --version
+pnpm --filter @puzivo/first-play... build
 pnpm --filter @puzivo/mobile typecheck
 pnpm --filter @puzivo/mobile exec expo start --dev-client --localhost --port 8081 > "$scratch/puzivo-metro.log" 2>&1 &
 metro_pid=$!
