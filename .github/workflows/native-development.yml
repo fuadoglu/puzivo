@@ -95,11 +95,16 @@ jobs:
           fi
           sdkmanager 'emulator' 'system-images;android-36;google_apis;x86_64'
           sdkmanager --list_installed
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/puzivo-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           printf 'no\n' | avdmanager create avd --name puzivo-ci --package 'system-images;android-36;google_apis;x86_64' --device pixel_6
           emulator -version
+          emulator -list-avds | rg -x puzivo-ci
           emulator -avd puzivo-ci -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on > "$RUNNER_TEMP/puzivo-emulator.log" 2>&1 &
+          emulator_pid=$!
           echo "PUZIVO_SIMULATOR_ID=emulator-5554" >> "$GITHUB_ENV"
           for attempt in $(seq 1 90); do
+            kill -0 "$emulator_pid" 2>/dev/null || break
             if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then
               adb shell input keyevent 82
               adb reverse tcp:8081 tcp:8081
