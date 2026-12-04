@@ -52,6 +52,7 @@ docker run --detach --pull=missing --network "$network" --name "$auth" \
   --env "GOTRUE_JWT_SECRET=$secret" --env "GOTRUE_JWT_ISSUER=${gateway_url}/auth/v1" \
   --env GOTRUE_JWT_AUD=authenticated --env GOTRUE_JWT_DEFAULT_GROUP_NAME=authenticated \
   --env GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED=true \
+  --env GOTRUE_MAILER_AUTOCONFIRM=true \
   public.ecr.aws/supabase/gotrue@sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b >/dev/null
 
 rest_url="http://$(docker port "$rest" 3000/tcp)"

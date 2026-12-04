@@ -58,20 +58,37 @@ export function supabaseConfig(env: Env) {
   return { base, key };
 }
 
-export async function requestJson(url: URL, apiKey: string, token?: string) {
+export async function requestJson(
+  url: URL,
+  apiKey: string,
+  token?: string,
+  payload?: Record<string, unknown>,
+) {
   const headers = new Headers({ apikey: apiKey, accept: "application/json" });
   if (token) headers.set("authorization", `Bearer ${token}`);
+  if (payload) headers.set("content-type", "application/json");
   const response = await fetch(url, {
     headers,
     redirect: "error",
     signal: AbortSignal.timeout(3500),
+    ...(payload ? { method: "POST", body: JSON.stringify(payload) } : {}),
   });
   if (!response.ok) {
     await response.body?.cancel();
     return { status: response.status, data: null };
   }
-  if (!response.body) throw new Error("Missing upstream response body");
-  const reader = response.body.getReader();
+  return {
+    status: response.status,
+    data: await parseBoundedJson(response.body, maxJsonBytes),
+  };
+}
+
+export async function parseBoundedJson(
+  body: ReadableStream<Uint8Array> | null,
+  limit: number,
+): Promise<unknown> {
+  if (!body) throw new Error("Missing JSON body");
+  const reader = body.getReader();
   const decoder = new TextDecoder("utf-8", { fatal: true });
   let length = 0;
   let text = "";
@@ -80,12 +97,10 @@ export async function requestJson(url: URL, apiKey: string, token?: string) {
       const { done, value } = await reader.read();
       if (done) break;
       length += value.byteLength;
-      if (length > maxJsonBytes)
-        throw new Error("Upstream response exceeds limit");
+      if (length > limit) throw new Error("JSON body exceeds limit");
       text += decoder.decode(value, { stream: true });
     }
-    const data: unknown = JSON.parse(text + decoder.decode());
-    return { status: response.status, data };
+    return JSON.parse(text + decoder.decode());
   } catch (error) {
     await reader.cancel().catch(() => undefined);
     throw error;

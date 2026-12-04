@@ -14,3 +14,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [First play and scoped read decisions](adr/0004-first-play-and-scoped-reads.md) cover the starter asset, offline shell and P06 read boundaries.
 
 [Bootstrap, geography and official competition read decisions](adr/0005-p06-discovery-and-results.md) cover the catalog token, regional mapping, challenge visibility and result ownership.
+
+[Standalone private sharing decisions](adr/0006-p06-private-puzzle-sharing.md) cover the disabled default, authenticated grants, invitation retries and owner revocation.

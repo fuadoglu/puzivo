@@ -1817,7 +1817,7 @@
       "post": {
         "operationId": "createPrivatePuzzle",
         "summary": "Create private puzzle",
-        "description": "Require explicit sharing consent, an eligible authenticated owner, scoped upload ownership and audience policy. For a league puzzle, require authority to publish to that league. Publish playable metadata only after moderation and sanitization.",
+        "description": "Require explicit sharing consent, an eligible authenticated owner, scoped upload ownership and audience policy. For a league puzzle, require authority to publish to that league. Publish playable metadata only after moderation and sanitization. The standalone route requires a private upload owned by the caller and an enabled sharing policy. League publishing is unavailable until league authorization is operational.",
         "x-requirements": [
           "PUZ-PRIVATE-002",
           "PUZ-PRIVATE-003"
@@ -1871,7 +1871,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -4884,7 +4885,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -4895,6 +4897,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -4921,12 +4931,12 @@
             "$ref": "#/components/responses/Unavailable"
           }
         },
-        "description": "Owner revokes access and schedules purge, invalidating invitations and authenticated grants immediately. Previously issued URLs expire within their configured short TTL."
+        "description": "Owner revokes access and schedules purge, invalidating invitations and authenticated grants immediately. Previously issued URLs expire within their configured short TTL. Owner revocation remains available with sharing disabled."
       },
       "get": {
         "operationId": "getPrivatePuzzle",
         "summary": "Get private puzzle",
-        "description": "Return frozen metadata only to an authorized player after an active puzzle grant or league membership, block, moderation and expiry checks. Media access is separately authorized.",
+        "description": "Return frozen metadata after current audience, block, moderation and expiry checks for the owner, an active puzzle grantee or a member of the authorized league. Media access is separately authorized.",
         "x-requirements": [
           "PUZ-PRIVATE-002",
           "PUZ-PRIVATE-003"
@@ -6822,7 +6832,7 @@
       "post": {
         "operationId": "createPrivatePuzzleInvite",
         "summary": "Create private puzzle invite",
-        "description": "Puzzle owner creates a scoped standalone invitation after moderation. Issue an opaque token once, store its hash, and cap expiry at the puzzle expiry. Use league invitations for league-wide membership.",
+        "description": "Puzzle owner creates a scoped standalone invitation after moderation. Issue an opaque token once, store its hash, and cap expiry at the puzzle expiry. Use league invitations for league-wide membership. The token cannot be recovered after issuance. Retrying an already successful issuance with the same idempotency key returns 409.",
         "x-requirements": [
           "PUZ-PRIVATE-002",
           "PUZ-PRIVATE-003"
@@ -6885,7 +6895,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -6905,7 +6916,7 @@
       "post": {
         "operationId": "redeemPrivatePuzzleInvite",
         "summary": "Redeem private puzzle invite",
-        "description": "Authenticate the player. Verify scope, block, audience, expiry and available uses, then atomically create or reuse a puzzle grant. A retry by the same grantee does not consume another use. Token is not media authorization. A revoked recipient grant cannot be revived by replaying an invite.",
+        "description": "Authenticate the player. Verify scope, block, audience, expiry and available uses, then atomically create or reuse a puzzle grant. A retry by the same grantee does not consume another use. Token is not media authorization. A revoked recipient grant cannot be revived by replaying an invite. Expiry or revocation of an invitation stops redemption. Existing grants remain valid until independently revoked or expired.",
         "x-requirements": [
           "PUZ-PRIVATE-002",
           "PUZ-PRIVATE-003"
@@ -6959,7 +6970,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -7052,7 +7064,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ]
@@ -7135,7 +7148,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ]

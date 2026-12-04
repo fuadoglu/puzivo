@@ -7,6 +7,7 @@ import {
   readCountries,
   readOfficialResult,
 } from "./discovery.js";
+import { privateSharingRoute, runPrivateSharing } from "./private-sharing.js";
 import {
   authenticatePlayer,
   type Env,
@@ -163,8 +164,11 @@ export default {
     const sessionId = url.pathname.match(
       /^\/v1\/sessions\/([^/]+)\/result$/,
     )?.[1];
+    const sharing = privateSharingRoute(url.pathname);
+    const methods = sharing ? Object.keys(sharing.actions) : ["GET"];
     if (
       !sessionId &&
+      !sharing &&
       ![
         "/v1/catalog",
         "/v1/profile",
@@ -176,23 +180,82 @@ export default {
       return error(404, "not_found", "Route not found.");
     }
     if (request.method === "OPTIONS") {
+      const requestedMethod = request.headers.get(
+        "access-control-request-method",
+      );
       if (
         !allowedOrigin ||
         allowedOrigin !== callerOrigin ||
-        request.headers.get("access-control-request-method") !== "GET"
+        !requestedMethod ||
+        !methods.includes(requestedMethod)
       ) {
         return error(403, "forbidden", "Origin or method is unavailable.");
       }
-      headers.set("access-control-allow-methods", "GET");
-      headers.set("access-control-allow-headers", "Authorization");
+      headers.set("access-control-allow-methods", methods.join(", "));
+      headers.set(
+        "access-control-allow-headers",
+        sharing && requestedMethod !== "GET"
+          ? "Authorization, Content-Type, Idempotency-Key"
+          : "Authorization",
+      );
       return new Response(null, { status: 204, headers });
     }
-    if (request.method !== "GET") {
-      headers.set("allow", "GET, OPTIONS");
-      return error(405, "method_not_allowed", "This route accepts GET.");
+    if (!methods.includes(request.method)) {
+      headers.set("allow", [...methods, "OPTIONS"].join(", "));
+      return error(
+        405,
+        "method_not_allowed",
+        "This route does not accept that method.",
+      );
     }
 
     try {
+      if (sharing) {
+        const { status, body } = await runPrivateSharing(
+          request,
+          url,
+          sharing,
+          env,
+        );
+        if (body) return Response.json(body, { status, headers });
+        switch (status) {
+          case 400:
+            return error(
+              400,
+              "invalid_request",
+              "Check the private puzzle request.",
+            );
+          case 401:
+            return unauthorized();
+          case 403:
+            return error(
+              403,
+              "forbidden",
+              "This account is not eligible for private sharing.",
+            );
+          case 404:
+            return error(
+              404,
+              "not_found",
+              "Private puzzle resource unavailable.",
+            );
+          case 409:
+            return error(
+              409,
+              "conflict",
+              "This private puzzle request conflicts with existing state.",
+            );
+          case 429:
+            headers.set("retry-after", "5");
+            return error(
+              429,
+              "rate_limited",
+              "Retry this private puzzle request later.",
+            );
+          default:
+            return unavailable();
+        }
+      }
       if (url.pathname === "/v1/catalog") {
         const cursor = url.searchParams.get("cursor");
         const after = cursor?.slice(cursorPrefix.length) ?? null;

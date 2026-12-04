@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import worker from "../dist/index.js";
+import { checkPrivateSharing } from "./private-sharing.supabase.mjs";
 
 const [gatewayOrigin, restOrigin, authOrigin, database] = process.argv.slice(2);
 const gateway = new URL(gatewayOrigin);
@@ -15,12 +16,21 @@ const server = createServer(async (incoming, outgoing) => {
   try {
     const url = new URL(incoming.url, gateway.origin);
     const headers = new Headers();
-    if (incoming.headers.authorization)
-      headers.set("authorization", incoming.headers.authorization);
+    for (const key of ["authorization", "content-type", "idempotency-key"]) {
+      const value = incoming.headers[key];
+      if (typeof value === "string") headers.set(key, value);
+    }
     const method = incoming.method;
+    const chunks = [];
+    for await (const chunk of incoming) chunks.push(chunk);
+    const options = {
+      method,
+      headers,
+      ...(chunks.length ? { body: Buffer.concat(chunks) } : {}),
+    };
     let response;
     if (url.pathname.startsWith("/v1/")) {
-      response = await worker.fetch(new Request(url, { method, headers }), env);
+      response = await worker.fetch(new Request(url, options), env);
     } else {
       const auth = url.pathname.startsWith("/auth/v1/");
       assert.ok(auth || url.pathname.startsWith("/rest/v1/"));
@@ -28,7 +38,7 @@ const server = createServer(async (incoming, outgoing) => {
         url.pathname.slice("/auth/v1".length) + url.search,
         auth ? authOrigin : restOrigin,
       );
-      response = await fetch(upstream, { method, headers });
+      response = await fetch(upstream, options);
     }
     outgoing.writeHead(response.status, Object.fromEntries(response.headers));
     outgoing.end(await response.text());
@@ -222,6 +232,14 @@ try {
   console.log(
     "Bootstrap, countries, catalog, profile, challenge pagination and own-session results passed against local Supabase Auth and PostgREST. Cross-user and invalid-signature reads were denied.",
   );
+  await checkPrivateSharing({
+    gateway,
+    restOrigin,
+    authOrigin,
+    database,
+    owner: first,
+    player: second,
+  });
 } finally {
   await new Promise((resolve) => server.close(resolve));
 }

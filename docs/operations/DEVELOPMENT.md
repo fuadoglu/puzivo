@@ -28,4 +28,6 @@ The API Worker implements `GET /v1/catalog` and `GET /v1/profile`. Its environme
 
 `bash scripts/check-read-integration.sh` runs an isolated HTTP smoke with disposable Supabase PostgreSQL, Auth and PostgREST. It uses loopback HTTP, synthetic guests and an ephemeral signing key. It removes the containers and network on exit.
 
+The same command verifies private sharing using synthetic guest and registered accounts. The fixture exercises the database switch in its default disabled state, enables it only inside the disposable database, then checks moderation, ownership, concurrent redemption and revocation. No media or hosted services are used.
+
 The Worker also implements public `GET /v1/bootstrap` and `GET /v1/countries`, and authenticated `GET /v1/challenges` and `GET /v1/sessions/{id}/result`. Use an active Supabase player profile for competition reads. Existing local game startup remains independent of these routes.

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { createServer } from "node:http";
 import { after, before, beforeEach, test } from "node:test";
 import { createPuzivoClient } from "@puzivo/api-client";
@@ -67,11 +67,42 @@ function send(response, status, body) {
 }
 
 before(async () => {
-  [supabaseServer, supabaseOrigin] = await listen((request, response) => {
+  [supabaseServer, supabaseOrigin] = await listen(async (request, response) => {
     const url = new URL(request.url, supabaseOrigin);
-    calls.push({ url, headers: request.headers });
+    const call = { url, headers: request.headers, method: request.method };
+    calls.push(call);
     if (request.headers.apikey !== "sb_publishable_fixture")
       return send(response, 403, {});
+    if (url.pathname === "/rest/v1/rpc/puzivo_private_sharing") {
+      const chunks = [];
+      for await (const chunk of request) chunks.push(chunk);
+      call.body = JSON.parse(Buffer.concat(chunks));
+      if (fault === "sharing-upstream-error")
+        return send(response, 500, { message: "secret SQL details" });
+      if (fault === "sharing-payload-leak")
+        return send(response, 200, {
+          status: 200,
+          body: {
+            id: id(1),
+            status: "pending",
+            expiresAt: endsAt,
+            ownerId: other,
+          },
+        });
+      if (call.body.action_name === "redeem")
+        return send(response, 200, {
+          status: 200,
+          body: { puzzleId: id(1), grantId: id(2), expiresAt: endsAt },
+        });
+      return send(response, 200, {
+        status: 200,
+        body: {
+          id: fault === "sharing-wrong-id" ? id(2) : id(1),
+          status: "ready",
+          expiresAt: endsAt,
+        },
+      });
+    }
     if (url.pathname === "/rest/v1/puzivo_catalog_public") {
       if (fault === "catalog-down")
         return send(response, 503, { db: "internal fixture details" });
@@ -161,10 +192,13 @@ before(async () => {
   });
   [apiServer, apiOrigin] = await listen(async (request, response) => {
     try {
+      const chunks = [];
+      for await (const chunk of request) chunks.push(chunk);
       const result = await worker.fetch(
         new Request(new URL(request.url, apiOrigin), {
           method: request.method,
           headers: request.headers,
+          ...(chunks.length ? { body: Buffer.concat(chunks) } : {}),
         }),
         {
           SUPABASE_URL: supabaseOrigin,
@@ -179,6 +213,116 @@ before(async () => {
       send(response, 500, { error: String(error) });
     }
   });
+});
+
+test("private writes require bounded exact JSON and valid idempotency keys", async () => {
+  const route = new URL("/v1/private-puzzles", apiOrigin);
+  const headers = {
+    authorization: `Bearer ${token()}`,
+    "content-type": "application/json",
+  };
+  const draft = {
+    assetId: id(1),
+    grid: "2x3",
+    leagueId: null,
+    shareConsent: true,
+  };
+  const response = await fetch(route, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(draft),
+  });
+  assert.equal(response.status, 400);
+  assert.equal(calls.length, 0);
+  for (const body of [
+    JSON.stringify({ ...draft, shareConsent: false }),
+    JSON.stringify({ ...draft, ownerId: other }),
+    JSON.stringify(draft) + " ".repeat(2050),
+  ]) {
+    const invalid = await fetch(route, {
+      method: "POST",
+      headers: { ...headers, "idempotency-key": "create" },
+      body,
+    });
+    assert.equal(invalid.status, 400);
+  }
+  assert.ok(calls.every(({ url }) => url.pathname === "/auth/v1/user"));
+});
+
+test("redeem forwards only the token digest and preserves the verified session", async () => {
+  const opaque = "test-token-with-no-storage-value";
+  const bearer = `Bearer ${token()}`;
+  const response = await fetch(
+    new URL("/v1/private-puzzles/invites/redeem", apiOrigin),
+    {
+      method: "POST",
+      headers: {
+        authorization: bearer,
+        "content-type": "application/json",
+        "idempotency-key": "redeem",
+      },
+      body: JSON.stringify({ token: opaque }),
+    },
+  );
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("cache-control"), "private, no-store");
+  assert.equal((await response.json()).puzzleId, id(1));
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1].headers.authorization, bearer);
+  assert.equal(calls[1].method, "POST");
+  assert.deepEqual(calls[1].body, {
+    action_name: "redeem",
+    args: { tokenHash: createHash("sha256").update(opaque).digest("hex") },
+    request_key: "redeem",
+  });
+});
+
+test("private read fails closed on unexpected upstream fields, IDs and errors", async () => {
+  const route = new URL(`/v1/private-puzzles/${id(1)}/status`, apiOrigin);
+  for (const mode of [
+    "sharing-payload-leak",
+    "sharing-wrong-id",
+    "sharing-upstream-error",
+  ]) {
+    fault = mode;
+    const response = await fetch(route, {
+      headers: { authorization: `Bearer ${token()}` },
+    });
+    assert.equal(response.status, 503);
+    const body = await response.json();
+    assert.equal(body.code, "unavailable");
+    assert.deepEqual(Object.keys(body).sort(), [
+      "code",
+      "message",
+      "requestId",
+    ]);
+  }
+});
+
+test("private CORS allows only the configured origin and route methods", async () => {
+  const route = new URL(`/v1/private-puzzles/${id(1)}`, apiOrigin);
+  const preflight = (origin, method) =>
+    fetch(route, {
+      method: "OPTIONS",
+      headers: { origin, "access-control-request-method": method },
+    });
+  const accepted = await preflight(web, "DELETE");
+  assert.equal(accepted.status, 204);
+  assert.equal(accepted.headers.get("access-control-allow-origin"), web);
+  assert.equal(
+    accepted.headers.get("access-control-allow-methods"),
+    "GET, DELETE",
+  );
+  assert.match(
+    accepted.headers.get("access-control-allow-headers"),
+    /Idempotency-Key/,
+  );
+  assert.equal((await preflight(web, "POST")).status, 403);
+  assert.equal(
+    (await preflight("https://other.example.test", "DELETE")).status,
+    403,
+  );
+  assert.equal(calls.length, 0);
 });
 
 beforeEach(() => {
