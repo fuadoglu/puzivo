@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "revision": "cf7b3d600e2c06d73254a6d5cf527ed3574e77e6",
+  "environment": "GitHub Actions standard ubuntu-24.04, pinned Node 24.22.2 and pnpm 11.27.0, public fuadoglu/puzivo repository",
+  "checks": [
+    {
+      "id": "workspace-ci",
+      "command": "gh run view 47337432588 --repo fuadoglu/puzivo --json status,conclusion,jobs,headSha",
+      "result": "Foundation, workspace and database jobs passed on the corrected workflow. The database runner reused pinned Supabase images for migration and real-service HTTP checks.",
+      "subjects": ["P01-002", "AT-FOUND-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "required-check-enforcement",
+      "command": "gh api repos/fuadoglu/puzivo/rules/branches/main && gh pr view 1 --repo fuadoglu/puzivo --json mergeStateStatus,statusCheckRollup",
+      "result": "Ruleset 28747330 requires foundation, workspace and database from GitHub Actions on refs/heads/main. A non-draft probe was MERGEABLE without conflicts but BLOCKED with a required foundation failure. It was closed and main remained at its previous commit.",
+      "subjects": ["P01-002", "AT-FOUND-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "revision": "3ae11f26c3da8bc58e9ee57e32bbfdaeba74050c",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, pnpm 11.27.0, disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "p06-discovery-migrations",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "83 pgTAP assertions passed on each of fresh and populated upgrade databases. Three additive rollback rehearsals and schema comparison passed with existing identity, installation and draft catalog rows preserved.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-discovery-contract",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "Eleven Worker HTTP tests and five generated-client tests passed. OpenAPI lint and the 71-operation foundation requirements check passed.",
+      "subjects": ["P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-discovery-supabase-http",
+      "command": "bash scripts/check-read-integration.sh",
+      "result": "Six read routes passed against local Supabase. Two signed guest accounts paged official challenges and polled their own results. Cross-user result access and invalid signatures were denied.",
+      "subjects": ["P06-001", "AT-API-001", "P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

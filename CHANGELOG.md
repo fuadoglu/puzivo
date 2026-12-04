@@ -1,5 +1,28 @@
 # Changelog
+
 ## Unreleased
-- Foundation 2.0: machine-traceable requirements, task DAG, acceptance catalog, OpenAPI baseline, formal reference model, governance checks and CI, security and operational contracts.
-- Foundation 1.0: original product and engineering baseline.
-- No application implemented or deployed.
+
+- Added the Tipsoo Lake starter puzzle to web and Expo, with offline web reopening, accessible tile selection and completion.
+- Added versioned worldwide catalog and own-profile reads backed by Supabase RLS, HTTP contract tests and a disposable real-service smoke check.
+- Added public bootstrap and versioned country reference data, plus signed-in official challenge discovery and own-session result polling. Verified the read paths against local Supabase Auth and PostgREST.
+- Added an append-only award and correction ledger with bounded effective scores and backfill for accepted official results.
+- Added standalone private puzzle metadata, invitations, grants and revocation behind a database switch that defaults to disabled. Verified access controls and concurrent redemption against disposable local Supabase.
+- Added protected media job leases and immutable private WebP variants with retry limits, scoped object keys and purge records.
+- Added private leagues with scoped membership and roster reads, owner transfer, member management and hashed invitations. Verified roles and concurrent invite caps against local Supabase.
+- Added private league season dates, licensed curated schedules and frozen standings with scoped membership and account-deletion anonymization.
+- Added advertiser-scoped MFA campaign drafts, exact budgets, versioned edits and emergency pause. Verified campaign access and disabled ad delivery against local Supabase.
+- Added immutable ad creative provenance with advertiser ownership, media rights and approved HTTPS destination checks.
+- Added MFA-protected creative drafts with atomic revision numbers, idempotent retries and audit history.
+- Added protected direct-ad accounting with exact CPM and CPC charges, atomic daily and lifetime caps, and immutable settlement or release history.
+- Added optional online identity bootstrap with verified installation ownership, stable player numbers and idempotent retries.
+- Added private ranking-country history with versioned geography and a change interval independent of language selection.
+- Added signed nickname and shipped-locale preferences with protected idempotent retries and no dependence on country assignment.
+- Added private, scoped report intake and player blocking with atomic receipts and write limits. Verified restricted catalog and membership access against local Supabase.
+- Added an isolated PostgreSQL backup and restore regression check for data, schema, role grants and disabled feature flags.
+- Hardened the foundation’s evidence checks, task dependencies and release ordering while preserving native and owner approval gates.
+- Extended OpenAPI for geographic ranking windows, account deletion and export, private puzzle invites and ad authorization and accounting. Added a generated typed Fetch client and schema checks.
+- Audited all versioned operations for credential and standard-error declarations. Added negative checks for every JSON request body and exposed retry timing to approved browser origins.
+- Pinned and verified the portable Expo, React, TypeScript and pnpm workspace. Added local browser checks and configured read-only CI.
+- Implemented and verified the shared portrait engine, visual adjacency, group moves, seeded generator, replay checks and bounded Relax difficulty.
+- Added identity and account lifecycle migrations, with pgTAP checks for fresh and upgrade paths on Supabase PostgreSQL.
+- Foundation 2.0 introduced requirements, dependency, acceptance, gate and reference-model registries. Foundation 1.0 recorded the original product and engineering baseline.

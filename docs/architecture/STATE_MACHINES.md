@@ -23,11 +23,11 @@ All mutation requests authenticated unless explicitly public. Server time, optim
 | Campaign | active | pause | paused | immediate decision denial |
 | Campaign | paused | resume | active | budget/date/consent valid |
 | Campaign | active/paused | expiry | ended | server UTC |
-| Ad decision | reserved | verified impression | settled | unique event, within TTL |
+| Ad decision | reserved | verified billable event | settled | frozen CPM viewable or CPC click metric, unique event, within TTL |
 | Ad decision | reserved | expiry/cancel | released | no settlement |
 | Invite | active | redeem | active/exhausted | hash, expiry, atomic use count |
 | Invite | active | revoke/expire | revoked/expired | server time |
 | Account | guest | link | registered | same ID or explicit merge |
 | Account | active | delete request | deleting | reauth as applicable |
 | Account | deleting | complete | deleted | revoke, purge, lawful retention |
-Race invariants: exactly one terminal result per official attempt; at most one settlement per decision; expired or paused campaign cannot issue new decisions; no budget negative; revocation prevents new private access, not copies; outbox retry never duplicates side effects. Corrections are append-only records, not mutation of financial history.
+Race invariants: exactly one terminal result per official attempt; at most one settlement per decision; expired or paused campaign cannot issue or authorize display of new decisions; no budget negative; revocation prevents new private access, not copies; outbox retry never duplicates side effects. Corrections are append-only records, not mutation of financial history.

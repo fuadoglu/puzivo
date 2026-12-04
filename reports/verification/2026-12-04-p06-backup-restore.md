@@ -1,0 +1,7 @@
+# P06 local database restore, 2026-12-04
+
+Revision `eac2c5e9ffdcb35dda455da32f157d966444eb06`. The local command `bash scripts/check-database.sh identity` exited 0 using the pinned Supabase PostgreSQL 17.11 image, with 224 pgTAP cases on each of fresh and populated migrations and eleven additive rollback checks. The custom-format dump and single-transaction restore into a blank database ran inside the disposable network-isolated instance. Twelve additional checks passed on the destination, including the account deletion state, active profile access, private role grants, an existing league owner and both disabled feature flags. The synthetic backup, restore and verification took one second at this fixture size.
+
+The first pass detected that the regular database role could not restore Supabase-owned objects. The rehearsal now uses the disposable instance’s administrative role and preserves source ownership and ACLs. A second pass detected redundant parentheses added when PostgreSQL re-parsed `CHECK` definitions. The comparison uses the database’s normalized constraint definitions for those expressions and includes the internal RPC schema.
+
+Hosted backup encryption and retention, post-snapshot deletion reconciliation, Auth and object-store recovery, and production-scale RPO and RTO are unverified. P14-004 and G8 retain their release requirements. [Runbook](../../docs/operations/RUNBOOK.md).

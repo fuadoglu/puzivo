@@ -1,6 +1,18 @@
 # Dependency-aware execution
-P00 foundation docs (this commit); G0 design baseline only, no build evidence. P01 toolchain spike: exact versions, reproducible monorepo, CI, Expo native/web compatibility, quotas evidence, minimal builds; G1. P02 pure engine rules/generator/replay/property tests; depends P01; G2. P03 real playable UX prototype and device usability; P02; G3. P04 design system/i18n/RTL, P05 offline storage/outbox/resume; P03. P06 DB/API/RLS local migrations/contracts; P01, independent of P03 except game-specific schema after P02. P07 identity/geo/account link; P05/P06. P08 admin media local pipeline/catalog; P02/P06. P09 official competition/ranks; P02/P06/P07/P08. P10 leagues/invites; P07/P09. P11 private custom photos and moderation; P08/P10, trusted processor required. P12 direct ads/AdMob consent; P07/P08, age policy approved. P13 admin role workflows/analytics; P06/P08/P09/P10/P11/P12 (admin foundation can start P08). G4 full feature tests. P14 red-team, security, load, privacy, actual device QA; G5/G6/G7. P15 staging/release approval/store; G8.
-Each phase must create granular task IDs with dependency, acceptance, test commands and evidence before implementation. Parallel work only on independent branches/modules; merge after gates. No estimate of completion without measured work. Next task P01-001 in tasks/P01-001.md. 
 
-## V2 execution registry
-Machine-readable tasks/registry.json contains the actionable dependency graph, linked specs/requirements.json and quality/acceptance-tests.json. Task P01-001 is initial toolchain work. Registry and evidence control task status, this file is the phase overview. Run governance validator after every change. No required gate has passed solely because documentation exists.
+The [task registry](tasks/registry.json) is the authoritative dependency graph. [STATUS](STATUS.md) records the current checkpoint. Phase gates require their own verification evidence.
+
+| Phase | Scope and dependencies |
+|---|---|
+| P01 | Reproducible portable toolchain, CI, provider limits, and independent native build verification. G1 requires them all. |
+| P02 | Pure portrait engine, moves, seams, generator, replay and Relax difficulty. Starts after the portable toolchain. G2 requires seeded properties and Node, browser and Hermes vectors. |
+| P03 | First playable UX, gestures, completion, navigation, accessibility and usability on real devices. G3. |
+| P04–P05 | Design system, i18n/RTL, offline persistence, bundled catalog and outbox. |
+| P06 | Database, generated API, transactional RPCs and RLS. Schema and contract work can proceed alongside the engine. Replay-dependent mutations follow the engine replay task. |
+| P07–P10 | Identity and geography, media/admin pipeline, official rankings, leagues and invitations. |
+| P11–P12 | Local and private photos, hosted moderation, direct ads and native consent-gated AdMob. Hosted features require their own policy and operational checks. |
+| P13 | Control Center RBAC, operations and real metrics. G4 encompasses functional phases P04–P13. |
+| P14 | Security, real device performance, privacy/compliance and recovery drill. G5–G7. |
+| P15 | Staging, signed builds and owner release approval for G8. After approval, verify staged rollout, monitoring and response. |
+
+Create scoped acceptance and verification evidence before promoting a task. P01 portable verification does not imply native launch evidence. G8 depends on G0–G7 and prepublication release evidence. Post-release operations have a separate task dependency on G8.

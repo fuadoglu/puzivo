@@ -1,0 +1,113 @@
+name: Native development builds
+on:
+  push:
+    branches: [codex/p01-native-verification]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-development-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    name: ${{ matrix.platform }} development smoke
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ios
+            runner: macos-26
+          - platform: android
+            runner: ubuntu-24.04
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_NO_DEV_MENU: '1'
+      MAESTRO_CLI_NO_ANALYTICS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install locked workspace
+        run: |
+          npm install --global corepack@0.36.0
+          corepack enable
+          pnpm install --frozen-lockfile
+      - name: Install pinned Maestro CLI
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/maestro.zip"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.12.1/maestro.zip -o "$archive"
+          printf '%s  %s\n' '54dbb0716425626604973cbb374c585ca30272375d9ce15177a1152765ddd9d7' "$archive" | shasum -a 256 -c -
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
+      - name: Boot iOS simulator
+        if: matrix.platform == 'ios'
+        shell: bash
+        run: |
+          export DEVELOPER_DIR=/Applications/Xcode_26.4.1.app/Contents/Developer
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          xcodebuild -version
+          pod --version
+          ios_device=$(xcrun simctl list devices available -j | node -e '
+            const state = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+            const device = Object.entries(state.devices)
+              .filter(([runtime]) => runtime.includes("iOS-26-4"))
+              .flatMap(([, devices]) => devices)
+              .find(({ name }) => name === "iPhone 17");
+            if (!device) process.exit(1);
+            console.log(device.udid);
+          ')
+          xcrun simctl boot "$ios_device"
+          xcrun simctl bootstatus "$ios_device" -b
+          xcrun simctl list devices booted
+          echo "PUZIVO_SIMULATOR_ID=$ios_device" >> "$GITHUB_ENV"
+      - name: Boot Android emulator
+        if: matrix.platform == 'android'
+        shell: bash
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+          java -version
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          sdk_root="${ANDROID_HOME:?Android SDK directory is required}"
+          for path in "$sdk_root"/cmdline-tools/*/bin; do
+            if [[ -x "$path/sdkmanager" && -x "$path/avdmanager" ]]; then
+              export PATH="$path:$sdk_root/platform-tools:$sdk_root/emulator:$PATH"
+              printf '%s\n' "$path" "$sdk_root/platform-tools" "$sdk_root/emulator" >> "$GITHUB_PATH"
+              break
+            fi
+          done
+          command -v sdkmanager
+          if [[ ! -d "$sdk_root/platforms/android-37" && ! -d "$sdk_root/platforms/android-37.0" ]]; then
+            sdkmanager 'platforms;android-37'
+          fi
+          sdkmanager 'emulator' 'system-images;android-36;google_apis;x86_64'
+          sdkmanager --list_installed
+          printf 'no\n' | avdmanager create avd --name puzivo-ci --package 'system-images;android-36;google_apis;x86_64' --device pixel_6
+          emulator -version
+          emulator -avd puzivo-ci -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on > "$RUNNER_TEMP/puzivo-emulator.log" 2>&1 &
+          echo "PUZIVO_SIMULATOR_ID=emulator-5554" >> "$GITHUB_ENV"
+          for attempt in $(seq 1 90); do
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then
+              adb shell input keyevent 82
+              adb reverse tcp:8081 tcp:8081
+              adb shell getprop ro.build.version.release
+              exit 0
+            fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/puzivo-emulator.log"
+          exit 1
+      - name: Build, launch and exercise the development app
+        shell: bash
+        run: bash scripts/check-native-development.sh ${{ matrix.platform }}

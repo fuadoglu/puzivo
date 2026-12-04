@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "revision": "30099c723a63a935d7d31d81d3f047654a171bea",
+  "environment": "macOS arm64, Node 24.22.2, pnpm 11.27.0, disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "p06-profile-preferences-migrations",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "Fresh and populated upgrade databases each passed 239 pgTAP cases. Twelve additive rollback rehearsals, schema comparisons and twelve backup-restore assertions passed.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-profile-preferences-contract",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "OpenAPI lint and generated client, six API contract tests and 24 Worker HTTP tests passed.",
+      "subjects": ["P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-profile-preferences-supabase-http",
+      "command": "PUZIVO_SMOKE_GATEWAY_PORT=54842 bash scripts/check-read-integration.sh",
+      "result": "Real Auth and PostgREST verified unsigned and forbidden-input rejection, Unicode nickname edits, shipped locale validation, current-state idempotent retries, scoped profiles and deletion-state denial.",
+      "subjects": ["P06-001", "AT-API-001", "P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+import {
+  describeTiles,
+  isSolved,
+  selectTile,
+  starter,
+  startFirstPlay,
+  swapTiles,
+} from "@puzivo/first-play";
+import {
+  type CSSProperties,
+  type PointerEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import photo from "../../../assets/starter/tipsoo-lake.jpg";
+
+type PointerDrag = {
+  id: number;
+  source: number;
+  x: number;
+  y: number;
+  active: boolean;
+};
+type Highlight = { source: number; target: number | null };
+
+function cellAt(
+  event: PointerEvent<HTMLElement>,
+  columns: number,
+  rows: number,
+) {
+  const { left, top, width, height } =
+    event.currentTarget.getBoundingClientRect();
+  const x = event.clientX - left;
+  const y = event.clientY - top;
+  if (x < 0 || y < 0 || x >= width || y >= height) return null;
+  return (
+    Math.floor((y / height) * rows) * columns +
+    Math.floor((x / width) * columns)
+  );
+}
+
+export function Puzzle() {
+  const [game, setGame] = useState(startFirstPlay);
+  const [preview, setPreview] = useState(false);
+  const [highlight, setHighlight] = useState<Highlight | null>(null);
+  const gesture = useRef<PointerDrag | null>(null);
+  const suppressClick = useRef(false);
+  const complete = isSolved(game.board);
+  const { columns, rows } = game.board.grid;
+  const replayButton = useRef<HTMLButtonElement>(null);
+  const board = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (complete) replayButton.current?.focus();
+  }, [complete]);
+
+  function clearGesture(id: number) {
+    if (gesture.current?.id !== id) return;
+    gesture.current = null;
+    setHighlight(null);
+  }
+
+  function handlePointerDown(event: PointerEvent<HTMLElement>) {
+    if (complete || preview || !event.isPrimary || event.button !== 0) return;
+    const source = cellAt(event, columns, rows);
+    if (source === null) return;
+    suppressClick.current = false;
+    gesture.current = {
+      id: event.pointerId,
+      source,
+      x: event.clientX,
+      y: event.clientY,
+      active: false,
+    };
+  }
+
+  function handlePointerMove(event: PointerEvent<HTMLElement>) {
+    const drag = gesture.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    if (!drag.active) {
+      if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 8)
+        return;
+      drag.active = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    setHighlight({ source: drag.source, target: cellAt(event, columns, rows) });
+  }
+
+  function handlePointerUp(event: PointerEvent<HTMLElement>) {
+    const drag = gesture.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    const target = cellAt(event, columns, rows);
+    clearGesture(event.pointerId);
+    if (!drag.active) return;
+    suppressClick.current = true;
+    if (target !== null)
+      setGame((current) => swapTiles(current, drag.source, target));
+  }
+
+  function togglePreview() {
+    gesture.current = null;
+    setHighlight(null);
+    setPreview((open) => !open);
+  }
+
+  return (
+    <main className="game">
+      <section className="game-heading" aria-labelledby="puzzle-title">
+        <div>
+          <h1 id="puzzle-title">{starter.title}</h1>
+          <p id="puzzle-instructions">Tap two pieces or drag one to swap.</p>
+        </div>
+        {!complete && (
+          <button
+            className="button preview"
+            type="button"
+            aria-pressed={preview}
+            onClick={togglePreview}
+          >
+            {preview ? "Back to puzzle" : "Preview"}
+          </button>
+        )}
+      </section>
+
+      <section
+        ref={board}
+        aria-label="Photo puzzle"
+        aria-describedby="puzzle-instructions"
+        className="board"
+        style={{ "--columns": columns, "--rows": rows } as CSSProperties}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={(event) => {
+          if (!gesture.current?.active) clearGesture(event.pointerId);
+        }}
+        onPointerCancel={(event) => clearGesture(event.pointerId)}
+        onLostPointerCapture={(event) => clearGesture(event.pointerId)}
+      >
+        {complete || preview ? (
+          <img
+            className="picture"
+            src={photo}
+            alt={starter.description}
+            width="960"
+            height="1440"
+          />
+        ) : (
+          describeTiles(game.board).map((tile) => (
+            <button
+              key={tile.cell}
+              type="button"
+              className="piece"
+              aria-label={tile.label}
+              aria-pressed={game.selected === tile.cell}
+              data-cell={tile.cell}
+              data-piece={tile.piece}
+              data-source={highlight?.source === tile.cell}
+              data-target={
+                highlight?.target === tile.cell &&
+                highlight.source !== tile.cell
+              }
+              data-seam-right={tile.seamRight}
+              data-seam-bottom={tile.seamBottom}
+              style={{
+                backgroundImage: `url("${photo}")`,
+                backgroundPosition: `${(tile.sourceColumn / (columns - 1)) * 100}% ${(tile.sourceRow / (rows - 1)) * 100}%`,
+              }}
+              onClick={(event) => {
+                if (event.detail > 0 && suppressClick.current) {
+                  suppressClick.current = false;
+                  return;
+                }
+                setGame((current) => selectTile(current, tile.cell));
+              }}
+            />
+          ))
+        )}
+      </section>
+
+      <div className="game-footer">
+        <p>{starter.credit}</p>
+        <div role="status" className="outcome">
+          {complete && "Puzzle complete"}
+        </div>
+        {complete && (
+          <button
+            ref={replayButton}
+            className="button replay"
+            type="button"
+            onClick={() => {
+              setGame(startFirstPlay());
+              requestAnimationFrame(() =>
+                board.current?.querySelector("button")?.focus(),
+              );
+            }}
+          >
+            Play again
+          </button>
+        )}
+      </div>
+    </main>
+  );
+}

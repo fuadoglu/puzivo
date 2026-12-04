@@ -1,0 +1,17 @@
+appId: me.puzivo.app
+---
+- extendedWaitUntil:
+    visible: Tipsoo Lake
+    timeout: 60000
+- tapOn: Preview
+- assertVisible: Back to puzzle
+- tapOn: Back to puzzle
+- assertVisible: Piece .*, row 1, column 1
+- openLink: puzivo://native-module-smoke
+- extendedWaitUntil:
+    visible: Native module smoke
+    timeout: 30000
+- assertVisible: Hermes active
+- assertVisible: Skia path active
+- tapOn: Run native gesture
+- assertVisible: Native worklet ran

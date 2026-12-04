@@ -1,4 +1,13 @@
 # Project status
-2026-12-04 — Foundation 2.0: structured requirements, dependency registry, acceptance catalog, contract baseline, reference model, governance validator and CI configuration. No production app, native build, cloud deployment or release. Implementation tasks NOT_STARTED; runtime tests NOT_VERIFIED. Next P01-001, then dependency-ready tasks. Run foundation checks; inspect actual CI result. Current vendor facts documented, exact dependency patches/builds still open. Owner decisions and blockers in docs/operations/OWNER_DECISIONS.md. Repository visibility remains public. Do not infer gate passage from document existence.
 
-Foundation V2 first GitHub Actions run 47313985863 on 7da947d1583516f0be314e55ead7b2aa0594a161 completed successfully. Follow-up expanded API, SQL draft and domain reference models added; check CI on latest commit. No implementation task or release gate promoted based on these checks.
+## 2026-12-04 P06 checkpoint
+
+Twelve of 59 tasks are verified (20.3%). G0 and G2 are verified. The [task registry](tasks/registry.json) controls task state.
+
+- **P01-002 verified.** GitHub requires the `foundation`, `workspace` and `database` checks on `main`. A deliberate failure was blocked. [CI verification](reports/verification/2026-12-04-p01-ci.md).
+- **P06-001 and P06-002 verified.** Fresh and populated upgrade paths, rollback rehearsals and restore passed. The versioned API audit covered 71 operations and 31 JSON request bodies. [Schema verification](reports/verification/2026-12-04-p06-schema-acceptance.md) · [Contract verification](reports/verification/2026-12-04-p06-versioned-api-contract.md).
+- **P06-003 and P06-004 verified.** Real Supabase validated concurrent ranked starts and one-award submissions. The authorization matrix verified all exposed projections and RPCs, with 394 assertions on each migration path and matching database snapshots across denied writes. [Transaction verification](reports/verification/2026-12-04-p06-ranked-transactions.md) · [Authorization verification](reports/verification/2026-12-04-p06-authorization-matrix.md).
+- **P03-001 implemented, native verification pending.** Chromium solved Tipsoo Lake by touch and keyboard, tested invalid drags, and reopened the cached starter puzzle offline. Both Expo exports bundle the same image. Fresh native offline launch and G3 remain open. [First-play verification](reports/verification/2026-12-04-first-play-and-reads.md).
+- **P01-003 and P01-004 blocked.** Provider account limits and alarms need access to the intended PUZIVO projects. iOS development build and installation passed. The full iOS and Android launch and UI checks remain active. [Native qualification](reports/verification/2026-12-04-native-qualification.md).
+
+P08-001 is dependency-ready using the verified engine and P06 baseline. Hosted photo sharing, ads and ranked activation default to disabled and retain their existing approvals and release criteria. [Owner decision register](docs/operations/OWNER_DECISIONS.md) · [Integration review](https://github.com/fuadoglu/puzivo/pull/2).

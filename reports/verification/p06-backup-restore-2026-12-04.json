@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "revision": "eac2c5e9ffdcb35dda455da32f157d966444eb06",
+  "environment": "Disposable network-isolated Supabase PostgreSQL 17.11 on macOS arm64",
+  "checks": [
+    {
+      "id": "p06-synthetic-restore",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "224 pgTAP assertions passed on each of fresh and upgraded databases. Eleven rollbacks, schema comparisons, and twelve additional restore assertions passed. A one-second synthetic drill exercised a blank destination database with an atomic archive restore.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

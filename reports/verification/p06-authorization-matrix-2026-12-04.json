@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "revision": "43c7edab04af54001ebb82893c4af925cf951312",
+  "environment": "Standard GitHub Actions Linux runner with disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "api-authorization-database-matrix",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "Six matrix checks verified every public application projection and RPC, no direct table mutations by API roles, sensitive column isolation and caller-context RLS. Fresh and populated databases each passed all 394 assertions.",
+      "subjects": ["P06-004", "AT-API-004"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "api-authorization-live-matrix",
+      "command": "bash scripts/check-read-integration.sh",
+      "result": "Anonymous, signed guest, registered and advertiser MFA callers passed the implemented authorization matrix in real Auth and PostgREST. Before and after snapshots matched for denied writes. Ranked, advertising and private sharing switches remained disabled outside their explicit test fixtures.",
+      "subjects": ["P06-004", "AT-API-004"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}
