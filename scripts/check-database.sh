@@ -82,12 +82,18 @@ INSERT INTO puzivo.catalog_revisions (asset_id, version, sha256, width, height, 
 VALUES ('88888888-8888-4888-8888-888888888889', 1, repeat('a',64), 960, 1440, 'https://example.test/catalog', 'fixture', 'Upgrade fixture');
 SQL
   fi
+  if [[ "$migration" == supabase/migrations/20261204130000_official_discovery_and_results.sql ]]; then
+    database -d puzivo_upgrade < supabase/tests/upgrade/accepted_score.sql
+  fi
 done
 test "$(database -d puzivo_upgrade -c "SELECT state || ':' || width || ':' || height
   FROM puzivo.catalog_revisions WHERE asset_id = '88888888-8888-4888-8888-888888888889'")" = 'draft:960:1440'
 test "$(database -d puzivo_upgrade -c "SELECT player_number || ':' || access_state
   FROM puzivo.profiles JOIN puzivo.installations ON profiles.id = installations.profile_id
   WHERE installations.id = '88888888-8888-4888-8888-888888888888'")" = '700:active'
+test "$(database -d puzivo_upgrade -c "SELECT l.points_delta || ':' || t.points FROM puzivo.official_score_ledger AS l
+  JOIN puzivo.official_score_totals AS t ON t.result_id = l.result_id
+  WHERE l.event_id = 'af110000-0000-4000-8000-000000000005' AND l.event_type = 'award'")" = '612:612'
 for test_sql in supabase/tests/database/*.sql; do
   database -d puzivo_upgrade < "$test_sql"
 done
@@ -95,7 +101,7 @@ done
 fresh_schema="$(dump_schema postgres)"
 upgrade_schema="$(dump_schema puzivo_upgrade)"
 diff -u <(printf '%s\n' "$fresh_schema") <(printf '%s\n' "$upgrade_schema")
-printf '%s\n' 'Fresh and upgrade schema match. Existing identity, installation and catalog data were preserved.'
+printf '%s\n' 'Fresh and upgrade schema match. Existing identity, installation, catalog data and accepted scores were preserved.'
 
 database -d puzivo_upgrade < supabase/tests/restore/seed.sql
 archive=/tmp/puzivo-restore-fixture.dump

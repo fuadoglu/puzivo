@@ -5,6 +5,7 @@
 - Added the Tipsoo Lake starter puzzle to web and Expo, with offline web reopening, accessible tile selection and completion.
 - Added versioned worldwide catalog and own-profile reads backed by Supabase RLS, HTTP contract tests and a disposable real-service smoke check.
 - Added public bootstrap and versioned country reference data, plus signed-in official challenge discovery and own-session result polling. Verified the read paths against local Supabase Auth and PostgREST.
+- Added an append-only award and correction ledger with bounded effective scores and backfill for accepted official results.
 - Added standalone private puzzle metadata, invitations, grants and revocation behind a database switch that defaults to disabled. Verified access controls and concurrent redemption against disposable local Supabase.
 - Added private leagues with scoped membership and roster reads, owner transfer, member management and hashed invitations. Verified roles and concurrent invite caps against local Supabase.
 - Added private league season dates, licensed curated schedules and frozen standings with scoped membership and account-deletion anonymization.

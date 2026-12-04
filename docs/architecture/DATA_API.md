@@ -25,3 +25,5 @@ Ad creative revisions bind a campaign to media with matching advertiser ownershi
 Direct-ad accounting uses exact fixed-point charges, an immutable per-decision ledger and synchronized daily and lifetime balances. A decision can settle once after the required verified event or release once. A reserve is required at decision commit. Delivery, client event verification and reporting remain behind their respective gates. [ADR-0013](../adr/0013-p06-direct-ad-accounting.md).
 
 Private league season tables enforce UTC boundaries and nonoverlap. Publication freezes the curated schedule, and finalization seals scoped standings. Account removal clears the historical membership link while preserving anonymous totals. [ADR-0014](../adr/0014-p06-private-league-seasons.md).
+
+An accepted official result posts one award to the score ledger. The original result remains fixed, and audited corrections adjust a bounded effective total. The upgrade backfills already accepted results before later ranking workflows consume the ledger. [ADR-0015](../adr/0015-p06-official-score-ledger.md).
