@@ -55,7 +55,8 @@ test('G1 blocks on native evidence and G8 depends on pre-release gates', () => {
   verification.status = 'VERIFIED';
   release.status = 'VERIFIED';
   const result = validateFoundation(file => file === 'quality/gates.json' ? JSON.stringify(gateCatalog) : read(file), exists);
-  assert.ok(result.errors.includes('missing evidence G1'));
+  assert.ok(result.errors.includes('required check not passed G1:ios-dev-build'));
+  assert.ok(result.errors.includes('required check not passed G1:android-dev-build'));
   assert.ok(result.errors.includes('gate dependency G1:P01'));
   assert.ok(result.errors.includes('gate prerequisite not verified G8:G7'));
   assert.equal(release.dependsOn.length, 8);

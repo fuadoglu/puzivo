@@ -20,7 +20,7 @@ Portrait-first picture puzzle game · Global social competition platform
 </div>
 
 > [!IMPORTANT]
-> **Layihə statusu / Project status:** Foundation 2.0 hardening and early implementation. Aşağıdakı məhsul imkanları planlaşdırılan release əhatəsidir; hazır tətbiq, canlı API və market buraxılışı deyil. / The capabilities below describe the planned release scope, not an already deployed application, live API, or store release. See [STATUS.md](STATUS.md) and [verification evidence](reports/foundation/2026-12-04.md). Website and support address are designated contacts; their operational availability has not been verified.
+> **Layihə statusu / Project status:** Foundation 2.0 hardening and early implementation. Aşağıdakı məhsul imkanları planlaşdırılan release əhatəsidir; hazır tətbiq, canlı API və market buraxılışı deyil. / The capabilities below describe the planned release scope, not an already deployed application, live API, or store release. See [STATUS.md](STATUS.md) and [verification evidence](reports/verification/2026-12-04.md). Website and support address are designated contacts; their operational availability has not been verified.
 
 ---
 
@@ -243,7 +243,7 @@ puzivo/
 | [Gates](quality/gates.json) / [Quality](docs/testing/QUALITY.md) | Keçid və tamamlanma standartları |
 | [CODEX_HANDOFF.md](CODEX_HANDOFF.md) / [P01-001](tasks/P01-001.md) | İlk implementasiya tapşırığı |
 | [Documentation index](docs/INDEX.md) | Bütün normativ sənədlər |
-| [Foundation audit](docs/audit/FOUNDATION_V2.md) / [Evidence](reports/foundation/2026-12-04.md) | Audit və faktiki sübutlar |
+| [Foundation audit](docs/audit/FOUNDATION_V2.md) / [Evidence](reports/verification/2026-12-04.md) | Audit və faktiki sübutlar |
 | [Owner decisions](docs/operations/OWNER_DECISIONS.md) | Açıq qərarlar və release bloklayıcıları |
 
 Hədəf monorepo sonrakı mərhələlərdə `apps/mobile`, `apps/web`, `apps/admin`, ortaq `packages/`, `workers/`, `media-worker/`, `supabase/` və infrastruktur konfiqurasiyaları ilə genişlənəcək. Bu qovluqlar hazır tətbiq kimi göstərilmir.
@@ -494,7 +494,7 @@ Foundation 2.0 underpins the workspace and early implementation. STATUS records 
 | [Gates](quality/gates.json) / [Quality](docs/testing/QUALITY.md) | Verification and completion standards |
 | [CODEX_HANDOFF.md](CODEX_HANDOFF.md) / [P01-001](tasks/P01-001.md) | Implementation entry point |
 | [Documentation index](docs/INDEX.md) | Normative specifications |
-| [Foundation audit](docs/audit/FOUNDATION_V2.md) / [Evidence](reports/foundation/2026-12-04.md) | Audit and actual evidence |
+| [Foundation audit](docs/audit/FOUNDATION_V2.md) / [Evidence](reports/verification/2026-12-04.md) | Audit and actual evidence |
 | [Owner decisions](docs/operations/OWNER_DECISIONS.md) | Outstanding decisions and release blockers |
 
 The monorepo contains the mobile, web and admin build entry points, plus shared engine and API packages. Workers, media processing and deployment infrastructure are planned.

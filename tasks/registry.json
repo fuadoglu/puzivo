@@ -12,8 +12,10 @@
       "acceptanceTests": [
         "AT-FOUND-001"
       ],
-      "status": "IN_PROGRESS",
-      "evidence": [],
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p01-portable-2026-12-04.json"
+      ],
       "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
     },
     {
@@ -29,8 +31,10 @@
       "acceptanceTests": [
         "AT-FOUND-002"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "reports/verification/p01-portable-2026-12-04.json"
+      ],
       "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
     },
     {
@@ -44,8 +48,10 @@
       "acceptanceTests": [
         "AT-FOUND-003"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "BLOCKED",
+      "evidence": [
+        "reports/verification/p01-portable-2026-12-04.json"
+      ],
       "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
     },
     {
@@ -62,7 +68,9 @@
         "AT-FOUND-004"
       ],
       "status": "BLOCKED",
-      "evidence": [],
+      "evidence": [
+        "reports/verification/p01-portable-2026-12-04.json"
+      ],
       "spec": "tasks/P01-004.md"
     },
     {
@@ -78,8 +86,10 @@
       "acceptanceTests": [
         "AT-GAME-001"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ],
       "spec": "docs/game/GAME_RULES.md"
     },
     {
@@ -95,8 +105,10 @@
       "acceptanceTests": [
         "AT-GAME-002"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ],
       "spec": "docs/game/GAME_RULES.md"
     },
     {
@@ -112,8 +124,10 @@
       "acceptanceTests": [
         "AT-GAME-003"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ],
       "spec": "docs/game/GAME_RULES.md"
     },
     {
@@ -129,8 +143,10 @@
       "acceptanceTests": [
         "AT-GAME-004"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ],
       "spec": "docs/game/GAME_RULES.md"
     },
     {
@@ -146,8 +162,10 @@
       "acceptanceTests": [
         "AT-GAME-005"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ],
       "spec": "docs/game/GAME_RULES.md"
     },
     {
@@ -163,8 +181,10 @@
       "acceptanceTests": [
         "AT-GAME-006"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ],
       "spec": "docs/game/GAME_RULES.md"
     },
     {
@@ -424,8 +444,10 @@
       "acceptanceTests": [
         "AT-API-001"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "reports/verification/p06-identity-2026-12-04.json"
+      ],
       "spec": "docs/architecture/DATA_API.md"
     },
     {
@@ -441,8 +463,10 @@
       "acceptanceTests": [
         "AT-API-002"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "reports/verification/p01-portable-2026-12-04.json"
+      ],
       "spec": "docs/architecture/DATA_API.md"
     },
     {

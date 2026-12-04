@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "revision": "0d52413fc96c65d8676f9778c1726f467a326400",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2 and pnpm 11.27.0",
+  "checks": [
+    {
+      "id": "frozen-install",
+      "command": "pnpm install --frozen-lockfile",
+      "result": "Passed from a detached clean checkout with 554 packages installed on this host.",
+      "subjects": [
+        "P01-001",
+        "AT-FOUND-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "workspace-check",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "Ran uncached format, lint, OpenAPI lint, typecheck and tests. 13 foundation, 7 engine and 5 contract/transport tests passed at this revision.",
+      "subjects": [
+        "P01-001",
+        "AT-FOUND-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "workspace-build",
+      "command": "TURBO_FORCE=true pnpm build",
+      "result": "Five workspace builds passed, including Vite static bundles and shared packages.",
+      "subjects": [
+        "P01-001",
+        "AT-FOUND-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "browser-smoke",
+      "command": "pnpm test:browser",
+      "result": "Three tests passed in Chromium 159 including both Vite entry points.",
+      "subjects": [
+        "P01-001",
+        "AT-FOUND-001",
+        "G1"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "expo-compatibility",
+      "command": "pnpm check:expo",
+      "result": "Expo dependency compatibility check passed and Expo Doctor passed 20 out of 20 checks.",
+      "subjects": [
+        "P01-001",
+        "AT-FOUND-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "expo-bundle",
+      "command": "TURBO_FORCE=true pnpm build",
+      "result": "Expo produced separate iOS and Android Hermes bytecode exports.",
+      "subjects": [
+        "P01-001",
+        "AT-FOUND-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "ios-dev-build",
+      "command": "xcodebuild -version",
+      "result": "Full Xcode is absent. Command Line Tools cannot perform the SDK 58 native build.",
+      "subjects": [
+        "P01-004",
+        "AT-FOUND-004",
+        "G1"
+      ],
+      "outcome": "BLOCKED",
+      "exitCode": null
+    },
+    {
+      "id": "android-dev-build",
+      "command": "ls ~/Library/Android/sdk/platforms; adb devices -l",
+      "result": "SDK 37 and the supported build prerequisites are absent. No Android launch target was available.",
+      "subjects": [
+        "P01-004",
+        "AT-FOUND-004",
+        "G1"
+      ],
+      "outcome": "BLOCKED",
+      "exitCode": null
+    },
+    {
+      "id": "workspace-ci",
+      "command": "gh api repos/fuadoglu/puzivo/actions/runs",
+      "result": "Remote foundation-only run 47316056318 passed on the starting main revision. The updated workspace workflow has no remote run.",
+      "subjects": [
+        "P01-002",
+        "AT-FOUND-002",
+        "G1"
+      ],
+      "outcome": "NOT_VERIFIED",
+      "exitCode": null
+    },
+    {
+      "id": "required-check-enforcement",
+      "command": "gh api repos/fuadoglu/puzivo/rules/branches/main",
+      "result": "The GitHub API returned no applicable main-branch rules. The new workflow is locally validated with actionlint.",
+      "subjects": [
+        "P01-002",
+        "AT-FOUND-002"
+      ],
+      "outcome": "NOT_VERIFIED",
+      "exitCode": null
+    },
+    {
+      "id": "account-limits-and-alerts",
+      "command": "Verify owner provider account settings",
+      "result": "Provider documentation was checked. Real account limits, billing configuration and usage alerts were unavailable.",
+      "subjects": [
+        "P01-003",
+        "AT-FOUND-003"
+      ],
+      "outcome": "BLOCKED",
+      "exitCode": null
+    },
+    {
+      "id": "dependency-audit",
+      "command": "pnpm audit --audit-level high",
+      "result": "Zero high/critical and two moderate advisories on Expo fingerprint's minimatch dependency at this revision.",
+      "subjects": [
+        "P01-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "api-contract",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "Redocly lint, generated TypeScript, JSON Schema 2020-12 compilation and five schema/transport tests passed. Handler verification remains pending.",
+      "subjects": [
+        "P06-002",
+        "AT-API-002"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

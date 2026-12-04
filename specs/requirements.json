@@ -10,7 +10,7 @@
       "task": "P01-001",
       "test": "AT-FOUND-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-FOUND-002",
@@ -21,7 +21,7 @@
       "task": "P01-002",
       "test": "AT-FOUND-002",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "PUZ-FOUND-003",
@@ -32,7 +32,7 @@
       "task": "P01-003",
       "test": "AT-FOUND-003",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "BLOCKED"
     },
     {
       "id": "PUZ-FOUND-004",
@@ -54,7 +54,7 @@
       "task": "P02-001",
       "test": "AT-GAME-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-GAME-002",
@@ -65,7 +65,7 @@
       "task": "P02-002",
       "test": "AT-GAME-002",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-GAME-003",
@@ -76,7 +76,7 @@
       "task": "P02-003",
       "test": "AT-GAME-003",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-GAME-004",
@@ -87,7 +87,7 @@
       "task": "P02-004",
       "test": "AT-GAME-004",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-GAME-005",
@@ -98,7 +98,7 @@
       "task": "P02-005",
       "test": "AT-GAME-005",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-GAME-006",
@@ -109,7 +109,7 @@
       "task": "P02-006",
       "test": "AT-GAME-006",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-UX-001",
@@ -241,7 +241,7 @@
       "task": "P06-001",
       "test": "AT-API-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "PUZ-API-002",
@@ -252,7 +252,7 @@
       "task": "P06-002",
       "test": "AT-API-002",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "PUZ-API-003",

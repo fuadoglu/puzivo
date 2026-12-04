@@ -1,5 +1,10 @@
 # Changelog
+
 ## Unreleased
-- Foundation 2.0: machine-traceable requirements, task DAG, acceptance catalog, OpenAPI baseline, formal reference model, governance checks and CI, security and operational contracts.
-- Foundation 1.0: original product and engineering baseline.
-- No application implemented or deployed.
+
+- Hardened the foundation’s evidence checks, task dependencies and release ordering while preserving native and owner approval gates.
+- Extended OpenAPI for geographic ranking windows, account deletion and export, private puzzle invites and ad authorization and accounting. Added a generated typed Fetch client and schema checks.
+- Pinned and verified the portable Expo, React, TypeScript and pnpm workspace. Added local browser checks and configured read-only CI.
+- Implemented and verified the shared portrait engine, visual adjacency, group moves, seeded generator, replay checks and bounded Relax difficulty.
+- Added identity and account lifecycle migrations, with pgTAP checks for fresh and upgrade paths on Supabase PostgreSQL.
+- Foundation 2.0 introduced requirements, dependency, acceptance, gate and reference-model registries. Foundation 1.0 recorded the original product and engineering baseline.

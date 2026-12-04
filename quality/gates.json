@@ -9,14 +9,16 @@
         "owner constraints traceable",
         "unresolved decisions documented"
       ],
-      "status": "NOT_VERIFIED",
+      "status": "VERIFIED",
       "requiredChecks": [
         "foundation-validation",
         "owner-constraint-review",
         "decision-register"
       ],
       "dependsOn": [],
-      "evidence": []
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ]
     },
     {
       "id": "G1",
@@ -27,7 +29,7 @@
         "native and web builds",
         "lockfile and CI evidence"
       ],
-      "status": "NOT_VERIFIED",
+      "status": "BLOCKED",
       "requiredChecks": [
         "frozen-install",
         "workspace-ci",
@@ -38,7 +40,9 @@
       "dependsOn": [
         "G0"
       ],
-      "evidence": []
+      "evidence": [
+        "reports/verification/p01-portable-2026-12-04.json"
+      ]
     },
     {
       "id": "G2",
@@ -49,7 +53,7 @@
         "100k property cases",
         "cross-runtime vectors"
       ],
-      "status": "NOT_VERIFIED",
+      "status": "VERIFIED",
       "requiredChecks": [
         "generator-properties",
         "node-golden-vectors",
@@ -59,7 +63,9 @@
       "dependsOn": [
         "G0"
       ],
-      "evidence": []
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ]
     },
     {
       "id": "G3",
