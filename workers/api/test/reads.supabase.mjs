@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import worker from "../dist/index.js";
 import { checkAdvertising } from "./advertising.supabase.mjs";
+import { checkIdentity } from "./identity.supabase.mjs";
 import { checkLeagues } from "./leagues.supabase.mjs";
 import { checkPrivateSharing } from "./private-sharing.supabase.mjs";
 
@@ -257,6 +258,7 @@ try {
     database,
     player: first,
   });
+  await checkIdentity({ gateway, restOrigin, authOrigin, database });
 } finally {
   await new Promise((resolve) => server.close(resolve));
 }

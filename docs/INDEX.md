@@ -20,3 +20,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Private league decisions](adr/0007-p06-private-leagues.md) cover membership IDs, owner transfer, role limits and invitation admission.
 
 [Advertising foundation decisions](adr/0008-p06-advertising-foundation.md) cover advertiser-scoped MFA, exact budgets, draft edits and disabled delivery.
+
+[Identity bootstrap decisions](adr/0009-p06-identity-bootstrap.md) cover optional online provisioning, concurrent installation claims and private profile responses.

@@ -8,6 +8,7 @@ import {
   readCountries,
   readOfficialResult,
 } from "./discovery.js";
+import { readProfile, runIdentityBootstrap } from "./identity.js";
 import { leagueRoute, runLeague } from "./leagues.js";
 import { privateSharingRoute, runPrivateSharing } from "./private-sharing.js";
 import {
@@ -94,46 +95,6 @@ function readCatalogPage(
   };
 }
 
-function readProfile(
-  data: unknown,
-  actor: string,
-  guest: boolean,
-): Profile | null {
-  if (!Array.isArray(data) || data.length !== 1) return null;
-  const row: unknown = data[0];
-  const accountType = guest ? "guest" : "registered";
-  if (
-    !record(row) ||
-    row.id !== actor ||
-    typeof row.playerNumber !== "string" ||
-    !/^[1-9][0-9]{0,18}$/.test(row.playerNumber) ||
-    !(
-      row.nickname === null ||
-      (typeof row.nickname === "string" &&
-        [...row.nickname].length >= 1 &&
-        [...row.nickname].length <= 40)
-    ) ||
-    typeof row.locale !== "string" ||
-    [...row.locale].length < 1 ||
-    [...row.locale].length > 35 ||
-    !(
-      row.rankingCountry === null ||
-      (typeof row.rankingCountry === "string" &&
-        /^[A-Z]{2}$/.test(row.rankingCountry))
-    ) ||
-    row.accountType !== accountType
-  )
-    return null;
-  return {
-    id: actor,
-    playerNumber: row.playerNumber,
-    nickname: row.nickname,
-    locale: row.locale,
-    rankingCountry: row.rankingCountry,
-    accountType,
-  };
-}
-
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -173,11 +134,17 @@ export default {
     )?.[1];
     const sharing = privateSharingRoute(url.pathname);
     const league = leagueRoute(url.pathname);
+    const identity = url.pathname === "/v1/identity/bootstrap";
     const commands = advertising ?? sharing ?? league;
-    const methods = commands ? Object.keys(commands.actions) : ["GET"];
+    const methods = identity
+      ? ["POST"]
+      : commands
+        ? Object.keys(commands.actions)
+        : ["GET"];
     if (
       !sessionId &&
       !commands &&
+      !identity &&
       ![
         "/v1/catalog",
         "/v1/profile",
@@ -203,7 +170,7 @@ export default {
       headers.set("access-control-allow-methods", methods.join(", "));
       headers.set(
         "access-control-allow-headers",
-        commands && requestedMethod !== "GET"
+        (commands || identity) && requestedMethod !== "GET"
           ? "Authorization, Content-Type, Idempotency-Key"
           : "Authorization",
       );
@@ -219,20 +186,24 @@ export default {
     }
 
     try {
-      const command = advertising
-        ? await runAdvertising(request, url, advertising, env)
-        : league
-          ? await runLeague(request, url, league, env)
-          : sharing
-            ? await runPrivateSharing(request, url, sharing, env)
-            : null;
+      const command = identity
+        ? await runIdentityBootstrap(request, url, env)
+        : advertising
+          ? await runAdvertising(request, url, advertising, env)
+          : league
+            ? await runLeague(request, url, league, env)
+            : sharing
+              ? await runPrivateSharing(request, url, sharing, env)
+              : null;
       if (command) {
         const { status, body } = command;
-        const resource = advertising
-          ? "advertising"
-          : league
-            ? "league"
-            : "private puzzle";
+        const resource = identity
+          ? "identity bootstrap"
+          : advertising
+            ? "advertising"
+            : league
+              ? "league"
+              : "private puzzle";
         if (body) return Response.json(body, { status, headers });
         switch (status) {
           case 204:
@@ -253,7 +224,9 @@ export default {
                 ? "An authorized advertising account is required."
                 : league
                   ? "Your league role does not permit this action."
-                  : "This account is not eligible for private sharing.",
+                  : identity
+                    ? "This account cannot initialize an online profile."
+                    : "This account is not eligible for private sharing.",
             );
           case 404:
             return error(
@@ -263,7 +236,9 @@ export default {
                 ? "Advertising resource unavailable."
                 : league
                   ? "League resource unavailable."
-                  : "Private puzzle resource unavailable.",
+                  : identity
+                    ? "Online profile unavailable."
+                    : "Private puzzle resource unavailable.",
             );
           case 409:
             return error(
@@ -272,7 +247,7 @@ export default {
               `This ${resource} request conflicts with existing state.`,
             );
           case 429:
-            headers.set("retry-after", league ? "60" : "5");
+            headers.set("retry-after", league || identity ? "60" : "5");
             return error(
               429,
               "rate_limited",

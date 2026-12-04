@@ -128,7 +128,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -149,6 +150,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Profile"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -227,7 +236,7 @@
         "x-requirements": [
           "PUZ-ID-001"
         ],
-        "description": "Call after Supabase anonymous or registered authentication; server validates token, creates profile once. Offline play never requires this endpoint."
+        "description": "Call after Supabase anonymous or registered authentication. The server binds the installation to the verified subject and creates one profile. Bootstrap preserves an existing profile and never assigns a ranking country. Offline play is independent of this endpoint."
       }
     },
     "/identity/link": {

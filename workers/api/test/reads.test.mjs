@@ -74,6 +74,22 @@ before(async () => {
     calls.push(call);
     if (request.headers.apikey !== "sb_publishable_fixture")
       return send(response, 403, {});
+    if (url.pathname === "/rest/v1/rpc/puzivo_identity_bootstrap") {
+      const chunks = [];
+      for await (const chunk of request) chunks.push(chunk);
+      call.body = JSON.parse(Buffer.concat(chunks));
+      return send(response, 200, {
+        status: 200,
+        body: {
+          id: fault === "wrong-bootstrap-subject" ? other : actor,
+          playerNumber: "42",
+          nickname: null,
+          locale: "en",
+          rankingCountry: null,
+          accountType: "guest",
+        },
+      });
+    }
     if (url.pathname === "/rest/v1/rpc/puzivo_ad_delivery") {
       const chunks = [];
       for await (const chunk of request) chunks.push(chunk);
@@ -467,6 +483,53 @@ test("generated client receives an opaque league membership ID and private heade
     args: { id: id(1), after: id(1) },
     request_key: null,
   });
+});
+
+test("identity bootstrap binds the verified session and validates the returned subject", async () => {
+  const client = createPuzivoClient(`${apiOrigin}/v1`);
+  const headers = {
+    authorization: `Bearer ${token()}`,
+    "idempotency-key": "initialize",
+  };
+  const body = { installationId: id(7), locale: "en-GB" };
+  const result = await client.POST("/identity/bootstrap", { headers, body });
+  assert.equal(result.response.status, 200);
+  assert.equal(
+    result.response.headers.get("cache-control"),
+    "private, no-store",
+  );
+  assert.equal(result.data.id, actor);
+  assert.deepEqual(calls[1].body, {
+    installation_id: id(7),
+    requested_locale: "en-GB",
+    request_key: "initialize",
+  });
+  assert.equal(calls[1].headers.authorization, headers.authorization);
+  fault = "wrong-bootstrap-subject";
+  assert.equal(
+    (await client.POST("/identity/bootstrap", { headers, body })).response
+      .status,
+    503,
+  );
+});
+
+test("identity bootstrap rejects client-selected identity and country fields", async () => {
+  const client = createPuzivoClient(`${apiOrigin}/v1`);
+  const response = await client.POST("/identity/bootstrap", {
+    headers: {
+      authorization: `Bearer ${token()}`,
+      "idempotency-key": "initialize",
+    },
+    body: {
+      installationId: id(7),
+      locale: "en",
+      userId: other,
+      rankingCountry: "AZ",
+    },
+  });
+  assert.equal(response.response.status, 400);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url.pathname, "/auth/v1/user");
 });
 
 test("campaign list exposes version and exact decimal strings through the generated client", async () => {
