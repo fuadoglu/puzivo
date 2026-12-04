@@ -1,10 +1,33 @@
 import { createRoot } from "react-dom/client";
+import { Puzzle } from "./Puzzle";
+import "./styles.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing application root");
 
 createRoot(root).render(
-  <main>
-    <h1>PUZIVO</h1>
-  </main>,
+  <>
+    <header className="site-header">
+      <span className="wordmark">
+        PUZIVO<span aria-hidden="true">.</span>
+      </span>
+      <span className="mode">Relax</span>
+    </header>
+    <Puzzle />
+  </>,
 );
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener(
+    "load",
+    () => {
+      navigator.serviceWorker
+        .register(`${import.meta.env.BASE_URL}sw.js`)
+        .catch((error) => {
+          // Playing the delivered page still works when offline installation is unavailable.
+          console.warn("PUZIVO offline installation failed", error);
+        });
+    },
+    { once: true },
+  );
+}
