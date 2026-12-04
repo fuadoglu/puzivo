@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "PUZIVO",
+    "slug": "puzivo",
+    "scheme": "puzivo",
+    "version": "0.0.0",
+    "platforms": ["ios", "android"],
+    "orientation": "portrait",
+    "plugins": ["expo-router"],
+    "ios": {
+      "bundleIdentifier": "me.puzivo.app"
+    },
+    "android": {
+      "package": "me.puzivo.app"
+    }
+  }
+}

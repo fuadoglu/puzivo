@@ -1,0 +1,26 @@
+{
+  "name": "puzivo",
+  "private": true,
+  "packageManager": "pnpm@11.27.0",
+  "engines": {
+    "node": "24.22.2"
+  },
+  "scripts": {
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "lint": "biome lint && pnpm lint:contracts",
+    "lint:contracts": "redocly lint contracts/openapi.json",
+    "format:check": "biome format",
+    "typecheck": "turbo run typecheck",
+    "test": "node scripts/validate-foundation.mjs && node --test scripts/foundation.test.mjs && turbo run test",
+    "build": "turbo run build",
+    "test:browser": "playwright test",
+    "check:expo": "pnpm --filter @puzivo/mobile check:expo"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@playwright/test": "1.65.2",
+    "@redocly/cli": "2.87.0",
+    "turbo": "2.11.13",
+    "typescript": "6.0.3"
+  }
+}
