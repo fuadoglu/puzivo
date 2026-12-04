@@ -10,6 +10,7 @@ import {
 } from "./discovery.js";
 import { readProfile, runIdentityBootstrap } from "./identity.js";
 import { leagueRoute, runLeague } from "./leagues.js";
+import { moderationRoute, runModeration } from "./moderation.js";
 import { privateSharingRoute, runPrivateSharing } from "./private-sharing.js";
 import {
   authenticatePlayer,
@@ -135,16 +136,19 @@ export default {
     const sharing = privateSharingRoute(url.pathname);
     const league = leagueRoute(url.pathname);
     const identity = url.pathname === "/v1/identity/bootstrap";
+    const moderation = moderationRoute(url.pathname);
     const commands = advertising ?? sharing ?? league;
-    const methods = identity
-      ? ["POST"]
-      : commands
-        ? Object.keys(commands.actions)
-        : ["GET"];
+    const methods =
+      identity || moderation
+        ? ["POST"]
+        : commands
+          ? Object.keys(commands.actions)
+          : ["GET"];
     if (
       !sessionId &&
       !commands &&
       !identity &&
+      !moderation &&
       ![
         "/v1/catalog",
         "/v1/profile",
@@ -170,7 +174,7 @@ export default {
       headers.set("access-control-allow-methods", methods.join(", "));
       headers.set(
         "access-control-allow-headers",
-        (commands || identity) && requestedMethod !== "GET"
+        (commands || identity || moderation) && requestedMethod !== "GET"
           ? "Authorization, Content-Type, Idempotency-Key"
           : "Authorization",
       );
@@ -188,22 +192,26 @@ export default {
     try {
       const command = identity
         ? await runIdentityBootstrap(request, url, env)
-        : advertising
-          ? await runAdvertising(request, url, advertising, env)
-          : league
-            ? await runLeague(request, url, league, env)
-            : sharing
-              ? await runPrivateSharing(request, url, sharing, env)
-              : null;
+        : moderation
+          ? await runModeration(request, url, moderation, env)
+          : advertising
+            ? await runAdvertising(request, url, advertising, env)
+            : league
+              ? await runLeague(request, url, league, env)
+              : sharing
+                ? await runPrivateSharing(request, url, sharing, env)
+                : null;
       if (command) {
         const { status, body } = command;
         const resource = identity
           ? "identity bootstrap"
-          : advertising
-            ? "advertising"
-            : league
-              ? "league"
-              : "private puzzle";
+          : moderation
+            ? "moderation"
+            : advertising
+              ? "advertising"
+              : league
+                ? "league"
+                : "private puzzle";
         if (body) return Response.json(body, { status, headers });
         switch (status) {
           case 204:
@@ -226,7 +234,9 @@ export default {
                   ? "Your league role does not permit this action."
                   : identity
                     ? "This account cannot initialize an online profile."
-                    : "This account is not eligible for private sharing.",
+                    : moderation
+                      ? "This account cannot submit a moderation request."
+                      : "This account is not eligible for private sharing.",
             );
           case 404:
             return error(
@@ -238,7 +248,9 @@ export default {
                   ? "League resource unavailable."
                   : identity
                     ? "Online profile unavailable."
-                    : "Private puzzle resource unavailable.",
+                    : moderation
+                      ? "Moderation target unavailable."
+                      : "Private puzzle resource unavailable.",
             );
           case 409:
             return error(
@@ -247,7 +259,14 @@ export default {
               `This ${resource} request conflicts with existing state.`,
             );
           case 429:
-            headers.set("retry-after", league || identity ? "60" : "5");
+            headers.set(
+              "retry-after",
+              moderation?.action === "report"
+                ? "3600"
+                : league || identity || moderation
+                  ? "60"
+                  : "5",
+            );
             return error(
               429,
               "rate_limited",

@@ -2123,7 +2123,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -2144,6 +2145,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -2222,7 +2231,8 @@
         "x-requirements": [
           "PUZ-LEAGUE-004",
           "PUZ-PRIVATE-003"
-        ]
+        ],
+        "description": "Submit a complaint about a target available to the authenticated player. For a player target use the shared league roster's opaque memberId. Advertising reports require a delivered ad record."
       }
     },
     "/account/delete": {
@@ -4928,7 +4938,8 @@
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
+            },
+            "description": "Opaque memberId from the shared league roster."
           },
           {
             "name": "Idempotency-Key",
@@ -4937,7 +4948,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -4948,6 +4960,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ack"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
                 }
               }
             }
@@ -5022,7 +5042,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Block an active member of a shared private league, using the roster's opaque memberId. The block applies to personal access without removing either player from the league."
       }
     },
     "/private-puzzles/{id}": {

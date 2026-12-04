@@ -22,3 +22,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Advertising foundation decisions](adr/0008-p06-advertising-foundation.md) cover advertiser-scoped MFA, exact budgets, draft edits and disabled delivery.
 
 [Identity bootstrap decisions](adr/0009-p06-identity-bootstrap.md) cover optional online provisioning, concurrent installation claims and private profile responses.
+
+[Moderation intake decisions](adr/0010-p06-moderation-intake.md) cover report scope, atomic retries, write limits and player blocks.
