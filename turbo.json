@@ -1,9 +1,18 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
-    "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
-    "test": { "dependsOn": ["^build"], "outputs": [] },
-    "typecheck": { "dependsOn": ["^build"], "outputs": [] },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
     "@puzivo/api-client#build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/contracts/openapi.json"],
@@ -42,6 +51,13 @@
       ],
       "outputs": ["dist/**"]
     },
-    "@puzivo/first-play#test": { "dependsOn": ["build"], "outputs": [] }
+    "@puzivo/first-play#test": {
+      "dependsOn": ["build"],
+      "outputs": []
+    },
+    "@puzivo/api#test": {
+      "dependsOn": ["build"],
+      "outputs": []
+    }
   }
 }

@@ -476,7 +476,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 500
+              "maxLength": 500,
+              "pattern": "^v1\\.[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
             }
           }
         ],
@@ -564,7 +565,8 @@
         },
         "x-requirements": [
           "PUZ-MEDIA-004"
-        ]
+        ],
+        "description": "Returns globally eligible published catalog revisions in asset ID order. Treat the cursor as opaque and use it as returned. Regional eligibility has a separate release gate."
       }
     },
     "/uploads/init": {
@@ -2746,7 +2748,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Returns the active profile of the authenticated caller only. The response is private and uses no-store."
       },
       "patch": {
         "operationId": "updateProfile",
@@ -7582,11 +7585,13 @@
           },
           "version": {
             "type": "integer",
-            "minimum": 0
+            "minimum": 1,
+            "maximum": 2147483647
           },
           "imageUrl": {
             "type": "string",
-            "format": "uri"
+            "format": "uri",
+            "pattern": "^https?://"
           },
           "sha256": {
             "type": "string",
@@ -7594,11 +7599,13 @@
           },
           "width": {
             "type": "integer",
-            "minimum": 0
+            "minimum": 2,
+            "maximum": 8192
           },
           "height": {
             "type": "integer",
-            "minimum": 0
+            "minimum": 3,
+            "maximum": 12288
           }
         },
         "required": [

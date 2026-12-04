@@ -17,8 +17,13 @@ database() {
   docker exec -i "$container" psql -XqAt -U postgres -v ON_ERROR_STOP=1 "$@"
 }
 
+dump_schema() {
+  docker exec "$container" pg_dump -U postgres -d "$1" --schema=puzivo --schema=public \
+    --schema-only --no-owner | sed -E '/^\\(un)?restrict /d'
+}
+
 for ((attempt = 0; attempt < 30; attempt++)); do
-  if docker exec "$container" sh -c 'test "$(cat /proc/1/comm)" = postgres' &&
+  if docker exec "$container" sh -c 'case "$(cat /proc/1/comm)" in postgres|.postgres-wrapp) exit 0;; *) exit 1;; esac' &&
     docker exec "$container" pg_isready -U postgres -q &&
     test "$(database -c "SELECT to_regclass('auth.users') IS NOT NULL" 2>/dev/null)" = t; then
     break
@@ -37,7 +42,9 @@ database -c 'CREATE DATABASE puzivo_upgrade TEMPLATE postgres;'
 for migration in supabase/migrations/*.sql; do
   database < "$migration"
 done
-database < supabase/tests/database/identity_test.sql
+for test_sql in supabase/tests/database/*.sql; do
+  database < "$test_sql"
+done
 
 database -d puzivo_upgrade < supabase/migrations/20261204100000_identity.sql
 database -d puzivo_upgrade <<'SQL'
@@ -49,23 +56,24 @@ INSERT INTO puzivo.installations (id, profile_id)
 VALUES ('88888888-8888-4888-8888-888888888888', '77777777-7777-4777-8777-777777777777');
 SQL
 
-# Rehearse rolling back the in-flight additive migration on existing local data.
-sed 's/^COMMIT;$/ROLLBACK;/' supabase/migrations/20261204100500_account_lifecycle.sql | database -d puzivo_upgrade
-test "$(database -d puzivo_upgrade -c "SELECT to_regclass('puzivo.account_deletions') IS NULL")" = t
+# Rehearse each additive migration on the populated upgrade path.
 for migration in supabase/migrations/*.sql; do
-  if [[ "$migration" != supabase/migrations/20261204100000_identity.sql ]]; then
-    database -d puzivo_upgrade < "$migration"
+  if [[ "$migration" == supabase/migrations/20261204100000_identity.sql ]]; then
+    continue
   fi
+  schema_before="$(dump_schema puzivo_upgrade)"
+  sed 's/^COMMIT;$/ROLLBACK;/' "$migration" | database -d puzivo_upgrade
+  schema_after="$(dump_schema puzivo_upgrade)"
+  diff -u <(printf '%s\n' "$schema_before") <(printf '%s\n' "$schema_after")
+  database -d puzivo_upgrade < "$migration"
 done
 test "$(database -d puzivo_upgrade -c "SELECT player_number || ':' || access_state
   FROM puzivo.profiles JOIN puzivo.installations ON profiles.id = installations.profile_id
   WHERE installations.id = '88888888-8888-4888-8888-888888888888'")" = '700:active'
-database -d puzivo_upgrade < supabase/tests/database/identity_test.sql
+for test_sql in supabase/tests/database/*.sql; do
+  database -d puzivo_upgrade < "$test_sql"
+done
 
-dump_schema() {
-  docker exec "$container" pg_dump -U postgres -d "$1" --schema=puzivo \
-    --schema-only --no-owner | sed -E '/^\\(un)?restrict /d'
-}
 fresh_schema="$(dump_schema postgres)"
 upgrade_schema="$(dump_schema puzivo_upgrade)"
 diff -u <(printf '%s\n' "$fresh_schema") <(printf '%s\n' "$upgrade_schema")

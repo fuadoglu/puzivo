@@ -10,3 +10,5 @@ Read [product](product/PRODUCT_SPEC.md), [UX](ux/UX_SPEC.md), [game](game/GAME_R
 [Verification and contract decisions](adr/0003-verification-and-contract-boundaries.md) cover the portable/native split, release ordering and domain contract decisions.
 
 The current [verification report](../reports/verification/2026-12-04.md) and [local development guide](operations/DEVELOPMENT.md) describe the tested workspace and migration commands.
+
+[First play and scoped read decisions](adr/0004-first-play-and-scoped-reads.md) cover the starter asset, offline shell and P06 read boundaries.

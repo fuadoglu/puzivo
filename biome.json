@@ -3,6 +3,7 @@
     "includes": [
       "apps/**",
       "packages/**",
+      "workers/**",
       "tests/**",
       "package.json",
       "tsconfig.base.json",

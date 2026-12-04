@@ -21,3 +21,9 @@ The shared engine runs with strict TypeScript and exposes deterministic grid, mo
 The API client is generated locally from `contracts/openapi.json`. Use `pnpm --filter @puzivo/api-client build` to rebuild it. The transport takes an explicit HTTPS or loopback HTTP base URL. Consumers supply auth and idempotency headers for the operations that require them.
 
 Run `bash scripts/check-database.sh identity` for fresh and upgrade checks of the checked-in identity and lifecycle migrations. The runner uses Supabase PostgreSQL 17.11 and pgTAP, compares schema dumps and verifies transactional rollback of the additive lifecycle migration locally.
+
+The web and Expo entry points start the same bundled photo puzzle. For web offline reopening, first open the built app once so the service worker can save its static shell. `pnpm test:browser` tests an installed offline reopen and real game completion in Chromium.
+
+The API Worker implements `GET /v1/catalog` and `GET /v1/profile`. Its environment needs `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `CATALOG_CDN_URL` and the optional exact CORS `WEB_ORIGIN`. Configure those in the target runtime. Keep privileged keys out of the Worker and browsers. Build with `pnpm --filter @puzivo/api... build`.
+
+`bash scripts/check-read-integration.sh` runs an isolated HTTP smoke with disposable Supabase PostgreSQL, Auth and PostgREST. It uses loopback HTTP, synthetic guests and an ephemeral signing key. It removes the containers and network on exit.
