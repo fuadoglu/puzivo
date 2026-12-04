@@ -459,7 +459,8 @@
         "reports/verification/p06-backup-restore-2026-12-04.json",
         "reports/verification/p06-profile-preferences-2026-12-04.json",
         "reports/verification/p06-ad-creative-schema-2026-12-04.json",
-        "reports/verification/p06-ad-creative-api-2026-12-04.json"
+        "reports/verification/p06-ad-creative-api-2026-12-04.json",
+        "reports/verification/p06-ad-accounting-2026-12-04.json"
       ],
       "spec": "docs/architecture/DATA_API.md"
     },
