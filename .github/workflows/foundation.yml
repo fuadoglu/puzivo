@@ -46,3 +46,13 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium --only-shell
       - run: pnpm test:browser
       - run: pnpm audit --audit-level high
+  database:
+    needs: foundation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash scripts/check-blueprint.sh
+      - run: bash scripts/check-database.sh identity
