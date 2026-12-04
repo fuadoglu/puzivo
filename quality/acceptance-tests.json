@@ -220,7 +220,7 @@
       "id": "AT-API-002",
       "requirement": "PUZ-API-002",
       "criteria": "OpenAPI lint, generated client check, negative payload/auth contract tests.",
-      "status": "NOT_VERIFIED",
+      "status": "VERIFIED",
       "evidence": [
         "reports/verification/p01-portable-2026-12-04.json",
         "reports/verification/p06-reads-2026-12-04.json",
@@ -231,7 +231,13 @@
         "reports/verification/p06-identity-bootstrap-2026-12-04.json",
         "reports/verification/p06-moderation-2026-12-04.json",
         "reports/verification/p06-profile-preferences-2026-12-04.json",
-        "reports/verification/p06-ad-creative-api-2026-12-04.json"
+        "reports/verification/p06-ad-creative-api-2026-12-04.json",
+        "reports/verification/p06-versioned-api-contract-2026-12-04.json"
+      ],
+      "requiredChecks": [
+        "api-contract-lint-generated",
+        "api-contract-negative",
+        "api-contract-supabase"
       ]
     },
     {

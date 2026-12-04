@@ -252,7 +252,7 @@
       "task": "P06-002",
       "test": "AT-API-002",
       "priority": "MUST",
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-API-003",

@@ -476,7 +476,7 @@
       "acceptanceTests": [
         "AT-API-002"
       ],
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "evidence": [
         "reports/verification/p01-portable-2026-12-04.json",
         "reports/verification/p06-reads-2026-12-04.json",
@@ -487,7 +487,8 @@
         "reports/verification/p06-identity-bootstrap-2026-12-04.json",
         "reports/verification/p06-moderation-2026-12-04.json",
         "reports/verification/p06-profile-preferences-2026-12-04.json",
-        "reports/verification/p06-ad-creative-api-2026-12-04.json"
+        "reports/verification/p06-ad-creative-api-2026-12-04.json",
+        "reports/verification/p06-versioned-api-contract-2026-12-04.json"
       ],
       "spec": "docs/architecture/DATA_API.md"
     },
