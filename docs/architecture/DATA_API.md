@@ -29,3 +29,5 @@ Private league season tables enforce UTC boundaries and nonoverlap. Publication 
 An accepted official result posts one award to the score ledger. The original result remains fixed, and audited corrections adjust a bounded effective total. The upgrade backfills already accepted results before later ranking workflows consume the ledger. [ADR-0015](../adr/0015-p06-official-score-ledger.md).
 
 Ranking-country history records explicit confirmed changes against the sealed geography dataset. A synchronized profile update runs only for an inserted history row. Withdrawal clears the current preference immediately while preserving the confirmation interval. [ADR-0016](../adr/0016-p06-ranking-country-history.md).
+
+Private media jobs and variants pin processing to the authorized upload revision. The schema records bounded leases, required outputs and purge confirmation. Those records support the hosted processor and signed-media workflows under their own dependencies. [ADR-0017](../adr/0017-p06-private-media-storage.md).

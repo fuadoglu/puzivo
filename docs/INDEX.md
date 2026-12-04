@@ -36,3 +36,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Official score ledger decisions](adr/0015-p06-official-score-ledger.md) cover accepted awards, bounded corrections and preserved audit history.
 
 [Ranking-country history decisions](adr/0016-p06-ranking-country-history.md) cover sealed geography versions, confirmation intervals and independent locale and ranking fields.
+
+[Private media job decisions](adr/0017-p06-private-media-storage.md) cover scoped objects, bounded processing leases and purge records.

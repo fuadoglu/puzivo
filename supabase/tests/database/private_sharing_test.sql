@@ -17,8 +17,8 @@ INSERT INTO puzivo.private_uploads (id, owner_id, asset_version, upload_consente
 VALUES (:'asset', :'owner', 3, now() - interval '1 hour', now() + interval '1 day');
 
 SELECT is((SELECT enabled FROM puzivo.private_sharing_settings), false, 'clean migration defaults sharing off');
-SELECT is((SELECT count(*) FROM pg_class WHERE relnamespace = 'puzivo'::regnamespace
-  AND relname LIKE 'private_%' AND relkind = 'r' AND relrowsecurity), 8::bigint, 'every private sharing table enables RLS');
+SELECT ok((SELECT count(*) >= 8 AND bool_and(relrowsecurity) FROM pg_class WHERE relnamespace = 'puzivo'::regnamespace
+  AND starts_with(relname, 'private_') AND relkind = 'r'), 'every private media and sharing table enables RLS');
 SELECT ok(NOT has_schema_privilege('authenticated', 'puzivo', 'USAGE'), 'authenticated role cannot access internal data schema');
 SELECT ok(NOT has_table_privilege('authenticated', 'puzivo.private_puzzle_invites', 'SELECT'), 'invitation hashes have no client select');
 SELECT ok(NOT has_function_privilege('anon', 'public.puzivo_private_sharing(text,jsonb,text)', 'EXECUTE'), 'anon cannot execute the RPC');
