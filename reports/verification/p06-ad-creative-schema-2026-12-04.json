@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "revision": "231b0d24f79f0408049e8d1deeafaccffd8bdd17",
+  "environment": "macOS arm64 with the pinned disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "p06-ad-creative-migrations",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "258 pgTAP assertions per fresh and populated migration path, thirteen additive rollbacks, schema comparisons and twelve restore assertions passed. Nineteen new cases exercise tenant ownership, rights, malicious destinations and immutable media.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-ad-creative-supabase-regression",
+      "command": "PUZIVO_SMOKE_GATEWAY_PORT=54843 bash scripts/check-read-integration.sh",
+      "result": "Existing signed Supabase HTTP suites passed, including advertiser-scoped TOTP campaign operations and disabled ad delivery and UGC.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}
