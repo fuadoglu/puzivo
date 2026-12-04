@@ -3,3 +3,6 @@ Read [product](product/PRODUCT_SPEC.md), [UX](ux/UX_SPEC.md), [game](game/GAME_R
 
 ## Foundation 2.0
 [Requirements](../specs/requirements.json), [task registry](../tasks/registry.json), [acceptance tests](../quality/acceptance-tests.json), [traceability](../quality/TRACEABILITY.md), [quality gates](../quality/gates.json), [OpenAPI](../contracts/openapi.json), [technology evidence](architecture/TECHNOLOGY_MATRIX.md), [database blueprint](architecture/DB_BLUEPRINT.md), [state machines](architecture/STATE_MACHINES.md), [agent protocol](architecture/AGENT_PROTOCOL.md), [screen matrix](ux/SCREEN_MATRIX.md), [access matrix](security/ACCESS_MATRIX.md), [data lifecycle](security/DATA_LIFECYCLE.md), [runbook](operations/RUNBOOK.md), [owner decisions](operations/OWNER_DECISIONS.md), [V2 audit](audit/FOUNDATION_V2.md).
+
+## Executable blueprints and planning
+[Execution plans](../PLANS.md), [SQL draft](../specs/database/core.sql), [reference game](../specs/reference-engine.mjs), [reference domain](../specs/reference-domain.mjs), [verification evidence](../reports/foundation/2026-12-04.md). These are not production application components.

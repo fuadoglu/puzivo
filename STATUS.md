@@ -1,2 +1,4 @@
 # Project status
 2026-12-04 — Foundation 2.0: structured requirements, dependency registry, acceptance catalog, contract baseline, reference model, governance validator and CI configuration. No production app, native build, cloud deployment or release. Implementation tasks NOT_STARTED; runtime tests NOT_VERIFIED. Next P01-001, then dependency-ready tasks. Run foundation checks; inspect actual CI result. Current vendor facts documented, exact dependency patches/builds still open. Owner decisions and blockers in docs/operations/OWNER_DECISIONS.md. Repository visibility remains public. Do not infer gate passage from document existence.
+
+Foundation V2 first GitHub Actions run 47313985863 on 7da947d1583516f0be314e55ead7b2aa0594a161 completed successfully. Follow-up expanded API, SQL draft and domain reference models added; check CI on latest commit. No implementation task or release gate promoted based on these checks.
