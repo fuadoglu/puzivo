@@ -376,4 +376,5 @@ export async function checkAdvertising({
   console.log(
     "Local Supabase advertising passed with verified TOTP sessions. Advertiser scope, exact budgets, concurrent edits and creative revisions, audit, pause and disabled no-fill behavior were verified.",
   );
+  return { manager, registered: user };
 }

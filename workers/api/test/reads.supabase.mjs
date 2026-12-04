@@ -4,6 +4,7 @@ import { createHmac, randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import worker from "../dist/index.js";
 import { checkAdvertising } from "./advertising.supabase.mjs";
+import { checkAuthorizationMatrix } from "./authorization.supabase.mjs";
 import { checkIdentity } from "./identity.supabase.mjs";
 import { checkLeagues } from "./leagues.supabase.mjs";
 import { checkModeration } from "./moderation.supabase.mjs";
@@ -267,7 +268,7 @@ try {
     owner: first,
     player: second,
   });
-  await checkAdvertising({
+  const roles = await checkAdvertising({
     gateway,
     restOrigin,
     authOrigin,
@@ -284,6 +285,15 @@ try {
     fixtureId,
     first,
     second,
+  });
+  await checkAuthorizationMatrix({
+    gateway,
+    restOrigin,
+    authOrigin,
+    database,
+    fixtureId,
+    first,
+    ...roles,
   });
 } finally {
   await new Promise((resolve) => server.close(resolve));

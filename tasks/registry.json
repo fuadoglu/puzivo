@@ -531,7 +531,7 @@
       "acceptanceTests": [
         "AT-API-004"
       ],
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "evidence": [],
       "spec": "docs/architecture/DATA_API.md"
     },
