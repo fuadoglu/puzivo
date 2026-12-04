@@ -20,6 +20,8 @@ jobs:
           package-manager-cache: false
       - run: node scripts/validate-foundation.mjs
       - run: node --test scripts/foundation.test.mjs
+      - name: Deliberately fail the required-check probe
+        run: node -e 'process.exit(1)'
   workspace:
     needs: foundation
     runs-on: ubuntu-24.04
