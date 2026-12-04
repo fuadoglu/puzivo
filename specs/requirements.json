@@ -120,7 +120,7 @@
       "task": "P03-001",
       "test": "AT-UX-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "PUZ-UX-002",

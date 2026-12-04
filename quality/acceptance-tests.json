@@ -122,7 +122,9 @@
       "requirement": "PUZ-UX-001",
       "criteria": "Fresh offline launch reaches playable curated 2x3 puzzle, no network dependency.",
       "status": "NOT_VERIFIED",
-      "evidence": []
+      "evidence": [
+        "reports/verification/p03-first-play-2026-12-04.json"
+      ]
     },
     {
       "id": "AT-UX-002",
@@ -200,7 +202,8 @@
       "criteria": "Fresh and upgrade migration pgTAP, rollback rehearsal and schema drift check.",
       "status": "NOT_VERIFIED",
       "evidence": [
-        "reports/verification/p06-identity-2026-12-04.json"
+        "reports/verification/p06-identity-2026-12-04.json",
+        "reports/verification/p06-reads-2026-12-04.json"
       ]
     },
     {
@@ -209,7 +212,8 @@
       "criteria": "OpenAPI lint, generated client check, negative payload/auth contract tests.",
       "status": "NOT_VERIFIED",
       "evidence": [
-        "reports/verification/p01-portable-2026-12-04.json"
+        "reports/verification/p01-portable-2026-12-04.json",
+        "reports/verification/p06-reads-2026-12-04.json"
       ]
     },
     {

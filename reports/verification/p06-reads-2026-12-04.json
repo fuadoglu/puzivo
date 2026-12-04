@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "revision": "b638134f037b4433a5bda1c072dcf76a45140601",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, pnpm 11.27.0, disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "p06-read-migrations",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "36 pgTAP assertions passed on each of fresh and populated upgrade databases. Both additive rollback rehearsals and schema comparison passed.",
+      "subjects": [
+        "P06-001",
+        "AT-API-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-worker-contract",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "Worker typecheck and seven HTTP contract tests passed. Redocly validated 71 operations and the five generated-client tests passed.",
+      "subjects": [
+        "P06-002",
+        "AT-API-002"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-supabase-http",
+      "command": "bash scripts/check-read-integration.sh",
+      "result": "Local real-service catalog and two own-profile reads passed. Cross-user read returned zero rows and an invalid signature received 401.",
+      "subjects": [
+        "P06-001",
+        "AT-API-001",
+        "P06-002",
+        "AT-API-002"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

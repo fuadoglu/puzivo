@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added the Tipsoo Lake starter puzzle to web and Expo, with offline web reopening, accessible tile selection and completion.
+- Added versioned worldwide catalog and own-profile reads backed by Supabase RLS, HTTP contract tests and a disposable real-service smoke check.
+
 - Hardened the foundation’s evidence checks, task dependencies and release ordering while preserving native and owner approval gates.
 - Extended OpenAPI for geographic ranking windows, account deletion and export, private puzzle invites and ad authorization and accounting. Added a generated typed Fetch client and schema checks.
 - Pinned and verified the portable Expo, React, TypeScript and pnpm workspace. Added local browser checks and configured read-only CI.

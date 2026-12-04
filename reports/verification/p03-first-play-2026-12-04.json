@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "revision": "f64edddcfea0b567f4cdad228af321b81f3aee55",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, pnpm 11.27.0 and Playwright Chromium",
+  "checks": [
+    {
+      "id": "first-play-browser",
+      "command": "pnpm test:browser",
+      "result": "Five tests passed, including offline reopening and touch completion at 320 px, invalid drag cancellation, keyboard completion and replay.",
+      "subjects": [
+        "P03-001",
+        "AT-UX-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "starter-build",
+      "command": "pnpm install --frozen-lockfile && TURBO_FORCE=true pnpm check && pnpm build && pnpm check:expo",
+      "result": "Clean checkout passed. Both platform Hermes bundles include the same statically bundled JPEG. Expo Doctor passed 20/20.",
+      "subjects": [
+        "P03-001",
+        "AT-UX-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "native-first-play-launch",
+      "command": "Run both native development builds offline on a device",
+      "result": "Native development build and device environments remain unavailable.",
+      "subjects": [
+        "P03-001",
+        "AT-UX-001"
+      ],
+      "outcome": "BLOCKED",
+      "exitCode": null
+    }
+  ]
+}

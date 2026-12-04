@@ -1,12 +1,12 @@
 # Project status
 
-## 2026-12-04 checkpoint
+## 2026-12-04 first-play checkpoint
 
-The hardened foundation, portable toolchain (P01-001), and deterministic engine (P02-001 through P02-006) are verified. G0 and G2 passed. The [task registry](tasks/registry.json) and [verification report](reports/verification/2026-12-04.md) carry the exact revisions, commands and scope.
+G0 and G2 are verified. P01-001 and P02-001 through P02-006 retain their verified status. The [task registry](tasks/registry.json) controls task state.
 
-- **P01-002 in progress.** The read-only foundation, workspace and database workflows pass local workflow lint. The updated workflow has no remote run, and main has no applicable required-check rule. The successful GitHub run at the original revision covered foundation checks only.
-- **P01-003 and P01-004 blocked.** Published vendor quotas were reviewed. Account billing and usage controls still need evidence. iOS needs full supported Xcode. Android needs SDK 37 and an emulator or a development device. Both mobile Hermes exports passed. G1 still requires the actual native builds and launches.
-- **P06-001 and P06-002 in progress.** Identity and account lifecycle migrations passed on disposable Supabase PostgreSQL using both fresh and populated upgrade paths. The OpenAPI client is generated and tested. The remaining schema, transactional RPCs, real HTTP handlers and authorization tests remain open.
-- **Next dependency-ready work.** P03-001 first playable puzzle and visual validation, plus continued P06-001 and P06-002. First-play verification requires a rights-cleared curated image, offline play and applicable device evidence. P03 through P15 remain unverified outside the partial P06 work recorded above.
+- **P03-001 implemented, native verification pending.** Tipsoo Lake starts directly as a deterministic 2×3 Relax puzzle in web and Expo. Chromium verified touch swaps, drag, keyboard play, completion and offline reopening after the web shell was cached. iOS and Android exports include the bundled photo. Full native launch evidence remains blocked. G3 remains open.
+- **P06-001 and P06-002 in progress.** Added a versioned worldwide catalog and scoped own-profile projection with RLS. The Worker serves `GET /v1/catalog` and `GET /v1/profile`. Fresh and populated upgrade paths passed pgTAP, schema comparison and additive rollback checks. Both reads passed a disposable Supabase HTTP smoke. The remaining schema, handlers, critical transactions and cross-role review remain open.
+- **P01-002 in progress.** Workflow lint passed locally. The updated workflows still need a remote run and required-check enforcement.
+- **P01-003 and P01-004 blocked.** Provider account controls remain unverified. Supported native build environments and device launch evidence are still required for G1.
 
-The branch remains local. No production environment or live data was changed, and no paid resource was provisioned. Release remains gated by the [owner decisions](docs/operations/OWNER_DECISIONS.md) and [G8](quality/gates.json).
+Continue remaining eligible P06 schema and contract work while native device verification is blocked. Release approvals remain in the [owner decision register](docs/operations/OWNER_DECISIONS.md). See the [first-play and P06 verification report](reports/verification/2026-12-04-first-play-and-reads.md) and the [foundation checkpoint](reports/verification/2026-12-04.md).

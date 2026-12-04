@@ -205,8 +205,10 @@
       "acceptanceTests": [
         "AT-UX-001"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "reports/verification/p03-first-play-2026-12-04.json"
+      ],
       "spec": "docs/ux/UX_SPEC.md"
     },
     {
@@ -446,7 +448,8 @@
       ],
       "status": "IN_PROGRESS",
       "evidence": [
-        "reports/verification/p06-identity-2026-12-04.json"
+        "reports/verification/p06-identity-2026-12-04.json",
+        "reports/verification/p06-reads-2026-12-04.json"
       ],
       "spec": "docs/architecture/DATA_API.md"
     },
@@ -465,7 +468,8 @@
       ],
       "status": "IN_PROGRESS",
       "evidence": [
-        "reports/verification/p01-portable-2026-12-04.json"
+        "reports/verification/p01-portable-2026-12-04.json",
+        "reports/verification/p06-reads-2026-12-04.json"
       ],
       "spec": "docs/architecture/DATA_API.md"
     },
