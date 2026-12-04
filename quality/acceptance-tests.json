@@ -86,14 +86,14 @@
     {
       "id": "AT-GAME-005",
       "requirement": "PUZ-GAME-005",
-      "criteria": "Malformed, stale, tampered and duplicate submissions rejected; final identity required.",
+      "criteria": "Replay validation rejects malformed, stale-version, tampered, out-of-time and post-completion moves. Require final identity and exact transposition cost.",
       "status": "NOT_VERIFIED",
       "evidence": []
     },
     {
       "id": "AT-GAME-006",
       "requirement": "PUZ-GAME-006",
-      "criteria": "Ranked challenge invariant under player preferences; difficulty can decrease in Relax.",
+      "criteria": "Ranked selections stay frozen. Calibrated Relax waves can increase, hold or decrease difficulty within eligible image and device profiles.",
       "status": "NOT_VERIFIED",
       "evidence": []
     },
@@ -261,7 +261,7 @@
     {
       "id": "AT-RANK-001",
       "requirement": "PUZ-RANK-001",
-      "criteria": "Expired, repeated, wrong-version and incomplete attempts rejected.",
+      "criteria": "Server rejects expired, repeated, wrong-version and incomplete attempts. Concurrent retried submissions cause one persisted effect.",
       "status": "NOT_VERIFIED",
       "evidence": []
     },
@@ -429,7 +429,7 @@
     {
       "id": "AT-REL-001",
       "requirement": "PUZ-REL-001",
-      "criteria": "G0–G7 verified; signed builds, staging smoke and owner approval supply G8 evidence before publishing.",
+      "criteria": "G0\u2013G7 verified; signed builds, staging smoke and owner approval supply G8 evidence before publishing.",
       "status": "NOT_VERIFIED",
       "evidence": []
     },

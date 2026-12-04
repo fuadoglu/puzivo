@@ -10,6 +10,7 @@ export {
   isGridId,
   isSolved,
 } from "./board.js";
+export { selectPuzzleGrid } from "./difficulty.js";
 export { generateBoard, generatorVersion } from "./generator.js";
 export {
   type Move,
