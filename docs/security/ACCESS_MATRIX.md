@@ -14,3 +14,5 @@ Deny all unspecified rights. Guest means authenticated anonymous account, not un
 | Reports | none | create own | same | same | moderator resolve |
 | Account deletion | request path | own authenticated request | same | same | service workflow |
 No client service-role. Public views exclude auth UUID, email, IP, token, raw replay, private assets. MFA for admin privileged writes. Every row and RPC needs explicit RLS/role tests; SQL grants and app checks both. Guest quotas/risk controls separate from registration. Age policy may disable sharing and ads; no bypass by guest.
+
+The P06 test matrix covers every exposed application projection and RPC. Guest and registered sessions have the same own-profile scope. Advertising management requires MFA and a scoped advertiser grant. The ranked transaction runs through the backend role. Internal tables and protected columns deny direct access to client roles. Content management and other privileged role workflows retain P13 and G4 verification.

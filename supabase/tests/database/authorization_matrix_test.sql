@@ -3,34 +3,34 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions, pg_catalog;
 SELECT plan(6);
 
-SELECT results_eq(
-  $$SELECT c.relname::text,
+SELECT is(
+  (SELECT jsonb_agg(jsonb_build_array(c.relname::text,
       has_table_privilege('anon',c.oid,'SELECT'),
       has_table_privilege('authenticated',c.oid,'SELECT'),
-      has_table_privilege('service_role',c.oid,'SELECT')
+      has_table_privilege('service_role',c.oid,'SELECT')) ORDER BY c.relname::text COLLATE "C")
     FROM pg_class AS c WHERE c.relnamespace = 'public'::regnamespace AND c.relkind = 'v'
-      AND starts_with(c.relname,'puzivo_') ORDER BY c.relname$$,
-  $$SELECT * FROM (VALUES
+      AND starts_with(c.relname,'puzivo_')),
+  (SELECT jsonb_agg(jsonb_build_array(name,anon_read,player_read,service_read) ORDER BY name COLLATE "C") FROM (VALUES
       ('puzivo_bootstrap_public',true,true,false), ('puzivo_catalog_public',true,true,false),
       ('puzivo_challenges_self',false,true,false), ('puzivo_countries_public',true,true,false),
       ('puzivo_profile_self',false,true,false), ('puzivo_session_results_self',false,true,false)
-    ) AS expected(name,anon_read,player_read,service_read) ORDER BY name$$,
+    ) AS expected(name,anon_read,player_read,service_read)),
   'every public projection has an explicit role allowlist');
 
-SELECT results_eq(
-  $$SELECT p.proname::text,
+SELECT is(
+  (SELECT jsonb_agg(jsonb_build_array(p.proname::text,
       has_function_privilege('anon',p.oid,'EXECUTE'),
       has_function_privilege('authenticated',p.oid,'EXECUTE'),
-      has_function_privilege('service_role',p.oid,'EXECUTE')
+      has_function_privilege('service_role',p.oid,'EXECUTE')) ORDER BY p.proname::text COLLATE "C")
     FROM pg_proc AS p WHERE p.pronamespace = 'public'::regnamespace
-      AND starts_with(p.proname,'puzivo_') ORDER BY p.proname$$,
-  $$SELECT * FROM (VALUES
+      AND starts_with(p.proname,'puzivo_')),
+  (SELECT jsonb_agg(jsonb_build_array(name,anon_execute,player_execute,service_execute) ORDER BY name COLLATE "C") FROM (VALUES
       ('puzivo_ad_campaign_action',false,true,false), ('puzivo_ad_create_creative',false,true,false),
       ('puzivo_ad_delivery',false,true,false), ('puzivo_identity_bootstrap',false,true,false),
       ('puzivo_league_action',false,true,false), ('puzivo_moderation_action',false,true,false),
       ('puzivo_official_transaction',false,false,true), ('puzivo_private_sharing',false,true,false),
       ('puzivo_update_profile',false,true,false)
-    ) AS expected(name,anon_execute,player_execute,service_execute) ORDER BY name$$,
+    ) AS expected(name,anon_execute,player_execute,service_execute)),
   'every exposed RPC has an explicit execute allowlist');
 
 SELECT is((SELECT count(*) FROM pg_class AS c CROSS JOIN (VALUES ('anon'),('authenticated'),('service_role')) AS roles(name)
