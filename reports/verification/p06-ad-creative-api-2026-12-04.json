@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "revision": "5163718e6c4c29aaa4339fcc4d4216b798b05311",
+  "environment": "macOS arm64, Node 24.22.2, pnpm 11.27.0, disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "p06-ad-creative-api-migrations",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "268 pgTAP cases passed on each migration path, with fourteen additive rollback checks, schema comparisons and twelve restore assertions.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-ad-creative-api-contract",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "OpenAPI lint, generated client schemas and portable workspace checks passed after a response status type correction.",
+      "subjects": ["P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-ad-creative-api-http",
+      "command": "PUZIVO_SMOKE_GATEWAY_PORT=54844 bash scripts/check-read-integration.sh",
+      "result": "Real TOTP sessions verified MFA, advertiser scope, revoked grants, concurrent revision allocation across authorized managers, same-key retries and audit records. Disabled advertising and UGC behavior passed.",
+      "subjects": ["P06-001", "AT-API-001", "P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}
