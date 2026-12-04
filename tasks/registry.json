@@ -452,7 +452,8 @@
         "reports/verification/p06-reads-2026-12-04.json",
         "reports/verification/p06-discovery-2026-12-04.json",
         "reports/verification/p06-private-sharing-2026-12-04.json",
-        "reports/verification/p06-private-leagues-2026-12-04.json"
+        "reports/verification/p06-private-leagues-2026-12-04.json",
+        "reports/verification/p06-advertising-2026-12-04.json"
       ],
       "spec": "docs/architecture/DATA_API.md"
     },
@@ -475,7 +476,8 @@
         "reports/verification/p06-reads-2026-12-04.json",
         "reports/verification/p06-discovery-2026-12-04.json",
         "reports/verification/p06-private-sharing-2026-12-04.json",
-        "reports/verification/p06-private-leagues-2026-12-04.json"
+        "reports/verification/p06-private-leagues-2026-12-04.json",
+        "reports/verification/p06-advertising-2026-12-04.json"
       ],
       "spec": "docs/architecture/DATA_API.md"
     },
