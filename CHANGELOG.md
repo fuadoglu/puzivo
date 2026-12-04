@@ -8,6 +8,7 @@
 - Added standalone private puzzle metadata, invitations, grants and revocation behind a database switch that defaults to disabled. Verified access controls and concurrent redemption against disposable local Supabase.
 - Added private leagues with scoped membership and roster reads, owner transfer, member management and hashed invitations. Verified roles and concurrent invite caps against local Supabase.
 - Added advertiser-scoped MFA campaign drafts, exact budgets, versioned edits and emergency pause. Verified campaign access and disabled ad delivery against local Supabase.
+- Added immutable ad creative provenance with advertiser ownership, media rights and approved HTTPS destination checks.
 - Added optional online identity bootstrap with verified installation ownership, stable player numbers and idempotent retries.
 - Added signed nickname and shipped-locale preferences with protected idempotent retries and no dependence on country assignment.
 - Added private, scoped report intake and player blocking with atomic receipts and write limits. Verified restricted catalog and membership access against local Supabase.

@@ -19,3 +19,5 @@ Online identity bootstrap binds an installation to the validated Supabase Auth s
 `PATCH /v1/profile` accepts a nullable nickname and an exact shipped locale, matched case-insensitively. A receipt binds each request key to its patch. A retry returns the current profile without replaying an earlier edit. Shipped locale selection, ranking country and advertiser geography use separate contracts.
 
 Moderation intake accepts signed, scoped reports and blocks using the roster’s opaque membership ID. The database stores one report per actor, action and idempotency key, with bounded new attempts. Acknowledgements are private. The existing block relation enforces access across the private league and puzzle paths. [ADR-0010](../adr/0010-p06-moderation-intake.md).
+
+Ad creative revisions bind a campaign to media with matching advertiser ownership and valid rights. Clickable revisions require an exact approved HTTPS host. The delivery path must recheck rights and destination approvals at publication and use. [ADR-0011](../adr/0011-p06-ad-creative-provenance.md).
