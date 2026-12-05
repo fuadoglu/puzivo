@@ -71,4 +71,19 @@ else
     --binary android/app/build/outputs/apk/debug/app-debug.apk
 fi
 
-maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro" tests/native/development.yaml
+run_development_smoke() {
+  maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro" tests/native/development.yaml
+}
+
+if run_development_smoke; then
+  exit 0
+fi
+
+# Recover only the emulator OS dialog. An app ANR or a failed assertion still
+# fails unless the Android system modal is visible and the entire smoke passes.
+if [[ "$platform" == android ]] && maestro --device "$device" test \
+  --test-output-dir "$scratch/puzivo-maestro" tests/native/android-system-recovery.yaml; then
+  run_development_smoke
+else
+  exit 1
+fi

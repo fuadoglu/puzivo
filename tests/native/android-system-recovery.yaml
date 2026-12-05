@@ -1,0 +1,6 @@
+appId: me.puzivo.app
+---
+- assertVisible:
+    text: "^Process system isn't responding$"
+- tapOn:
+    text: "^Wait$"

@@ -14,6 +14,8 @@ At `254a6b7ab3d68276b68528672553024657159997`, iOS and Android both passed the o
 
 The iOS development flow still failed to observe the preview transition with the preview identifier and a single loopback launch. Its retry keeps the normal native stack and injects the test-only navigation link inside the starter screen. That retry retains the application and module assertions and saves UI artifacts on failure. [iOS development job](https://github.com/fuadoglu/puzivo/actions/runs/47566996948/job/145820901395).
 
+On the next Android development attempt the starter rendered, but an emulator OS `Process system isn't responding` modal blocked Maestro. The retry handles only that exact OS dialog, then reruns all development assertions once. [Android job](https://github.com/fuadoglu/puzivo/actions/runs/47571243432/job/145834337376) · [Failure screenshot](https://github.com/fuadoglu/puzivo/actions/runs/47571243432/artifacts/15954608722).
+
 ## Review and limits
 
 Android development and release compile ahead of emulator boot, use only the emulator ABI and cap Gradle workers at two. The first passing Android release build took 10m 38s. The iOS and Android runs use standard GitHub-hosted runners in this public repository. Those timings describe CI pipeline work and provide no app cold-start or frame-rate measurements. [GitHub-hosted runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#standard-github-hosted-runners-for-public-repositories).
