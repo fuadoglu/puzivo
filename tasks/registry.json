@@ -67,9 +67,10 @@
       "acceptanceTests": [
         "AT-FOUND-004"
       ],
-      "status": "BLOCKED",
+      "status": "VERIFIED",
       "evidence": [
-        "reports/verification/p01-portable-2026-12-04.json"
+        "reports/verification/p01-native-ios-2026-12-06.json",
+        "reports/verification/p01-native-android-2026-12-06.json"
       ],
       "spec": "tasks/P01-004.md"
     },

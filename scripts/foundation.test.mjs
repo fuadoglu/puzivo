@@ -60,21 +60,53 @@ test('verification requires scoped passing evidence for every named check', () =
 
 test('G1 blocks on native evidence and G8 depends on pre-release gates', () => {
   const gateCatalog = JSON.parse(read('quality/gates.json'));
+  const taskCatalog = JSON.parse(read('tasks/registry.json'));
   const verification = gateCatalog.gates.find(item => item.id === 'G1');
   const release = gateCatalog.gates.find(item => item.id === 'G8');
+  const reportPath = 'reports/test/g1.json';
+  const nativeChecks = ['ios-dev-build', 'android-dev-build'];
+
   verification.status = 'VERIFIED';
+  verification.evidence = [reportPath];
   release.status = 'VERIFIED';
-  const result = validateFoundation(file => file === 'quality/gates.json' ? JSON.stringify(gateCatalog) : read(file), exists);
-  assert.ok(result.errors.includes('required check not passed G1:ios-dev-build'));
-  assert.ok(result.errors.includes('required check not passed G1:android-dev-build'));
-  assert.ok(result.errors.includes('gate dependency G1:P01'));
-  assert.ok(result.errors.includes('gate prerequisite not verified G8:G7'));
+  gateCatalog.gates.find(item => item.id === 'G7').status = 'NOT_VERIFIED';
+  taskCatalog.tasks.find(item => item.id === 'P01-003').status = 'BLOCKED';
+  const manifest = {
+    version: 1,
+    revision: 'a'.repeat(40),
+    environment: 'synthetic G1 validator fixture',
+    checks: verification.requiredChecks.map(id => ({
+      id,
+      command: 'run fixture check',
+      result: 'fixture status',
+      outcome: nativeChecks.includes(id) ? 'BLOCKED' : 'PASS',
+      exitCode: nativeChecks.includes(id) ? null : 0,
+      subjects: ['G1'],
+    })),
+  };
+  const validate = () => validateFoundation(file => ({
+    'quality/gates.json': JSON.stringify(gateCatalog),
+    'tasks/registry.json': JSON.stringify(taskCatalog),
+    [reportPath]: JSON.stringify(manifest),
+  })[file] ?? read(file), file => file === reportPath || exists(file)).errors;
+
+  const errors = validate();
+  for (const id of nativeChecks) {
+    assert.ok(verification.requiredChecks.includes(id));
+    assert.ok(errors.includes(`required check not passed G1:${id}`));
+  }
+  assert.ok(errors.includes('gate dependency G1:P01'));
+  assert.ok(errors.includes('gate prerequisite not verified G8:G7'));
   assert.equal(release.dependsOn.length, 8);
-  assert.ok(verification.requiredChecks.includes('ios-dev-build'));
-  assert.ok(verification.requiredChecks.includes('android-dev-build'));
-  const tasks = JSON.parse(read('tasks/registry.json')).tasks;
-  assert.deepEqual(tasks.find(item => item.id === 'P02-001').dependsOn, ['P01-001']);
-  assert.deepEqual(tasks.find(item => item.id === 'P15-002').requiredGates, ['G8']);
+  for (const check of manifest.checks) {
+    check.outcome = 'PASS';
+    check.exitCode = 0;
+  }
+  const withNativeEvidence = validate();
+  assert.ok(withNativeEvidence.includes('gate dependency G1:P01'));
+  assert.ok(!withNativeEvidence.some(error => error.startsWith('required check not passed G1:')));
+  assert.deepEqual(taskCatalog.tasks.find(item => item.id === 'P02-001').dependsOn, ['P01-001']);
+  assert.deepEqual(taskCatalog.tasks.find(item => item.id === 'P15-002').requiredGates, ['G8']);
 });
 
 test('OpenAPI requires actual requirement references and mutation idempotency', () => {

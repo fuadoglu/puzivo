@@ -16,6 +16,15 @@ The iOS development flow still failed to observe the preview transition with the
 
 On the next Android development attempt the starter rendered, but an emulator OS `Process system isn't responding` modal blocked Maestro. The retry handles only that exact OS dialog, then reruns all development assertions once. [Android job](https://github.com/fuadoglu/puzivo/actions/runs/47571243432/job/145834337376) · [Failure screenshot](https://github.com/fuadoglu/puzivo/actions/runs/47571243432/artifacts/15954608722).
 
+## Development build acceptance
+
+| Platform | Tested revision | Result |
+| --- | --- | --- |
+| iOS | `78ac1c62d64c509e16157465b714a7033e595aeb` | Exit 0 with the normal native stack and in-screen test link. Preview and the test route opened. Hermes, the Skia path and the native gesture worklet passed. [Job log](https://github.com/fuadoglu/puzivo/actions/runs/47571243432/job/145834337706) |
+| Android | `2978951c550ab8a60f59a1fe9296f2113f071072` | Exit 0. Preview, the in-screen Router link, Hermes, the Skia path and native gesture worklet passed. The OS-dialog recovery was not needed for this successful attempt. [Job log](https://github.com/fuadoglu/puzivo/actions/runs/47572852134/job/145839424345) |
+
+The Android offline flow also passed at `2978951`. The iOS development evidence uses the earlier revision because the subsequent change only adds Android-specific recovery after a failed flow. All three integration checks passed on `78ac1c6`. [Android offline job](https://github.com/fuadoglu/puzivo/actions/runs/47572852134/job/145839424085) · [Foundation, workspace and database jobs](https://github.com/fuadoglu/puzivo/actions/runs/47571287556).
+
 ## Review and limits
 
 Android development and release compile ahead of emulator boot, use only the emulator ABI and cap Gradle workers at two. The first passing Android release build took 10m 38s. The iOS and Android runs use standard GitHub-hosted runners in this public repository. Those timings describe CI pipeline work and provide no app cold-start or frame-rate measurements. [GitHub-hosted runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#standard-github-hosted-runners-for-public-repositories).

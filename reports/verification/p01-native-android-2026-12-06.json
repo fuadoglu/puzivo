@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "revision": "2978951c550ab8a60f59a1fe9296f2113f071072",
+  "environment": "Standard GitHub-hosted Ubuntu 24.04 x64, JDK 17.0.21.1, Gradle 9.4.1, compile SDK 37.0, NDK 27.1.12297006, Android Emulator 37.3.10.0 with Pixel 6 Android 16, Maestro 2.12.1",
+  "checks": [
+    {
+      "id": "android-dev-build",
+      "command": "bash scripts/check-native-development.sh android",
+      "result": "GitHub job 145839424345 compiled the x86_64 development APK, installed it and opened Metro over ADB loopback. Maestro passed the full starter and native module smoke on its first attempt. The OS-specific recovery was available and was not needed on the passing run.",
+      "subjects": ["P01-004", "AT-FOUND-004", "G1"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

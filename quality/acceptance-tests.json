@@ -48,9 +48,10 @@
       "id": "AT-FOUND-004",
       "requirement": "PUZ-FOUND-004",
       "criteria": "Build and launch development builds on iOS and Android; exercise Hermes and installed native modules.",
-      "status": "BLOCKED",
+      "status": "VERIFIED",
       "evidence": [
-        "reports/verification/p01-portable-2026-12-04.json"
+        "reports/verification/p01-native-ios-2026-12-06.json",
+        "reports/verification/p01-native-android-2026-12-06.json"
       ],
       "requiredChecks": [
         "ios-dev-build",
