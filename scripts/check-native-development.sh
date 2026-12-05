@@ -7,15 +7,15 @@ case "$platform" in ios|android) ;; *) exit 2 ;; esac
 device="${PUZIVO_SIMULATOR_ID:?Set the booted simulator or emulator ID}"
 scratch="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
 fixture=apps/mobile/app/native-module-smoke.tsx
-layout=apps/mobile/app/_layout.tsx
+home=apps/mobile/app/index.tsx
 test ! -e "$fixture"
-original_layout=$(mktemp "$scratch/puzivo-layout.XXXXXX")
+original_home=$(mktemp "$scratch/puzivo-home.XXXXXX")
 metro_pid=
 cleanup() {
   code=$?
   if [[ -n "$metro_pid" ]]; then kill "$metro_pid" 2>/dev/null || true; fi
-  cp "$original_layout" "$layout"
-  rm -f "$original_layout" "$fixture"
+  cp "$original_home" "$home"
+  rm -f "$original_home" "$fixture"
   if [[ "$code" != 0 ]]; then
     if [[ -f "$scratch/puzivo-metro.log" ]]; then
       tail -n 100 "$scratch/puzivo-metro.log"
@@ -25,10 +25,26 @@ cleanup() {
     fi
   fi
 }
-cp "$layout" "$original_layout"
+cp "$home" "$original_home"
 trap cleanup EXIT
-cp tests/native/development-layout.tsx "$layout"
 cp tests/native/module-smoke.tsx "$fixture"
+
+# Keep the production native stack and mount the test link in its own screen.
+node --input-type=module - "$home" <<'NODE'
+import { readFileSync, writeFileSync } from "node:fs";
+
+const screen = process.argv[2];
+const source = readFileSync(screen, "utf8");
+const prompt = '<Text style={styles.muted}>Tap two pieces to swap.</Text>';
+const parts = source.split(prompt);
+if (parts.length !== 2) {
+  throw new Error("The starter screen no longer has a unique test link insertion point.");
+}
+const link = '<Link href="/native-module-smoke" style={styles.mode}>Open native module checks</Link>';
+writeFileSync(screen, 'import { Link } from "expo-router";\n' + parts.join(
+  prompt + "\n            " + link,
+));
+NODE
 
 node --version
 pnpm --version
@@ -55,4 +71,4 @@ else
     --binary android/app/build/outputs/apk/debug/app-debug.apk
 fi
 
-maestro --device "$device" test tests/native/development.yaml
+maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro" tests/native/development.yaml

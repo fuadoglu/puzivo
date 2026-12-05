@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Verified that the bundled Tipsoo Lake puzzle opens and completes offline after a fresh iOS simulator or Android emulator install.
+
 - Added the Tipsoo Lake starter puzzle to web and Expo, with offline web reopening, accessible tile selection and completion.
 - Added versioned worldwide catalog and own-profile reads backed by Supabase RLS, HTTP contract tests and a disposable real-service smoke check.
 - Added public bootstrap and versioned country reference data, plus signed-in official challenge discovery and own-session result polling. Verified the read paths against local Supabase Auth and PostgREST.

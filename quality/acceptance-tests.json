@@ -121,9 +121,9 @@
       "id": "AT-UX-001",
       "requirement": "PUZ-UX-001",
       "criteria": "Fresh offline launch reaches a playable curated 2x3 puzzle on iOS and Android from the bundled app. The provisioned browser shell reopens and plays offline.",
-      "status": "NOT_VERIFIED",
+      "status": "VERIFIED",
       "evidence": [
-        "reports/verification/p03-first-play-2026-12-04.json"
+        "reports/verification/p03-native-offline-2026-12-06.json"
       ],
       "requiredChecks": [
         "first-play-browser",

@@ -153,6 +153,16 @@ jobs:
         if: matrix.check == 'first-play'
         shell: bash
         run: bash scripts/check-native-first-play.sh ${{ matrix.platform }}
+      - name: Save failed native UI test artifacts
+        if: failure() && matrix.check == 'development'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.platform }}-development-ui
+          path: |
+            ${{ runner.temp }}/puzivo-maestro/**/*.png
+            ${{ runner.temp }}/puzivo-maestro/**/commands-*.json
+          retention-days: 3
+          if-no-files-found: ignore
       - name: Log remaining Android resources
         if: always() && matrix.platform == 'android'
         shell: bash

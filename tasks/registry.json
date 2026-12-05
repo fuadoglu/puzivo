@@ -205,9 +205,9 @@
       "acceptanceTests": [
         "AT-UX-001"
       ],
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "evidence": [
-        "reports/verification/p03-first-play-2026-12-04.json"
+        "reports/verification/p03-native-offline-2026-12-06.json"
       ],
       "spec": "docs/ux/UX_SPEC.md"
     },

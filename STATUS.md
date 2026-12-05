@@ -2,9 +2,9 @@
 
 ## 2026-12-06 native verification
 
-P01-004 remains blocked and P03-001 remains in progress. The [previous native run](https://github.com/fuadoglu/puzivo/actions/runs/47345317445) passed iOS build, install and starter-board navigation. The native module screen did not open. Android compilation was interrupted by runner shutdown without a compiler diagnostic.
+Thirteen of 59 tasks are verified (22.0%). **P03-001 is verified.** iPhone 17 and Pixel 6 virtual devices both solved Tipsoo Lake on first launch after a fresh release-configuration install with external networking disabled. Chromium also reopened and solved the cached starter board offline. [Verification report](reports/verification/2026-12-06-native-offline.md).
 
-Both Android variants compiled before the emulator started. The Android 16 offline job installed the release APK with airplane mode on and no default network, then solved the starter board. Android development then passed the board, Router, Hermes, Skia and native worklet checks with the loopback URL on the first intent. iOS development rebuilt and reached the board, then stalled at the preview control. The preview button now exposes a stable accessibility identifier and explicit state label. iOS retries use the loopback URL from the first intent. [Native build plan](plans/P01-004.md) · [First-play plan](plans/P03-001.md).
+**P01-004 remains blocked.** Android development passed the starter screen, Router, Hermes, Skia and the native gesture worklet. iOS development compiled, installed and reached the starter screen, then twice failed the preview interaction with the test-only footer outside the native stack. The retry uses the normal native stack with its link inside the starter route and retains the transition assertion. [Native build plan](plans/P01-004.md).
 
 ## 2026-12-04 P06 checkpoint
 
