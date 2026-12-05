@@ -120,10 +120,15 @@
     {
       "id": "AT-UX-001",
       "requirement": "PUZ-UX-001",
-      "criteria": "Fresh offline launch reaches playable curated 2x3 puzzle, no network dependency.",
+      "criteria": "Fresh offline launch reaches a playable curated 2x3 puzzle on iOS and Android from the bundled app. The provisioned browser shell reopens and plays offline.",
       "status": "NOT_VERIFIED",
       "evidence": [
         "reports/verification/p03-first-play-2026-12-04.json"
+      ],
+      "requiredChecks": [
+        "first-play-browser",
+        "ios-offline-first-play",
+        "android-offline-first-play"
       ]
     },
     {

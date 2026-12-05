@@ -1,21 +1,33 @@
-name: Native development builds
+name: Native build and first-play verification
 on:
   push:
-    branches: [codex/p01-native-verification]
+    branches: [codex/native-offline-first-play]
+  pull_request:
+    paths:
+      - '.github/workflows/native-development.yml'
+      - 'apps/mobile/**'
+      - 'assets/starter/**'
+      - 'packages/game-engine/**'
+      - 'packages/first-play/**'
+      - 'pnpm-lock.yaml'
+      - 'scripts/check-native-*.sh'
+      - 'tests/native/**'
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: native-development-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   native:
-    name: ${{ matrix.platform }} development smoke
+    name: ${{ matrix.platform }} ${{ matrix.check }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 40
+    timeout-minutes: 65
+    concurrency:
+      group: native-${{ matrix.platform }}-${{ matrix.check }}-${{ github.ref }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       matrix:
+        platform: [ios, android]
+        check: [development, first-play]
         include:
           - platform: ios
             runner: macos-26
@@ -24,7 +36,6 @@ jobs:
     env:
       CI: '1'
       EXPO_NO_TELEMETRY: '1'
-      EXPO_NO_DEV_MENU: '1'
       MAESTRO_CLI_NO_ANALYTICS: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -54,6 +65,7 @@ jobs:
         run: |
           export DEVELOPER_DIR=/Applications/Xcode_26.4.1.app/Contents/Developer
           echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          sw_vers
           xcodebuild -version
           pod --version
           ios_device=$(xcrun simctl list devices available -j | node -e '
@@ -69,45 +81,81 @@ jobs:
           xcrun simctl bootstatus "$ios_device" -b
           xcrun simctl list devices booted
           echo "PUZIVO_SIMULATOR_ID=$ios_device" >> "$GITHUB_ENV"
-      - name: Boot Android emulator
+      - name: Prepare Android SDK and JVM
         if: matrix.platform == 'android'
         shell: bash
         run: |
-          export JAVA_HOME="$JAVA_HOME_17_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
-          echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
-          echo "$JAVA_HOME/bin" >> "$GITHUB_PATH"
-          java -version
-          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          "$JAVA_HOME_17_X64/bin/java" -version
           sdk_root="${ANDROID_HOME:?Android SDK directory is required}"
           for path in "$sdk_root"/cmdline-tools/*/bin; do
             if [[ -x "$path/sdkmanager" && -x "$path/avdmanager" ]]; then
-              export PATH="$path:$sdk_root/platform-tools:$sdk_root/emulator:$PATH"
+              export PATH="$path:$PATH"
               printf '%s\n' "$path" "$sdk_root/platform-tools" "$sdk_root/emulator" >> "$GITHUB_PATH"
               break
             fi
           done
           command -v sdkmanager
-          if [[ ! -d "$sdk_root/platforms/android-37" && ! -d "$sdk_root/platforms/android-37.0" ]]; then
-            sdkmanager 'platforms;android-37'
+          sdkmanager 'platforms;android-37' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+      - name: Compile Android before booting the emulator
+        if: matrix.platform == 'android'
+        shell: bash
+        env:
+          NATIVE_CHECK: ${{ matrix.check }}
+        run: |
+          df -h "$RUNNER_TEMP"
+          free -h
+          pnpm --filter @puzivo/first-play... build
+          pnpm --filter @puzivo/mobile exec expo prebuild --platform android --no-install
+          if [[ "$NATIVE_CHECK" == development ]]; then
+            variant=Debug
+          else
+            variant=Release
           fi
+          cd apps/mobile/android
+          ./gradlew ":app:assemble$variant" --no-daemon --max-workers=2 --stacktrace \
+            -PreactNativeArchitectures=x86_64
+      - name: Boot Android emulator
+        if: matrix.platform == 'android'
+        shell: bash
+        run: |
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install --yes --no-install-recommends libpulse0
           sdkmanager 'emulator' 'system-images;android-36;google_apis;x86_64'
           sdkmanager --list_installed
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/puzivo-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           printf 'no\n' | avdmanager create avd --name puzivo-ci --package 'system-images;android-36;google_apis;x86_64' --device pixel_6
           emulator -version
-          emulator -avd puzivo-ci -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on > "$RUNNER_TEMP/puzivo-emulator.log" 2>&1 &
-          echo "PUZIVO_SIMULATOR_ID=emulator-5554" >> "$GITHUB_ENV"
+          emulator -list-avds | grep -Fx puzivo-ci
+          emulator -avd puzivo-ci -port 5554 -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on > "$RUNNER_TEMP/puzivo-emulator.log" 2>&1 &
+          emulator_pid=$!
+          serial=emulator-5554
+          echo "PUZIVO_SIMULATOR_ID=$serial" >> "$GITHUB_ENV"
           for attempt in $(seq 1 90); do
-            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then
-              adb shell input keyevent 82
-              adb reverse tcp:8081 tcp:8081
-              adb shell getprop ro.build.version.release
+            kill -0 "$emulator_pid" 2>/dev/null || break
+            if [[ "$(adb -s "$serial" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then
+              adb -s "$serial" shell input keyevent 82
+              adb -s "$serial" shell getprop ro.build.version.release
               exit 0
             fi
             sleep 2
           done
           cat "$RUNNER_TEMP/puzivo-emulator.log"
           exit 1
-      - name: Build, launch and exercise the development app
+      - name: Launch and exercise the development app
+        if: matrix.check == 'development'
         shell: bash
         run: bash scripts/check-native-development.sh ${{ matrix.platform }}
+      - name: Verify a fresh offline first play
+        if: matrix.check == 'first-play'
+        shell: bash
+        run: bash scripts/check-native-first-play.sh ${{ matrix.platform }}
+      - name: Log remaining Android resources
+        if: always() && matrix.platform == 'android'
+        shell: bash
+        run: |
+          df -h "$RUNNER_TEMP"
+          free -h

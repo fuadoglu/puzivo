@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+platform="${1:-}"
+device="${PUZIVO_SIMULATOR_ID:?Set the disposable simulator or emulator ID}"
+scratch="${RUNNER_TEMP:?Set the CI runner temporary directory}"
+app_id=me.puzivo.app
+anchor=com.apple/puzivo-first-play
+pf_token=
+pf_rule_file=
+pf_anchor_installed=false
+
+test "${GITHUB_ACTIONS:-}" = true
+test ! -e apps/mobile/app/native-module-smoke.tsx
+
+cleanup() {
+  code=$?
+  set +e
+  if [[ "$pf_anchor_installed" == true ]]; then
+    sudo -n pfctl -a "$anchor" -F rules || code=1
+  fi
+  if [[ -n "$pf_token" ]]; then
+    sudo -n pfctl -X "$pf_token" || code=1
+  fi
+  if [[ -n "$pf_rule_file" ]]; then
+    rm -f "$pf_rule_file"
+  fi
+  exit "$code"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+if lsof -nP -iTCP:8081 -sTCP:LISTEN; then
+  echo "The Metro port is listening." >&2
+  exit 1
+fi
+
+case "$platform" in
+  ios)
+    pnpm --filter @puzivo/first-play... build
+    pnpm --filter @puzivo/mobile exec expo prebuild --platform ios
+    xcodebuild -workspace apps/mobile/ios/PUZIVO.xcworkspace -scheme PUZIVO \
+      -configuration Release -sdk iphonesimulator -destination "id=$device" \
+      -derivedDataPath "$scratch/puzivo-ios-release" CODE_SIGNING_ALLOWED=NO -quiet build
+    app="$scratch/puzivo-ios-release/Build/Products/Release-iphonesimulator/PUZIVO.app"
+    test -s "$app/main.jsbundle"
+    if xcrun simctl get_app_container "$device" "$app_id" app >/dev/null 2>&1; then
+      xcrun simctl uninstall "$device" "$app_id"
+    fi
+    if xcrun simctl get_app_container "$device" "$app_id" app >/dev/null 2>&1; then
+      echo "The app is still installed on the simulator." >&2
+      exit 1
+    fi
+
+    # The simulator uses the Mac's network. Deny external egress during the
+    # install and first launch, leaving the local UI driver transport available.
+    probe_host=github.com
+    probe_ip=$(curl --ipv4 --noproxy '*' --fail --silent --show-error --max-time 10 \
+      --output /dev/null --write-out '%{remote_ip}' "https://$probe_host/")
+    test -n "$probe_ip"
+    active_pf_rules=$(sudo -n pfctl -sr)
+    if [[ -z "$active_pf_rules" ]]; then
+      sudo -n pfctl -f /etc/pf.conf
+      active_pf_rules=$(sudo -n pfctl -sr)
+    fi
+    printf '%s\n' "$active_pf_rules" | grep -F 'anchor "com.apple/*"'
+    pf_rule_file=$(mktemp "$scratch/puzivo-pf.XXXXXX")
+    printf '%s\n' 'block drop out quick on ! lo0 all' > "$pf_rule_file"
+    pf_anchor_installed=true
+    sudo -n pfctl -a "$anchor" -f "$pf_rule_file"
+    pf_result=$(sudo -n pfctl -E 2>&1)
+    pf_token=$(printf '%s\n' "$pf_result" | awk '/Token[[:space:]]*:/ {print $NF}')
+    test -n "$pf_token"
+    sudo -n pfctl -a "$anchor" -sr
+    if curl --noproxy '*' --resolve "$probe_host:443:$probe_ip" \
+      --silent --max-time 4 --output /dev/null "https://$probe_host/"; then
+      echo "Simulator host egress is still available." >&2
+      exit 1
+    fi
+    echo "Verified that a reachable external HTTPS endpoint is offline on the simulator host."
+    xcrun simctl install "$device" "$app"
+    ;;
+  android)
+    [[ "$device" =~ ^emulator-[0-9]+$ ]]
+    app=apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+    unzip -t "$app" assets/index.android.bundle
+    if [[ -n "$(adb -s "$device" shell pm list packages "$app_id")" ]]; then
+      adb -s "$device" uninstall "$app_id"
+    fi
+    test -z "$(adb -s "$device" shell pm list packages "$app_id")"
+    adb -s "$device" reverse --remove-all
+    adb -s "$device" shell cmd connectivity airplane-mode enable
+    adb -s "$device" shell svc wifi disable
+    adb -s "$device" shell svc data disable
+    test "$(adb -s "$device" shell settings get global airplane_mode_on | tr -d '\r')" = 1
+    test "$(adb -s "$device" shell settings get global wifi_on | tr -d '\r')" = 0
+    # ConnectivityService reports its default network after the radio changes.
+    for attempt in $(seq 1 15); do
+      if adb -s "$device" shell dumpsys connectivity | grep -E '^Active default network: (none|null)[[:space:]]*$'; then
+        break
+      fi
+      sleep 1
+    done
+    adb -s "$device" shell dumpsys connectivity | grep -E '^Active default network: (none|null)[[:space:]]*$'
+    adb -s "$device" install "$app"
+    ;;
+  *) exit 2 ;;
+esac
+
+maestro --device "$device" test tests/native/first-play.yaml

@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-06 native verification
+
+P01-004 remains blocked and P03-001 remains in progress. The [previous native run](https://github.com/fuadoglu/puzivo/actions/runs/47345317445) passed iOS build, install and starter-board navigation. The native module screen did not open. Android compilation was interrupted by runner shutdown without a compiler diagnostic.
+
+The retry exercises the Expo Router screen in-app and compiles Android before booting the emulator. Separate release-configuration jobs require fresh installation and a complete offline solve on each platform. [Native build plan](plans/P01-004.md) · [First-play plan](plans/P03-001.md).
+
 ## 2026-12-04 P06 checkpoint
 
 Twelve of 59 tasks are verified (20.3%). G0 and G2 are verified. The [task registry](tasks/registry.json) controls task state.

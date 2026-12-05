@@ -1,0 +1,17 @@
+appId: me.puzivo.app
+---
+- launchApp
+- extendedWaitUntil:
+    visible: Tipsoo Lake
+    timeout: 30000
+- tapOn: Preview
+- assertVisible: Back to puzzle
+- tapOn: Back to puzzle
+- tapOn: Piece 4, row 1, column 2
+- tapOn: Piece 2, row 2, column 1
+- tapOn: Piece 4, row 2, column 1
+- tapOn: Piece 3, row 3, column 1
+- tapOn: Piece 5, row 2, column 2
+- tapOn: Piece 4, row 3, column 1
+- assertVisible: Puzzle complete
+- assertVisible: Play again
