@@ -43,16 +43,15 @@ for attempt in $(seq 1 40); do
   sleep 1
 done
 curl --fail --silent http://127.0.0.1:8081/status
+# The first launch on both virtual devices should use Metro's loopback URL.
+export REACT_NATIVE_PACKAGER_HOSTNAME=127.0.0.1
 if [[ "$platform" == ios ]]; then
   pnpm --filter @puzivo/mobile exec expo run:ios --device "$device" --no-bundler
-  launch_url='exp+puzivo://?__expo_url=http%3A%2F%2F127.0.0.1%3A8081&__expo_disable_onboarding=1&__expo_disable_fab=1'
-  xcrun simctl openurl "$device" "$launch_url"
 else
   # Start with the forwarded URL. A second intent can arrive while the Android
   # dev launcher is still loading its first URL and be ignored.
   adb -s "$device" reverse tcp:8081 tcp:8081
-  REACT_NATIVE_PACKAGER_HOSTNAME=127.0.0.1 \
-    pnpm --filter @puzivo/mobile exec expo run:android --device "$device" --no-bundler \
+  pnpm --filter @puzivo/mobile exec expo run:android --device "$device" --no-bundler \
     --binary android/app/build/outputs/apk/debug/app-debug.apk
 fi
 

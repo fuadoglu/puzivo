@@ -24,6 +24,7 @@ export default function Home() {
   const { width, height } = useWindowDimensions();
   const [game, setGame] = useState(startFirstPlay);
   const [preview, setPreview] = useState(false);
+  const previewLabel = preview ? "Back to puzzle" : "Preview";
   const complete = isSolved(game.board);
   const { columns, rows } = game.board.grid;
   const boardWidth =
@@ -52,13 +53,15 @@ export default function Home() {
           </View>
           {!complete && (
             <Pressable
+              testID="starter-preview"
               accessibilityRole="button"
+              accessibilityLabel={previewLabel}
               accessibilityState={{ selected: preview }}
               onPress={() => setPreview((open) => !open)}
               style={[styles.button, preview && styles.activeButton]}
             >
               <Text style={preview ? styles.activeText : styles.buttonText}>
-                {preview ? "Back to puzzle" : "Preview"}
+                {previewLabel}
               </Text>
             </Pressable>
           )}
