@@ -4,7 +4,7 @@
 
 P01-004 remains blocked and P03-001 remains in progress. The [previous native run](https://github.com/fuadoglu/puzivo/actions/runs/47345317445) passed iOS build, install and starter-board navigation. The native module screen did not open. Android compilation was interrupted by runner shutdown without a compiler diagnostic.
 
-The retry exercises the Expo Router screen in-app and compiles Android before booting the emulator. Separate release-configuration jobs require fresh installation and a complete offline solve on each platform. [Native build plan](plans/P01-004.md) · [First-play plan](plans/P03-001.md).
+Both Android variants compiled before the emulator started. The Android 16 offline job installed the release APK with airplane mode on and no default network, then solved the starter board. The Android development job installed its APK and reached the launcher, but Metro saw no bundle request. The retry gives the launcher the forwarded Metro URL on its first intent. iOS checks are running. [Native build plan](plans/P01-004.md) · [First-play plan](plans/P03-001.md).
 
 ## 2026-12-04 P06 checkpoint
 
