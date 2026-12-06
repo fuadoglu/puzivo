@@ -51,6 +51,18 @@ pnpm --version
 maestro --version
 pnpm --filter @puzivo/first-play... build
 pnpm --filter @puzivo/mobile typecheck
+if [[ "$platform" == ios ]]; then
+  # Compile before starting Metro to keep the simulator's first request away
+  # from CocoaPods and Xcode contention on cold runners.
+  pnpm --filter @puzivo/mobile exec expo prebuild --platform ios
+  xcodebuild -workspace apps/mobile/ios/PUZIVO.xcworkspace -scheme PUZIVO \
+    -configuration Debug -sdk iphonesimulator -destination "id=$device" \
+    -derivedDataPath "$scratch/puzivo-ios-development" CODE_SIGNING_ALLOWED=NO -quiet build
+  xcrun simctl install "$device" \
+    "$scratch/puzivo-ios-development/Build/Products/Debug-iphonesimulator/PUZIVO.app"
+fi
+
+export REACT_NATIVE_PACKAGER_HOSTNAME=127.0.0.1
 pnpm --filter @puzivo/mobile exec expo start --dev-client --localhost --port 8081 > "$scratch/puzivo-metro.log" 2>&1 &
 metro_pid=$!
 for attempt in $(seq 1 40); do
@@ -59,10 +71,28 @@ for attempt in $(seq 1 40); do
   sleep 1
 done
 curl --fail --silent http://127.0.0.1:8081/status
-# The first launch on both virtual devices should use Metro's loopback URL.
-export REACT_NATIVE_PACKAGER_HOSTNAME=127.0.0.1
+
 if [[ "$platform" == ios ]]; then
-  pnpm --filter @puzivo/mobile exec expo run:ios --device "$device" --no-bundler
+  # Confirm that the same iOS manifest and actual bundle the launcher needs
+  # have been built before its shorter network timeout starts.
+  manifest_url=http://127.0.0.1:8081/
+  bundle_url=$(
+    curl --fail --silent --show-error --max-time 45 \
+      -H 'Expo-Platform: ios' -H 'Expo-Protocol-Version: 0' \
+      -H 'Accept: application/expo+json' "$manifest_url" |
+      node --input-type=module -e '
+        import { readFileSync } from "node:fs";
+        const asset = JSON.parse(readFileSync(0, "utf8")).launchAsset;
+        const url = new URL(asset?.url);
+        if (url.origin !== "http://127.0.0.1:8081" || url.searchParams.get("platform") !== "ios") {
+          throw new Error("Expected a local iOS Metro launch bundle");
+        }
+        console.log(url.href);
+      '
+  )
+  curl --fail --silent --show-error --max-time 180 --output /dev/null "$bundle_url"
+  printf '%s\n' 'iOS Metro manifest and bundle are ready.'
+  xcrun simctl openurl "$device" 'exp+puzivo://?__expo_url=http%3A%2F%2F127.0.0.1%3A8081%2F&__expo_disable_fab=1&__expo_disable_auto_launch=1&__expo_disable_onboarding=1'
 else
   # Start with the forwarded URL. A second intent can arrive while the Android
   # dev launcher is still loading its first URL and be ignored.
