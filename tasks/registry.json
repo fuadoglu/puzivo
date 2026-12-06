@@ -50,7 +50,8 @@
       ],
       "status": "BLOCKED",
       "evidence": [
-        "reports/verification/p01-portable-2026-12-04.json"
+        "reports/verification/p01-portable-2026-12-04.json",
+        "reports/verification/p01-provider-usage-2026-12-07.json"
       ],
       "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
     },

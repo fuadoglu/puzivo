@@ -37,7 +37,8 @@
       "criteria": "Record current source, account limits and usage alarms; no paid resource created.",
       "status": "BLOCKED",
       "evidence": [
-        "reports/verification/p01-portable-2026-12-04.json"
+        "reports/verification/p01-portable-2026-12-04.json",
+        "reports/verification/p01-provider-usage-2026-12-07.json"
       ],
       "requiredChecks": [
         "provider-limits",
