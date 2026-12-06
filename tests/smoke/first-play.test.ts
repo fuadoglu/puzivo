@@ -82,8 +82,17 @@ test("touch first play reopens offline and solves the bundled portrait photo", a
         (element: HTMLImageElement) => element.naturalHeight,
       ),
     ).toBe(1440);
-    await page.getByRole("button", { name: "Play again" }).tap();
-    await expect.poll(() => boardPieces(page)).toEqual(initial);
+    await page.close();
+    const reopened = await context.newPage();
+    expect((await reopened.goto(origin))?.fromServiceWorker()).toBe(true);
+    await expect(
+      reopened.getByRole("status").filter({ hasText: /^Puzzle complete$/ }),
+    ).toBeVisible();
+    await expect(
+      reopened.getByRole("img", { name: /Mount Rainier/ }),
+    ).toBeVisible();
+    await reopened.getByRole("button", { name: "Play again" }).tap();
+    await expect.poll(() => boardPieces(reopened)).toEqual(initial);
     expect(external).toEqual([]);
   } finally {
     await context.close();

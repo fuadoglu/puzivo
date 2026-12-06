@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
-import { selectTile, swapTiles } from "../dist/index.js";
+import { isSolved, selectTile, swapTiles } from "../dist/index.js";
 import { createFirstPlaySession } from "../dist/session.js";
 import {
   initializeStarterProgress,
@@ -49,6 +49,51 @@ test("an unsuccessful write preserves selection and never reports an accepted sw
   const selected = session.getSnapshot().game;
   await session.change((game) => selectTile(game, 2));
   assert.deepEqual(session.getSnapshot(), { phase: "failed", game: selected });
+});
+
+test("the final swap appears solved only after a durable commit", async () => {
+  const db = new DatabaseSync(":memory:");
+  try {
+    db.exec(initializeStarterProgress);
+    const store = durableStore(db);
+    let commit = Promise.withResolvers();
+    const session = createFirstPlaySession(async () => ({
+      load: store.load,
+      async write(expected, next) {
+        if (next.revision === 3) await commit.promise;
+        return store.write(expected, next);
+      },
+    }));
+    const finalMove = (game) => swapTiles(game, 3, 4);
+    await session.load();
+    await session.change(firstMove);
+    await session.change(nextMove);
+
+    const rejected = session.change(finalMove);
+    assert.equal(session.getSnapshot().phase, "saving");
+    assert.equal(isSolved(session.getSnapshot().game.board), false);
+    assert.equal((await store.load()).revision, 2);
+    commit.reject(new Error("The final write was interrupted"));
+    await rejected;
+    assert.equal(session.getSnapshot().phase, "failed");
+    assert.equal(isSolved(session.getSnapshot().game.board), false);
+    assert.equal((await store.load()).revision, 2);
+
+    commit = Promise.withResolvers();
+    const retried = session.change(finalMove);
+    assert.equal(isSolved(session.getSnapshot().game.board), false);
+    commit.resolve();
+    await retried;
+    assert.equal(session.getSnapshot().phase, "ready");
+    assert.equal(isSolved(session.getSnapshot().game.board), true);
+    assert.equal((await store.load()).revision, 3);
+
+    const reopened = createFirstPlaySession(async () => store);
+    await reopened.load();
+    assert.equal(isSolved(reopened.getSnapshot().game.board), true);
+  } finally {
+    db.close();
+  }
 });
 
 test("a restarted SQLite connection reads only committed moves after SIGKILL", async () => {
