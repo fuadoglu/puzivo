@@ -74,6 +74,7 @@ export default function LocalPhoto() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const action = useRef(0);
+  const imagePath = image?.uri;
   const roundPath = round?.path;
   const crop = image ? photoCrop(image, grid, position) : null;
   const previewWidth = Math.min(208, Math.max(0, width - 32));
@@ -95,9 +96,9 @@ export default function LocalPhoto() {
   );
   useEffect(
     () => () => {
-      if (image) removePhotoCopy(image.uri);
+      if (imagePath) removePhotoCopy(imagePath);
     },
-    [image],
+    [imagePath],
   );
   useEffect(
     () => () => {

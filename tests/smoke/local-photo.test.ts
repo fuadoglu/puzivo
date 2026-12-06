@@ -32,9 +32,18 @@ test("a local photo can be cropped and solved with zero network requests while t
   await expect(cell(page, 1)).toHaveAttribute("data-piece", "1");
   const fixture = await syntheticPhoto(page);
 
-  const remote: string[] = [];
+  const starterImage = await cell(page, 0).evaluate((button) => {
+    const css = getComputedStyle(button).backgroundImage;
+    return css.slice(5, -2);
+  });
+  const remote: { method: string; url: string; body: string | null }[] = [];
   context.on("request", (request) => {
-    if (/^https?:/.test(request.url())) remote.push(request.url());
+    if (/^https?:/.test(request.url()))
+      remote.push({
+        method: request.method(),
+        url: request.url(),
+        body: request.postData(),
+      });
   });
   await page.getByRole("button", { name: "Play your own photo" }).click();
   const input = page.getByLabel("Choose a JPEG or PNG photo");
@@ -58,7 +67,6 @@ test("a local photo can be cropped and solved with zero network requests while t
     )
     .toEqual([17, 144, 72, 255]);
 
-  await context.setOffline(true);
   await page.getByRole("button", { name: "Play photo" }).click();
   await expect(page.getByRole("heading", { name: "My photo" })).toBeVisible();
   let permutation = await page
@@ -79,8 +87,27 @@ test("a local photo can be cropped and solved with zero network requests while t
   await expect(page.getByText("Puzzle complete")).toBeVisible();
   const completed = page.getByRole("img", { name: "Your local photo" });
   await expect(completed).toHaveAttribute("src", /^blob:/);
+  expect(remote).toEqual([]);
   await page.getByRole("button", { name: "Back to Tipsoo Lake" }).click();
   await expect(cell(page, 1)).toHaveAttribute("data-piece", "1");
+  expect(
+    remote.every(
+      ({ method, url, body }) =>
+        method === "GET" && url === starterImage && body === null,
+    ),
+  ).toBe(true);
+  remote.length = 0;
+
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Play your own photo" }).click();
+  await input.setInputFiles({
+    name: "offline.png",
+    mimeType: "image/png",
+    buffer: fixture,
+  });
+  await page.getByRole("button", { name: "Play photo" }).click();
+  await expect(page.getByRole("heading", { name: "My photo" })).toBeVisible();
+  await expect(cell(page, 0)).toBeVisible();
   expect(remote).toEqual([]);
 });
 

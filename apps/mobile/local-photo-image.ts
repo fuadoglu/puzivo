@@ -18,7 +18,21 @@ const supportedPhotos = new Set([
 ]);
 
 function isAppCacheCopy(uri: string) {
-  return uri.startsWith(Paths.cache.uri.replace(/\/+$/, "") + "/");
+  const directory = Paths.cache.uri.replace(/\/+$/, "") + "/";
+  if (!uri.startsWith(directory)) return false;
+  try {
+    return decodeURIComponent(uri.slice(directory.length))
+      .split("/")
+      .every(
+        (part) =>
+          part.length > 0 &&
+          part !== "." &&
+          part !== ".." &&
+          !part.includes("\\"),
+      );
+  } catch {
+    return false;
+  }
 }
 
 export function removePhotoCopy(uri: string) {
