@@ -10,7 +10,7 @@ The catalog integration branch passed the starter replay, smaller-preview catalo
 
 ## 2026-12-06 iOS development startup
 
-The iOS development smoke for the replay correction passed on iPhone 17 Simulator. An older catalog revision timed out in the Expo launcher after its native build installed. Metro preparation now checks the launcher-compatible HEAD and GET requests and accepts a same-origin relative bundle URL. The real loopback preflight passed locally. Hosted catalog launch verification is open. [Development diagnosis](plans/P01-004.md) · [Passing iOS development job](https://github.com/fuadoglu/puzivo/actions/runs/47635792121/job/146038532830).
+The replay correction and approved catalog integration passed iOS development smoke on iPhone 17 Simulator. The scoped follow-up for the newer appearance code built and passed both Metro preflight requests. Its screenshot showed the OS confirmation still present after the recorded tap. The development fixture now retries that control if it has no effect and waits for the dialog to leave before continuing. This adjustment needs a hosted rerun. [Development diagnosis](plans/P01-004.md) · [Passing catalog development job](https://github.com/fuadoglu/puzivo/actions/runs/47636379573/job/146040411458) · [Scoped failure](https://github.com/fuadoglu/puzivo/actions/runs/47638219226/job/146046273007).
 
 ## 2026-12-06 offline performance and Android retest
 

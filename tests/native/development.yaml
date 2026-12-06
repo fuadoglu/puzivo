@@ -7,6 +7,10 @@ appId: me.puzivo.app
     commands:
       - tapOn:
           text: "^Open$"
+          retryTapIfNoChange: true
+      - extendedWaitUntil:
+          notVisible: '^Open in ["“]PUZIVO["”]\?$'
+          timeout: 15000
 - extendedWaitUntil:
     visible: Tipsoo Lake
     timeout: 60000
