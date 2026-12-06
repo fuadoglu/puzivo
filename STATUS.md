@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 isolated Android release checks
+
+The catalog integration branch passed the starter replay, smaller-preview catalog and system photo picker on three clean Android release installations with networking off. The scoped iOS Metro retest started one development job. iOS release and the physical P03 checks remain open. [Android release proof](reports/verification/p05-p11-native-android-isolated-2026-12-06.json) · [iOS development retest](https://github.com/fuadoglu/puzivo/actions/runs/47638219226).
+
 ## 2026-12-06 iOS development startup
 
 The iOS development smoke for the replay correction passed on iPhone 17 Simulator. An older catalog revision timed out in the Expo launcher after its native build installed. Metro preparation now checks the launcher-compatible HEAD and GET requests and accepts a same-origin relative bundle URL. The real loopback preflight passed locally. Hosted catalog launch verification is open. [Development diagnosis](plans/P01-004.md) · [Passing iOS development job](https://github.com/fuadoglu/puzivo/actions/runs/47635792121/job/146038532830).
