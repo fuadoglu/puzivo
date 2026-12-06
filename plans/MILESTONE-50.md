@@ -21,7 +21,7 @@ Started 2026-12-06 with 20 of 59 verified on `bbbeb75373765e144d3742da6cc93d4d02
 | P05-002 | Bundle 20–30 licensed portrait images with rights and version records. Enforce bounded cache eviction and preserve the active puzzle offline. | P03 acceptance, P05-001, and cleared asset rights. |
 | P05-003 | Add durable outbox, idempotent retries and versioned conflict handling. Verify network interruption, duplicate requests and score isolation. [Sync plan](P05-003.md). | P05-002 and existing API boundaries. |
 
-P01-003 needs read-only project quota and alert evidence for the intended provider accounts. Gather account-specific values without creating resources or changing billing. Keep the release approval, moderation/upload and advertising gates active.
+P01-003 needs read-only project quota and alert evidence for the intended provider accounts. Gather account-specific values without creating resources or changing billing. Keep the release approval, moderation/upload and advertising gates active. [Provider evidence plan](P01-003.md).
 
 ## Work and verification
 

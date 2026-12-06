@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 native appearance and provider evidence
+
+The targeted native appearance workflow is running on Android and iOS. It toggles the OS setting on clean offline release installations, checks the rendered background and control colors, and reopens the saved board. Local frame tests reject a stale palette, a blank frame and a cropped image. Provider documentation was refreshed and the read-only Supabase inventory found no PUZIVO-named project. Physical P03 and provider-account acceptance remain open. The registry stays at 21 of 59 verified (35.6%). [Appearance run](https://github.com/fuadoglu/puzivo/actions/runs/47650262787) · [Provider evidence plan](plans/P01-003.md).
+
 ## 2026-12-06 offline catalog passed on iOS and Android
 
 The owner-approved 23-photo catalog passed on both native release builds in addition to Chromium and WebKit. Each native release job verified three clean installations with networking off. The catalog round recovered its own board on relaunch and restored the saved starter when closed. P05-002 retains its P03 prerequisites and physical storage-pressure and rendering checks. Verified progress remains 21 of 59 (35.6%). [Catalog report](reports/verification/2026-12-06-offline-starter-pack.md) · [iOS and Android matrix](https://github.com/fuadoglu/puzivo/actions/runs/47636379573).
