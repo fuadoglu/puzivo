@@ -14,7 +14,7 @@ The catalog integration branch passed the starter replay, smaller-preview catalo
 
 ## 2026-12-06 iOS development startup
 
-The replay correction and approved catalog integration passed iOS development smoke on iPhone 17 Simulator. The scoped follow-up for the newer appearance code built and passed both Metro preflight requests. Its screenshot showed the OS confirmation still present after the recorded tap. The development fixture now retries that control if it has no effect and waits for the dialog to leave before continuing. The YAML and exact dialog matcher passed local validation, and the scoped hosted rerun is open. [Development diagnosis](plans/P01-004.md) · [Passing catalog development job](https://github.com/fuadoglu/puzivo/actions/runs/47636379573/job/146040411458) · [Scoped rerun](https://github.com/fuadoglu/puzivo/actions/runs/47641046120).
+The iOS development smoke passed on the release-catalog revision and on the subsequent system-appearance revision. On the latter, both Metro preflight requests returned HTTP 200. Maestro opened the exact OS confirmation, confirmed its dismissal and passed Tipsoo Lake, Hermes, Skia and Worklets. A separate PR release rerun completed the offline first-play and photo verification step but GitHub cancelled the job during cleanup. The earlier complete release matrix remains the recorded release proof. [Development diagnosis](plans/P01-004.md) · [Passing development job](https://github.com/fuadoglu/puzivo/actions/runs/47641046120/job/146055279522) · [Cancelled repeat](https://github.com/fuadoglu/puzivo/actions/runs/47640438522/job/146053353774).
 
 ## 2026-12-06 offline performance and Android retest
 
