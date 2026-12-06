@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 offline completion and unavailable progress storage
+
+A curated puzzle solved with unavailable storage still shows the intact photo, the storage warning and replay. The web and native views now use the same completion state. Chromium and WebKit passed the offline storage failure test. Workspace checks and both Hermes exports passed. Native runtime under storage failure and the P03 physical trial remain open. Verified progress is 21 of 59 (35.6%). [Storage verification](reports/verification/2026-12-06-first-play-completion-storage.md).
+
 ## 2026-12-06 draft native integration
 
 Draft PR #2 now includes the approved offline catalog, system appearance, accessible hand controls and the verified iOS development launch correction at `08430a89168fb35e896f7dd5bfa10fbe4d4446bd`. Foundation, Workspace and Database passed on the merged head. The new native matrix is running. The separate reduced-motion branch passed four preference regressions and both Hermes exports. The complete P03 device trials and provider-account review remain open. [Draft PR #2](https://github.com/fuadoglu/puzivo/pull/2) · [Foundation workflow](https://github.com/fuadoglu/puzivo/actions/runs/47692165240) · [Native matrix](https://github.com/fuadoglu/puzivo/actions/runs/47692165244) · [Reduced motion plan](https://github.com/fuadoglu/puzivo/blob/bc803d8e3b3cac745b6b3a4890332600d31f7fff/plans/P03-005.md).
