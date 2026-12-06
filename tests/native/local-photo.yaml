@@ -1,7 +1,11 @@
 appId: me.puzivo.app
 ---
-- addMedia:
-    - ./puzivo-ci-photo.png
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - addMedia:
+          - ./puzivo-ci-photo.png
 - scrollUntilVisible:
     element: Play your own photo
     direction: DOWN
