@@ -7,7 +7,7 @@ for (const { origin, title } of [
   { origin: "http://127.0.0.1:47131", title: "Tipsoo Lake" },
   { origin: "http://127.0.0.1:47132", title: "PUZIVO Control Center" },
 ]) {
-  test(`${title} static build renders in Chromium`, async ({ page }) => {
+  test(`${title} static build renders`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
 
@@ -21,7 +21,7 @@ for (const { origin, title } of [
   });
 }
 
-test("Chromium runs the production generator for every golden vector", async ({
+test("the production generator matches every golden vector in the browser", async ({
   page,
 }) => {
   const vectorUrl = new URL(

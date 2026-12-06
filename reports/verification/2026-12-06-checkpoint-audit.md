@@ -40,3 +40,7 @@ This was a repository self-review. Physical-device G3 checks and owner-side prov
 2026-12-06. `node scripts/validate-foundation.mjs --verify-evidence-history --verify-github-evidence` exited 0. It checked 40 Git revisions and authenticated the stated run, job, head revision, step and conclusion for three GitHub Actions references. Two were successful Android release jobs. The third was the iOS replay failure, recorded separately from the photo picker acceptance that had yet to run.
 
 All 16 foundation tests passed. The audit regression rejects a different workflow run, job, head revision, step or result. It also rejects metadata that is missing, incomplete or ambiguous. This read-only audit checks GitHub's execution metadata. The logs and artifacts still establish the scope of the test assertions.
+
+## Published development branch regression
+
+2026-12-06 on `e43f0d99294c09acc85757d08a72773a448e23ca`. `pnpm check` and `pnpm build` exited 0. The full Chromium suite passed all 15 cases. WebKit passed 14 cases selected with `--grep-invert 'interrupted IndexedDB write'` because the crash-injection test depends on Chromium DevTools. The log exposed three browser-neutral test names that incorrectly said Chromium during WebKit execution. The titles now let the Playwright runner identify each browser. The three renamed cases passed again in both browsers. [Published development revision](https://github.com/fuadoglu/puzivo/tree/e43f0d99294c09acc85757d08a72773a448e23ca).
