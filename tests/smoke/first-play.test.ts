@@ -24,6 +24,7 @@ test("touch first play reopens offline and solves the bundled portrait photo", a
   const context = await browser.newContext({
     hasTouch: true,
     isMobile: true,
+    locale: "ar-EG",
     viewport: { width: 320, height: 640 },
   });
   try {
@@ -49,6 +50,8 @@ test("touch first play reopens offline and solves the bundled portrait photo", a
     await expect(
       page.getByRole("heading", { name: "Tipsoo Lake" }),
     ).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     expect(await boardPieces(page)).toEqual(initial);
     const rect = await page
       .getByRole("region", { name: "Photo puzzle" })
@@ -111,10 +114,14 @@ test("drag outside cancels, a valid drag swaps once, and keyboard moves can fini
   await page.mouse.move(targetX, targetY, { steps: 8 });
   await expect(piece(page, 2)).toHaveAttribute("data-target", "true");
   await expect(piece(page, 1)).not.toHaveCSS("translate", "none");
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement)
+      document.activeElement.blur();
+  });
   await page.keyboard.press("Escape");
+  await expect(piece(page, 2)).toHaveAttribute("data-target", "false");
   await page.mouse.up();
   expect(await boardPieces(page)).toEqual(initial);
-  await expect(piece(page, 2)).toHaveAttribute("data-target", "false");
 
   await page.mouse.move(x, y);
   await page.mouse.down();

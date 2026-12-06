@@ -1,9 +1,14 @@
+import { localeDirection, resolveLocale } from "@puzivo/localization";
 import { createRoot } from "react-dom/client";
 import { LocalPlay } from "./LocalPlay";
 import "./styles.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing application root");
+
+const locale = resolveLocale({ deviceLocales: navigator.languages });
+document.documentElement.lang = locale;
+document.documentElement.dir = localeDirection(locale);
 
 createRoot(root).render(
   <>

@@ -96,6 +96,20 @@ export function Puzzle({
     if (complete) replayButton.current?.focus();
   }, [complete]);
 
+  useEffect(() => {
+    function cancelDrag(event: KeyboardEvent) {
+      if (event.key !== "Escape" || !gesture.current) return;
+      gesture.current = null;
+      setHighlight(null);
+      suppressClick.current = true;
+      event.preventDefault();
+    }
+
+    // A pointer press on a button can move focus outside the board in WebKit.
+    window.addEventListener("keydown", cancelDrag);
+    return () => window.removeEventListener("keydown", cancelDrag);
+  }, []);
+
   function clearGesture(id: number) {
     if (gesture.current?.id !== id) return;
     gesture.current = null;
@@ -192,12 +206,6 @@ export function Puzzle({
           }}
           onPointerCancel={(event) => clearGesture(event.pointerId)}
           onLostPointerCapture={(event) => clearGesture(event.pointerId)}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && gesture.current) {
-              clearGesture(gesture.current.id);
-              suppressClick.current = true;
-            }
-          }}
         >
           {complete || preview ? (
             <img className="picture" src={photoUrl} alt={description} />

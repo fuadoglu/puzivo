@@ -55,6 +55,10 @@
       "dependsOn": ["build"],
       "outputs": []
     },
+    "@puzivo/localization#test": {
+      "dependsOn": ["build"],
+      "outputs": []
+    },
     "@puzivo/api#test": {
       "dependsOn": ["build"],
       "outputs": []
