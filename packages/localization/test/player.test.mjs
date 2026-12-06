@@ -1,49 +1,60 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { arabic } from "../dist/drafts/ar.js";
-import { azerbaijani } from "../dist/drafts/az.js";
-import { german } from "../dist/drafts/de.js";
-import { spanish } from "../dist/drafts/es.js";
-import { french } from "../dist/drafts/fr.js";
-import { russian } from "../dist/drafts/ru.js";
-import { turkish } from "../dist/drafts/tr.js";
-import { simplifiedChinese } from "../dist/drafts/zh-Hans.js";
-import { traditionalChinese } from "../dist/drafts/zh-Hant.js";
 import {
   candidateLocales,
   createPlayerText,
   localeDirection,
   PhotoInputError,
   resolveLocale,
+  shippedLocales,
 } from "../dist/index.js";
 
 const english = createPlayerText("en");
-const drafts = {
-  ar: arabic,
-  az: azerbaijani,
-  de: german,
-  es: spanish,
-  fr: french,
-  ru: russian,
-  tr: turkish,
-  "zh-Hans": simplifiedChinese,
-  "zh-Hant": traditionalChinese,
-};
+const candidatesForReview = candidateLocales.filter(
+  (locale) => !shippedLocales.includes(locale),
+);
+const drafts = Object.fromEntries(
+  await Promise.all(
+    candidatesForReview.map(async (locale) => {
+      const catalog = await import(`../dist/drafts/${locale}.js`);
+      const [messages] = Object.values(catalog);
+      assert.equal(Object.keys(catalog).length, 1, locale);
+      return [locale, messages];
+    }),
+  ),
+);
 
 function tokens(message) {
   return [...message.matchAll(/\{([a-z]+)\}/g)].map((match) => match[1]).sort();
 }
 
+function photoLimits(message) {
+  return message
+    .replace(/(?<=\d),(?=\d{3}\b)/g, "")
+    .replace(/(\d+)\s*[万萬]/g, (_, tenThousands) =>
+      String(Number(tenThousands) / 100),
+    )
+    .match(/\d+|JPEG|PNG|HEIF|WebP/g)
+    ?.sort();
+}
+
 test("every draft covers the current player keys and named substitution parameters", () => {
   for (const [locale, catalog] of Object.entries(drafts)) {
-    assert.ok(candidateLocales.includes(locale));
     assert.deepEqual(
       Object.keys(catalog).sort(),
       Object.keys(english.messages).sort(),
+      locale,
     );
     for (const [key, message] of Object.entries(catalog)) {
       assert.ok(message.trim(), `Empty translation: ${key}`);
       assert.deepEqual(tokens(message), tokens(english.messages[key]), key);
+      if (key.endsWith("Limit")) {
+        assert.deepEqual(
+          photoLimits(message),
+          photoLimits(english.messages[key]),
+          key,
+        );
+      }
       if (key !== "gridSize")
         assert.notEqual(message, english.messages[key], key);
     }
@@ -63,10 +74,10 @@ test("the draft scripts support independent directions and Chinese regional look
   assert.equal(localeDirection("ar"), "rtl");
   assert.equal(localeDirection("zh-Hans"), "ltr");
   assert.equal(localeDirection("zh-Hant"), "ltr");
-  assert.match(arabic.tileLocation, /\p{Script=Arabic}/u);
+  assert.match(drafts.ar.tileLocation, /\p{Script=Arabic}/u);
   assert.notEqual(
-    simplifiedChinese.offlineCatalog,
-    traditionalChinese.offlineCatalog,
+    drafts["zh-Hans"].offlineCatalog,
+    drafts["zh-Hant"].offlineCatalog,
   );
   const available = ["en", "zh-Hans", "zh-Hant"];
   assert.equal(
