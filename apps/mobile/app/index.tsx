@@ -72,7 +72,9 @@ export default function Home() {
               <Text accessibilityRole="header" style={styles.title}>
                 {starter.title}
               </Text>
-              <Text style={styles.muted}>Drag a piece or tap two to swap.</Text>
+              <Text testID="starter-instructions" style={styles.muted}>
+                Drag a piece or tap two to swap.
+              </Text>
             </View>
             {!complete && (
               <Pressable

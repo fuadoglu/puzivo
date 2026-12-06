@@ -35,15 +35,15 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const screen = process.argv[2];
 const source = readFileSync(screen, "utf8");
-const prompt = '<Text style={styles.muted}>Tap two pieces to swap.</Text>';
-const parts = source.split(prompt);
-if (parts.length !== 2) {
-  throw new Error("The starter screen no longer has a unique test link insertion point.");
+const instructions = /<Text(?=\s)[^>]*\btestID="starter-instructions"[^>]*>[\s\S]*?<\/Text>/g;
+if ([...source.matchAll(instructions)].length !== 1) {
+  throw new Error("The starter screen must expose one instructions element for the smoke route.");
 }
 const link = '<Link href="/native-module-smoke" style={styles.mode}>Open native module checks</Link>';
-writeFileSync(screen, 'import { Link } from "expo-router";\n' + parts.join(
-  prompt + "\n            " + link,
+writeFileSync(screen, 'import { Link } from "expo-router";\n' + source.replace(
+  instructions, (element) => `${element}\n            ${link}`,
 ));
+
 NODE
 
 node --version
