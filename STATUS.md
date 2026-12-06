@@ -2,7 +2,7 @@
 
 ## 2026-12-06 autosave checkpoint
 
-Nineteen of 59 tasks are verified (32.2%). **P05-001 is implemented and in progress.** The production SQLite statements survived an interrupted write, and Chromium recovered the last committed IndexedDB state after a renderer crash. The Android release installation and offline relaunch with Expo SQLite passed. The iOS release check is pending. The persistence task now runs before completion so it can be verified without physical gesture acceptance. [Autosave verification](reports/verification/2026-12-06-starter-autosave.md).
+Twenty of 59 tasks are verified (33.9%). **P05-001 is verified.** Chromium and SQLite recovered the last committed state after forced interruption. Android and iOS both passed a clean release install, offline first play and relaunch with the newer saved board intact. The physical gesture acceptance remains open. P11-001 local photo play is next. [Autosave verification](reports/verification/2026-12-06-starter-autosave.md).
 
 ## 2026-12-06 gesture checkpoint
 

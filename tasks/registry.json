@@ -385,7 +385,13 @@
       "acceptanceTests": [
         "AT-OFF-001"
       ],
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
+      "requiredChecks": [
+        "autosave-sqlite-crash",
+        "autosave-chromium-crash",
+        "autosave-android-relaunch",
+        "autosave-ios-relaunch"
+      ],
       "evidence": [
         "reports/verification/p05-starter-autosave-2026-12-06.json"
       ],

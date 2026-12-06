@@ -208,7 +208,7 @@
       "task": "P05-001",
       "test": "AT-OFF-001",
       "priority": "MUST",
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-OFF-002",

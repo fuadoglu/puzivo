@@ -187,7 +187,13 @@
       "id": "AT-OFF-001",
       "requirement": "PUZ-OFF-001",
       "criteria": "Kill process mid-write, restart and recover consistent state without duplicate move.",
-      "status": "NOT_VERIFIED",
+      "status": "VERIFIED",
+      "requiredChecks": [
+        "autosave-sqlite-crash",
+        "autosave-chromium-crash",
+        "autosave-android-relaunch",
+        "autosave-ios-relaunch"
+      ],
       "evidence": [
         "reports/verification/p05-starter-autosave-2026-12-06.json"
       ]

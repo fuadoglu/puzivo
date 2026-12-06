@@ -37,15 +37,15 @@
       "exitCode": 0
     },
     {
-      "id": "autosave-native-relaunch",
-      "command": "GitHub iOS release first-play fixture with Expo SQLite",
-      "result": "The Expo Hermes export passed. The standalone iOS simulator release install and offline relaunch with the SQLite adapter remain pending.",
+      "id": "autosave-ios-relaunch",
+      "command": "bash scripts/check-native-first-play.sh ios (GitHub Actions job 145946234626, revision 1e12d5a2bf707cf983e5e747fa73d0d9d72ac9ec)",
+      "result": "The iPhone 17 simulator host could not reach GitHub after the egress block. Maestro passed fresh release launch, solve, outside drag, one valid swap, app stop and relaunch. The two cells still contained the saved pieces.",
       "subjects": [
         "P05-001",
         "AT-OFF-001"
       ],
-      "outcome": "NOT_VERIFIED",
-      "exitCode": null
+      "outcome": "PASS",
+      "exitCode": 0
     }
   ]
 }
