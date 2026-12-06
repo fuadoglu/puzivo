@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 offline performance and Android retest
+
+A loopback build benchmark on Chromium verified 24 offline reloads and measured the initial playable tile and cache readiness at two desktop CPU settings. P14-002 and G5 still require their reference-device and infrastructure measurements. The Android release rerun passed the corrected replay, real system photo picker, offline crop and solve, and saved starter restoration. P11-001 still needs iOS release evidence. [Benchmark results](reports/verification/2026-12-06-web-starter-benchmark.md) · [Android release](https://github.com/fuadoglu/puzivo/actions/runs/47635792121/job/146038533146).
+
 ## 2026-12-06 GitHub evidence audit
 
 The foundation audit can now check declared workflow jobs against GitHub's run ID, job name, head revision, step and outcome. It verified the two Android release references and the recorded iOS replay failure. The task count remains 20 of 59 verified. [Audit record](reports/verification/2026-12-06-checkpoint-audit.md#github-actions-evidence-audit).

@@ -63,3 +63,5 @@ The development smoke now handles the exact launch prompt on iOS. The Android wo
 2026-12-06. The Android release catalog test now has verified network-off play and restore evidence. The catalog browser tests also passed using smaller gallery previews. The native iOS catalog and P03 device criteria remain open. [Pack verification](../reports/verification/2026-12-06-offline-starter-pack.md).
 
 2026-12-06. Added shared system appearance, contrast checks and a narrow offline RTL browser regression. Expo and browser builds passed. Both native appearance use and the P03 device criteria are still required before acceptance. [Appearance verification](../reports/verification/2026-12-06-player-appearance.md).
+
+2026-12-06. The Android replay correction and local photo passed on a fresh offline release install. A separate production web benchmark verified 24 offline reloads and recorded first playable timing. The benchmark leaves P14-002 and G5 open for the complete performance suite. [Android release](https://github.com/fuadoglu/puzivo/actions/runs/47635792121/job/146038533146) · [Benchmark](../reports/verification/2026-12-06-web-starter-benchmark.md).

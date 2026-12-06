@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a local benchmark that measures the first playable web tile, starter cache readiness and offline reload on a production build.
+
 - Added shared light and dark player palettes that follow system appearance. Web puzzle navigation now reveals and focuses the next screen heading.
 
 - Added the owner-approved 23-photo starter pack to Relax on web and mobile. Each curated puzzle saves separately and reopens on the same board.
