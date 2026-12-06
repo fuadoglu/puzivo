@@ -29,3 +29,21 @@ Local `pnpm check`, `pnpm --filter @puzivo/web... build`, the foundation evidenc
 The hosted Linux retest on `d9f53d9` passed Foundation, Workspace and Database. The Workspace built all packages, passed all 19 Chromium cases including both enlargement checks, and completed the dependency audit. [Passing Linux Workspace](https://github.com/fuadoglu/puzivo/actions/runs/47700196138/job/146242339469).
 
 All three required jobs also passed on draft PR #2 head `e6098356ee07685c15fc0042e4c7450cff8689b5`. A final loopback run of `node scripts/measure-web-starter.mjs` completed all 24 offline Chromium reloads. The precache remained at 49 files and 7,058,526 decoded bytes. The first playable tile reached p75 56 ms at 1× and 206 ms at 4× slower, and offline reload reached p75 21 ms and 59 ms. These are local loopback measurements. [Passing draft required jobs](https://github.com/fuadoglu/puzivo/actions/runs/47700536933).
+
+## Compact local photo grids
+
+2026-12-07 Asia/Baku. A Chromium regression with the previous production CSS reproduced a 36 CSS-pixel tile on the compact 4 × 6 photo board in a 320 × 480 touch viewport at 150% text size. It failed the shared 48 CSS-pixel target on the left-hand layout. The command was `pnpm exec playwright test tests/smoke/local-photo.test.ts --grep 'every compact local-photo grid' --reporter=line` and exited 1.
+
+Source `9b6f594b8a663d12bde322902389068f179f8deb` preserves a 48-pixel target per column when the viewport has enough width. The compact size still uses the available height as its preferred dimension. In a short viewport the page can scroll vertically. The regression opens a generated JPEG offline and measures all tiles in 2 × 3, 3 × 4 and 4 × 6 boards. All 12 combinations of board size, writing direction and hand preference met the target, kept square tiles and retained the correct row and column order in each browser. The document stayed at 320 pixels. The rendered and decoded previews kept the selected grid's aspect ratio. A two-tap swap worked in every grid.
+
+| Command | Observed result |
+| --- | --- |
+| `pnpm check` | Exit 0, workspace checks passed. |
+| `pnpm build` | Exit 0, web, admin and both native Hermes bundles built. |
+| `pnpm test:browser` | Exit 0, 21 Chromium cases passed. |
+| `pnpm exec playwright test --browser=webkit --grep-invert 'interrupted IndexedDB write\|second touch outside'` | Exit 0, 19 WebKit cases passed. The excluded scenarios use Chromium DevTools. |
+| `node scripts/validate-foundation.mjs --verify-evidence-history --verify-github-evidence` | Exit 0, 44 source revisions and 11 GitHub jobs checked. |
+| `node --test scripts/foundation.test.mjs` | Exit 0, 16 reference tests passed. |
+| `node scripts/measure-web-starter.mjs` | Exit 0, 24 offline reloads passed. The precache used 49 files and 7,058,728 bytes. |
+
+The local checks ran on macOS 27.2.1 arm64, Node 24.22.2, pnpm 11.27.0 and Playwright 1.65.2. In 12 loopback samples at each CPU setting the starter reached a playable tile at p75 66 ms with no throttle and 258 ms with 4× CPU slowdown. Offline replay reached p75 25 ms and 91 ms, respectively. Self-review covered horizontal overflow, row and column order under RTL, square tiles, preview distortion and offline touch input. The production change is limited to CSS sizing and adds no network or storage operations, dependency or infrastructure cost. At widths below the required board width, the board remains inside its container. The browser feature evidence leaves the physical one-hand, screen-reader and native text-scaling trials open. [P03-005 plan](../../plans/P03-005.md) · [W3C target-size guidance](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html).
