@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "revision": "3af353186b2d61b00398909d34cf3c7991eac280",
+  "environment": "macOS 27.2.1, Node 24.22.2, pnpm 11.27.0, Vite 8.4.1, Expo 58.1.1",
+  "checks": [
+    {
+      "id": "locale-30-candidate-keys",
+      "command": "pnpm --filter @puzivo/localization build; pnpm --filter @puzivo/localization test",
+      "result": "All 14 localization tests passed. All 30 candidate tags cover 55 player keys. All 29 drafts retain the named parameters, supported photo formats and size limits.",
+      "subjects": ["P04-001", "AT-L10N-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "locale-draft-bundle-isolation",
+      "command": "pnpm check; pnpm build; pnpm --filter @puzivo/mobile exec expo export --platform all --no-bytecode --output-dir <disposable-directory>; inspect generated scripts",
+      "result": "Web build and Android and iOS Hermes exports passed. The web script and native JavaScript inspection scripts contain the English label and omit the checked message from each of the 29 drafts.",
+      "subjects": ["P04-001", "AT-L10N-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

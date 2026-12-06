@@ -57,3 +57,5 @@ The development smoke now handles the exact launch prompt on iOS. The Android wo
 2026-12-06. Added review drafts for Arabic and both Chinese scripts. The current player surface now has six complete key sets. The release catalogs and P03 prerequisites retain their existing approval requirements. [Locale verification](../reports/verification/2026-12-06-locale-draft-expansion.md).
 
 2026-12-06. German, Spanish, French and Russian added another four complete review catalogs. The local Supabase API and fresh, upgrade and restore suites also passed on the same development line. [Locale verification](../reports/verification/2026-12-06-locale-draft-expansion.md) · [Supabase regression](../reports/verification/2026-12-06-checkpoint-audit.md#offline-pack-and-locale-regression).
+
+2026-12-06. Completed the current player message drafts for all 30 candidate locales. Automated tests passed for key coverage and release exclusion. Native and linguistic review and the original task prerequisites remain in place. [Coverage evidence](../reports/verification/2026-12-06-locale-draft-expansion.md).

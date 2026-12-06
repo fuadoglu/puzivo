@@ -2,7 +2,7 @@
 
 ## 2026-12-06 player locale review
 
-Ten of the 30 candidate locales have complete drafts for the current 55-message player surface, including the offline catalog controls. The release bundles still ship English. P04-001 is in progress. [Locale verification](reports/verification/2026-12-06-locale-draft-expansion.md).
+All 30 candidate locales now cover the current 55-message player surface, including the offline catalog controls. The release bundles still ship English. P04-001 is in progress pending native acceptance and its existing prerequisites. [Locale verification](reports/verification/2026-12-06-locale-draft-expansion.md).
 
 ## 2026-12-06 web offline catalog checkpoint
 
