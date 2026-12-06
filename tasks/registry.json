@@ -981,7 +981,8 @@
       ],
       "evidence": [
         "reports/verification/p11-local-photo-2026-12-06.json",
-        "reports/verification/p11-local-photo-android-2026-12-06.json"
+        "reports/verification/p11-local-photo-android-2026-12-06.json",
+        "reports/verification/p11-ios-replay-regression-2026-12-06.json"
       ],
       "spec": "docs/product/MEDIA.md"
     },

@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 GitHub evidence audit
+
+The foundation audit can now check declared workflow jobs against GitHub's run ID, job name, head revision, step and outcome. It verified the two Android release references and the recorded iOS replay failure. The task count remains 20 of 59 verified. [Audit record](reports/verification/2026-12-06-checkpoint-audit.md#github-actions-evidence-audit).
+
 ## 2026-12-06 player appearance
 
 The player UI follows the system appearance on web and mobile source builds. Shared light and dark palettes passed contrast checks, and the browser tests preserve the saved board when appearance switches offline. The catalog also opens at its heading with keyboard focus after a screen change. P04-002 is in progress pending native and physical acceptance. [Appearance verification](reports/verification/2026-12-06-player-appearance.md).

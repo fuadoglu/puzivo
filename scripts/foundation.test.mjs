@@ -36,6 +36,49 @@ test('the history audit rejects a well-formed report from an unavailable revisio
   assert.ok(result.errors.includes(`evidence revision outside checkout history ${path}:${manifest.revision}`));
   assert.ok(result.errors.includes('missing evidence P01-002'));
 });
+
+test('the GitHub audit binds evidence to the job, run, revision and executed step', () => {
+  const path = 'reports/verification/p11-local-photo-android-2026-12-06.json';
+  const report = JSON.parse(read(path));
+  const [check] = report.checks;
+  const { jobId, runId, jobName, stepName } = check.githubActions;
+  const step = { name: stepName, status: 'completed', conclusion: 'success' };
+  const job = {
+    id: jobId,
+    run_id: runId,
+    name: jobName,
+    head_sha: report.revision,
+    status: 'completed',
+    conclusion: 'success',
+    steps: [step],
+  };
+  const errorsForEvidence = metadata => validateFoundation(
+    read, exists, undefined, id => id === jobId ? metadata : undefined,
+  ).errors.filter(error => error.includes(path));
+  assert.deepEqual(errorsForEvidence(job), []);
+  const expectedError = `GitHub Actions evidence mismatch or unavailable ${path}:${check.id}`;
+  for (const metadata of [
+    undefined,
+    { ...job, id: jobId + 1 },
+    { ...job, run_id: runId + 1 },
+    { ...job, name: 'ios first-play' },
+    { ...job, head_sha: 'a'.repeat(40) },
+    { ...job, status: 'in_progress' },
+    { ...job, conclusion: 'failure' },
+    { ...job, steps: [] },
+    { ...job, steps: [step, step] },
+    { ...job, steps: [{ ...step, conclusion: 'failure' }] },
+  ]) {
+    assert.ok(errorsForEvidence(metadata).includes(expectedError));
+  }
+
+  check.githubActions.jobId = String(jobId);
+  const malformed = validateFoundation(
+    name => name === path ? JSON.stringify(report) : read(name),
+    exists,
+  );
+  assert.ok(malformed.errors.includes(`invalid GitHub Actions evidence ${path}:${check.id}`));
+});
 test('golden vectors',()=>{for(const v of JSON.parse(read('specs/generator-vectors.json')).vectors)assert.deepEqual(generate(v.n,v.seed),v.board);});
 test('100k reference permutation and constructive solvability cases',()=>{const grids=[6,12,24,35,54,96];for(let i=1;i<=100000;i++){const n=grids[i%grids.length];const b=generate(n,i);assert.equal(new Set(b).size,n);assert.ok(!b.every((v,j)=>v===j));const s=solve(b);assert.ok(s.board.every((v,j)=>v===j));assert.ok(s.moves.length<n);assert.deepEqual(swap(swap(b,0,1),0,1),b);}});
 test('adjacency no wrap',()=>{assert.ok(joined([0,1,2,3,4,5],2,0,1));assert.ok(!joined([0,1,2,3,4,5],2,1,2));assert.deepEqual(swap([0,1],0,3),[0,1]);});

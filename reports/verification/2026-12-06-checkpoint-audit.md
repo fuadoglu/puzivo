@@ -34,3 +34,9 @@ This was a repository self-review. Physical-device G3 checks and owner-side prov
 2026-12-06 on the approved starter pack and locale development line. `bash scripts/check-read-integration.sh` exited 0 against fresh disposable Supabase Auth, PostgREST and PostgreSQL. The API checked the public and private reads, private sharing, leagues, advertising, ranked transactions, moderation, staff and curated publication. UGC and ad eligibility stayed disabled by default. Denied writes left stored state unchanged.
 
 `bash scripts/check-database.sh identity` exited 0. Fresh and populated upgrade schemas matched. Rollback rehearsal and disposable logical backup and restore passed. The concurrent ad budget test rejected the second reservation and found no orphaned row. The local runs made no calls to the hosted PUZIVO services.
+
+## GitHub Actions evidence audit
+
+2026-12-06. `node scripts/validate-foundation.mjs --verify-evidence-history --verify-github-evidence` exited 0. It checked 40 Git revisions and authenticated the stated run, job, head revision, step and conclusion for three GitHub Actions references. Two were successful Android release jobs. The third was the iOS replay failure, recorded separately from the photo picker acceptance that had yet to run.
+
+All 16 foundation tests passed. The audit regression rejects a different workflow run, job, head revision, step or result. It also rejects metadata that is missing, incomplete or ambiguous. This read-only audit checks GitHub's execution metadata. The logs and artifacts still establish the scope of the test assertions.

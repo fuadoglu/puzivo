@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "revision": "1c43c86aba6b357e5060919973a233df89eafc52",
+  "environment": "GitHub-hosted macOS 26, Xcode 26.4.1, iPhone 17 simulator on iOS 26.4, Maestro 2.12.1",
+  "checks": [
+    {
+      "id": "local-photo-ios-replay-regression",
+      "command": "bash scripts/check-native-first-play.sh ios",
+      "result": "The release build installed with external networking blocked and solved Tipsoo Lake. The replay tap led to the local photo setup screen, so the test failed at the subsequent drag assertion. The photo picker flow had not started.",
+      "githubActions": {
+        "runId": 47631598849,
+        "jobId": 146025190620,
+        "jobName": "ios first-play",
+        "stepName": "Verify a fresh offline first play"
+      },
+      "subjects": ["P11-001", "AT-PRIVATE-001"],
+      "outcome": "FAIL",
+      "exitCode": 1
+    }
+  ]
+}

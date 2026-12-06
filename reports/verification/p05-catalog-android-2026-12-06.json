@@ -7,6 +7,12 @@
       "id": "catalog-native-android-offline",
       "command": "bash scripts/check-native-first-play.sh android",
       "result": "GitHub job 146035030300 installed the release build offline, selected a bundled catalog photograph, previewed it, saved a move, relaunched and verified the two saved cells. It then returned to the unchanged Tipsoo Lake starter board.",
+      "githubActions": {
+        "runId": 47634698769,
+        "jobId": 146035030300,
+        "jobName": "android first-play",
+        "stepName": "Verify a fresh offline first play"
+      },
       "subjects": ["P05-002", "AT-OFF-002"],
       "outcome": "PASS",
       "exitCode": 0
