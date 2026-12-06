@@ -233,7 +233,8 @@
       ],
       "status": "BLOCKED",
       "evidence": [
-        "reports/verification/p03-gestures-2026-12-06.json"
+        "reports/verification/p03-gestures-2026-12-06.json",
+        "reports/verification/p03-native-hand-labels-2026-12-06.json"
       ],
       "spec": "docs/ux/UX_SPEC.md"
     },
@@ -353,7 +354,8 @@
       "status": "IN_PROGRESS",
       "evidence": [
         "reports/verification/p04-player-appearance-2026-12-06.json",
-        "reports/verification/p04-android-appearance-2026-12-06.json"
+        "reports/verification/p04-android-appearance-2026-12-06.json",
+        "reports/verification/p04-ios-appearance-2026-12-06.json"
       ],
       "spec": "docs/product/IDENTITY_GEO.md"
     },

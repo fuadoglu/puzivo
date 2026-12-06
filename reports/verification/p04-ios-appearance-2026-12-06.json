@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "revision": "b43d5dbbdc720bc1cf94727c94fe0cca5b305246",
+  "environment": "GitHub-hosted macOS 26, Xcode 26.4.1, iPhone 17 simulator, Maestro 2.12.1, external host egress blocked",
+  "checks": [
+    {
+      "id": "player-appearance-ios-release",
+      "command": "bash scripts/check-native-first-play.sh ios appearance",
+      "result": "A clean release install saved a Tipsoo move after a verified external HTTPS endpoint was blocked. The simulator system setting switched from light to dark and back to light. All three captures matched 18 of 18 background samples and the expected control-surface color. Maestro opened preview and verified both saved cells before and after relaunch in dark mode. The appearance step and job exited zero.",
+      "githubActions": {
+        "runId": 47650262787,
+        "jobId": 146084448465,
+        "jobName": "ios appearance",
+        "stepName": "Verify offline system appearance"
+      },
+      "subjects": ["P04-002", "AT-L10N-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

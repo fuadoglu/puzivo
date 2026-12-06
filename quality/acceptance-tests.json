@@ -138,7 +138,8 @@
       "criteria": "Real device task success with both hands and small screens; accidental drops no-op.",
       "status": "BLOCKED",
       "evidence": [
-        "reports/verification/p03-gestures-2026-12-06.json"
+        "reports/verification/p03-gestures-2026-12-06.json",
+        "reports/verification/p03-native-hand-labels-2026-12-06.json"
       ]
     },
     {
@@ -180,7 +181,8 @@
       "status": "NOT_VERIFIED",
       "evidence": [
         "reports/verification/p04-player-appearance-2026-12-06.json",
-        "reports/verification/p04-android-appearance-2026-12-06.json"
+        "reports/verification/p04-android-appearance-2026-12-06.json",
+        "reports/verification/p04-ios-appearance-2026-12-06.json"
       ]
     },
     {

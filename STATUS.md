@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 both native appearance and hand label matrices passed
+
+Android and iOS release jobs confirmed system light, dark and restored light offline and restored the saved puzzle. A separate release matrix passed both new visible hand labels, compact mode, catalog relaunch and local photo play. The narrower draft head passed both release jobs and reproduced the iOS development confirmation failure. The broader branch contains the launch correction verified in a targeted hosted job. P03-002 physical evidence and the P04 prerequisites remain open. Verified progress is 21 of 59 (35.6%). [Appearance matrix](https://github.com/fuadoglu/puzivo/actions/runs/47650262787) · [Hand label matrix](https://github.com/fuadoglu/puzivo/actions/runs/47651912833) · [Development diagnosis](plans/P01-004.md).
+
 ## 2026-12-06 Android appearance and hand label accessibility
 
 Android release passed the offline light, dark and restored-light changes and reopened the saved board in dark mode. The iOS appearance job is still running. The hand toggle now shows the same short destination text used by its accessible name. The built web app passed 24 axe-core scans and 29 browser smoke cases across both engines. Both native exports passed, and a separate native release run checks the label change. Physical P03 checks and the P04 prerequisites remain open. [Android appearance](reports/verification/p04-android-appearance-2026-12-06.json) · [Hand label findings](reports/verification/2026-12-06-first-play-gestures.md#matching-the-visible-and-accessible-hand-labels) · [Native label retest](https://github.com/fuadoglu/puzivo/actions/runs/47651912833).

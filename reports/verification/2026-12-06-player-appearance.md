@@ -15,3 +15,7 @@ The review at 320 pixels showed that opening the catalog inherited the starter s
 ## Android release theme transition
 
 Revision `b43d5dbbdc720bc1cf94727c94fe0cca5b305246` passed on the Android 16 Pixel 6 emulator. The OS theme was changed to light, dark and back to light while the app was offline. The three captured screens each matched 18 of 18 expected background positions. The measured control-surface fractions were 3.16%, 3.91% and 3.16%, above the 0.50% detection threshold. Maestro verified the saved board, preview and relaunch in dark mode. The iOS appearance job is independent and remains open. [Android log](https://github.com/fuadoglu/puzivo/actions/runs/47650262787/job/146084448224) · [Machine evidence](p04-android-appearance-2026-12-06.json).
+
+## iOS release theme transition
+
+The iPhone 17 simulator passed the same release sequence on `b43d5dbbdc720bc1cf94727c94fe0cca5b305246` with external egress blocked. Light, dark and restored light each matched 18 of 18 background samples. Control-surface fractions were 2.23%, 3.06% and 2.23%. Maestro verified the dark preview and both saved cells before and after relaunch. Both release appearance jobs passed. The physical display, localization and accessibility checkpoints remain part of P04-002. [iOS log](https://github.com/fuadoglu/puzivo/actions/runs/47650262787/job/146084448465) · [Machine evidence](p04-ios-appearance-2026-12-06.json).

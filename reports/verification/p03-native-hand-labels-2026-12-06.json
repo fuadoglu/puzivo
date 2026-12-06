@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "revision": "ca11df55b444594b4f7720c3832be6ce85f73079",
+  "environment": "GitHub-hosted macOS 26 with Xcode 26.4.1 and iPhone 17 simulator, Ubuntu 24.04 with Android 16 Pixel 6 emulator, Maestro 2.12.1",
+  "checks": [
+    {
+      "id": "hand-labels-ios-simulator",
+      "command": "bash scripts/check-native-first-play.sh ios",
+      "result": "With external egress blocked, Maestro tapped the visible Left hand control, found the exact Right hand destination label and applied compact layout. It verified the saved starter after relaunch. The separately installed catalog and local-photo scenarios also passed. The iOS release verification step and job exited zero.",
+      "githubActions": {
+        "runId": 47651912833,
+        "jobId": 146089674686,
+        "jobName": "ios first-play",
+        "stepName": "Verify a fresh offline first play"
+      },
+      "subjects": ["P03-002", "AT-UX-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "hand-labels-android-emulator",
+      "command": "bash scripts/check-native-first-play.sh android",
+      "result": "With airplane mode on and no active default network, Maestro tapped the visible Left hand control, found the exact Right hand destination label and applied compact layout. It verified the saved starter after relaunch. The separately installed catalog and local-photo scenarios also passed. The Android release verification step and job exited zero.",
+      "githubActions": {
+        "runId": 47651912833,
+        "jobId": 146089674942,
+        "jobName": "android first-play",
+        "stepName": "Verify a fresh offline first play"
+      },
+      "subjects": ["P03-002", "AT-UX-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}
