@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a read-only provider usage check for the 50%, 70% and 85% budget thresholds and missing alert settings.
+
 - Cancelled an in-progress web puzzle drag when a touchscreen contact joins mouse input. The board and selected piece stay in place until the next single-pointer action.
 
 - Kept photo puzzle seams and control states distinct when the browser uses forced colors or increased contrast.

@@ -12,7 +12,7 @@
     "lint:contracts": "redocly lint contracts/openapi.json",
     "format:check": "biome format",
     "typecheck": "turbo run typecheck",
-    "test": "node scripts/validate-foundation.mjs && node --test scripts/foundation.test.mjs scripts/starter-pack.test.mjs scripts/player-palette.test.mjs scripts/native-appearance.test.mjs && turbo run test",
+    "test": "node scripts/validate-foundation.mjs && node --test scripts/foundation.test.mjs scripts/starter-pack.test.mjs scripts/player-palette.test.mjs scripts/native-appearance.test.mjs scripts/provider-usage.test.mjs && turbo run test",
     "build": "turbo run build",
     "test:browser": "playwright test",
     "check:expo": "pnpm --filter @puzivo/mobile check:expo",
