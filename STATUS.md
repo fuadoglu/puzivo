@@ -2,7 +2,7 @@
 
 ## 2026-12-06 isolated Android release checks
 
-The catalog integration branch passed the starter replay, smaller-preview catalog and system photo picker on three clean Android release installations with networking off. The scoped iOS Metro retest started one development job. iOS release and the physical P03 checks remain open. [Android release proof](reports/verification/p05-p11-native-android-isolated-2026-12-06.json) · [iOS development retest](https://github.com/fuadoglu/puzivo/actions/runs/47638219226).
+The catalog integration branch passed the starter replay, smaller-preview catalog and system photo picker on three clean Android release installations with networking off. The earlier iOS release build solved the starter and reproduced the text-only replay error before reaching the catalog. The newer iOS release run includes the replay correction and runs each scenario independently. The physical P03 checks remain open. [Android release proof](reports/verification/p05-p11-native-android-isolated-2026-12-06.json) · [Earlier iOS result](reports/verification/p05-catalog-ios-replay-interruption-2026-12-06.json) · [iOS release retry](https://github.com/fuadoglu/puzivo/actions/runs/47636379573/job/146040411214).
 
 ## 2026-12-06 iOS development startup
 

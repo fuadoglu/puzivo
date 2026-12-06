@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "revision": "3e4ce60e72e4566b2e4dd91b451d146fb8c06208",
+  "environment": "GitHub-hosted macOS 26, Xcode 26.4.1, iPhone 17 simulator on iOS 26.4, Maestro 2.12.1",
+  "checks": [
+    {
+      "id": "catalog-ios-replay-interruption",
+      "command": "bash scripts/check-native-first-play.sh ios",
+      "result": "After a clean release install with external egress blocked, the simulator solved Tipsoo Lake. The older text-only replay tap opened the local photo setup as confirmed by the screenshot at the failed drag assertion. The script exited before starting the catalog scenario. This did not exercise the later replay control or the independent scenario harness.",
+      "githubActions": {
+        "runId": 47634698769,
+        "jobId": 146035030259,
+        "jobName": "ios first-play",
+        "stepName": "Verify a fresh offline first play"
+      },
+      "subjects": ["P05-002", "AT-OFF-002"],
+      "outcome": "FAIL",
+      "exitCode": 1
+    }
+  ]
+}
