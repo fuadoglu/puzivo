@@ -1,14 +1,14 @@
-import { localeDirection, resolveLocale } from "@puzivo/localization";
+import { localeDirection } from "@puzivo/localization";
 import { createRoot } from "react-dom/client";
 import { LocalPlay } from "./LocalPlay";
+import { playerText, webLocale } from "./player-text";
 import "./styles.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing application root");
 
-const locale = resolveLocale({ deviceLocales: navigator.languages });
-document.documentElement.lang = locale;
-document.documentElement.dir = localeDirection(locale);
+document.documentElement.lang = webLocale;
+document.documentElement.dir = localeDirection(webLocale);
 
 createRoot(root).render(
   <>
@@ -16,7 +16,7 @@ createRoot(root).render(
       <span className="wordmark">
         PUZIVO<span aria-hidden="true">.</span>
       </span>
-      <span className="mode">Relax</span>
+      <span className="mode">{playerText.messages.relax}</span>
     </header>
     <LocalPlay />
   </>,

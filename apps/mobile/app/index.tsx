@@ -5,7 +5,6 @@ import {
   startFirstPlay,
   swapTiles,
 } from "@puzivo/first-play";
-import { progressMessages } from "@puzivo/first-play/session";
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
@@ -21,10 +20,12 @@ import {
   useNativeGesture,
 } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { playerText } from "../player-text";
 import { firstPlaySession } from "../progress";
 import { PuzzleBoard } from "../puzzle-board";
 
 const accent = "#DAF69B";
+const { messages } = playerText;
 
 export default function Home() {
   const router = useRouter();
@@ -34,6 +35,7 @@ export default function Home() {
     firstPlaySession.subscribe,
     firstPlaySession.getSnapshot,
   );
+  const announcement = playerText.progress(phase);
   useEffect(() => {
     void firstPlaySession.load();
   }, []);
@@ -48,7 +50,7 @@ export default function Home() {
       swapTiles(current, source, target),
     );
   }, []);
-  const previewLabel = preview ? "Back to puzzle" : "Preview";
+  const previewLabel = preview ? messages.backToPuzzle : messages.preview;
   const complete = isSolved(game.board);
   const { columns, rows } = game.board.grid;
   const size = Math.floor(
@@ -67,7 +69,7 @@ export default function Home() {
             <Text style={styles.brand}>
               PUZIVO<Text style={styles.mode}>.</Text>
             </Text>
-            <Text style={styles.mode}>Relax</Text>
+            <Text style={styles.mode}>{messages.relax}</Text>
           </View>
           <View style={styles.heading}>
             <View style={styles.titleGroup}>
@@ -75,7 +77,7 @@ export default function Home() {
                 {starter.title}
               </Text>
               <Text testID="starter-instructions" style={styles.muted}>
-                Drag a piece or tap two to swap.
+                {messages.nativeSwapInstructions}
               </Text>
             </View>
             {!complete && (
@@ -122,9 +124,7 @@ export default function Home() {
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={
-                  hand === "left"
-                    ? "Use right-hand layout"
-                    : "Use left-hand layout"
+                  hand === "left" ? messages.useRightHand : messages.useLeftHand
                 }
                 style={styles.button}
                 onPress={() =>
@@ -132,7 +132,7 @@ export default function Home() {
                 }
               >
                 <Text style={styles.buttonText}>
-                  {hand === "left" ? "Left hand" : "Right hand"}
+                  {hand === "left" ? messages.leftHand : messages.rightHand}
                 </Text>
               </Pressable>
               <Pressable
@@ -142,27 +142,27 @@ export default function Home() {
                 onPress={() => setCompact((current) => !current)}
               >
                 <Text style={compact ? styles.activeText : styles.buttonText}>
-                  Compact board
+                  {messages.compactBoard}
                 </Text>
               </Pressable>
             </View>
           )}
 
-          {progressMessages[phase] && (
+          {announcement && (
             <Text
               accessibilityLiveRegion="polite"
               style={[styles.muted, styles.progress]}
             >
-              {progressMessages[phase]}
+              {announcement}
             </Text>
           )}
 
           <View style={styles.footer}>
-            <Text style={styles.muted}>{starter.credit}</Text>
+            <Text style={styles.muted}>{messages.starterCredit}</Text>
             {complete && (
               <>
                 <Text accessibilityLiveRegion="polite" style={styles.mode}>
-                  Puzzle complete
+                  {messages.puzzleComplete}
                 </Text>
                 <Pressable
                   accessibilityRole="button"
@@ -171,7 +171,7 @@ export default function Home() {
                     void firstPlaySession.change(startFirstPlay);
                   }}
                 >
-                  <Text style={styles.activeText}>Play again</Text>
+                  <Text style={styles.activeText}>{messages.playAgain}</Text>
                 </Pressable>
               </>
             )}
@@ -182,7 +182,7 @@ export default function Home() {
               style={styles.button}
               onPress={() => router.push("/local-photo")}
             >
-              <Text style={styles.buttonText}>Play your own photo</Text>
+              <Text style={styles.buttonText}>{messages.playOwnPhoto}</Text>
             </Pressable>
           </View>
         </ScrollView>

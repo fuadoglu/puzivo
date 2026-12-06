@@ -34,7 +34,15 @@ export const candidateLocales = [
 export type Locale = (typeof candidateLocales)[number];
 
 const defaultLocale = "en";
-export const shippedLocales: readonly Locale[] = [defaultLocale];
+export const shippedLocales = [
+  defaultLocale,
+] as const satisfies readonly Locale[];
+
+export {
+  createPlayerText,
+  PhotoInputError,
+  type PlayerCatalog,
+} from "./player.js";
 
 type LocalePreferences = {
   manualLocale?: string | null;

@@ -44,7 +44,7 @@ fi
 
 case "$platform" in
   ios)
-    pnpm --filter @puzivo/first-play... build
+    pnpm --filter '@puzivo/mobile^...' build
     pnpm --filter @puzivo/mobile exec expo prebuild --platform ios
     xcodebuild -workspace apps/mobile/ios/PUZIVO.xcworkspace -scheme PUZIVO \
       -configuration Release -sdk iphonesimulator -destination "id=$device" \

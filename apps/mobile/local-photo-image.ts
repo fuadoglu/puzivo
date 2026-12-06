@@ -3,6 +3,7 @@ import {
   maxPhotoBytes,
   type PhotoDimensions,
 } from "@puzivo/first-play/local-photo";
+import { PhotoInputError } from "@puzivo/localization";
 import { File, Paths } from "expo-file-system";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
@@ -60,14 +61,12 @@ export async function chooseLocalImage(): Promise<LocalImage | null> {
   if (!photo) return null;
   try {
     if (!isAppCacheCopy(photo.uri) || !canDecodePhoto(photo))
-      throw new Error(
-        "Choose a photo stored on this device, up to 24 megapixels.",
-      );
+      throw new PhotoInputError("nativePhotoDimensionLimit");
     const file = new File(photo.uri);
     if (!file.exists || file.size <= 0 || file.size > maxPhotoBytes)
-      throw new Error("Choose a photo no larger than 10 MB.");
+      throw new PhotoInputError("nativePhotoSizeLimit");
     if (photo.mimeType && !supportedPhotos.has(photo.mimeType))
-      throw new Error("Choose a JPEG, PNG, HEIF or WebP photo.");
+      throw new PhotoInputError("nativePhotoFormatLimit");
     return { uri: photo.uri, width: photo.width, height: photo.height };
   } catch (error) {
     removePhotoCopy(photo.uri);

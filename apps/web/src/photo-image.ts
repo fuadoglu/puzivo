@@ -3,6 +3,7 @@ import {
   maxPhotoBytes,
   type PhotoDimensions,
 } from "@puzivo/first-play/local-photo";
+import { PhotoInputError } from "@puzivo/localization";
 
 const jpegFrameMarkers = new Set([
   0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf,
@@ -50,22 +51,20 @@ function imageHeader(bytes: DataView) {
 
 export async function openPhoto(file: File) {
   if (!file.size || file.size > maxPhotoBytes)
-    throw new Error("Choose a JPEG or PNG photo no larger than 10 MB.");
+    throw new PhotoInputError("webPhotoSizeLimit");
   const data = await file.arrayBuffer();
   const header = imageHeader(new DataView(data));
   if (!header?.dimensions || !canDecodePhoto(header.dimensions))
-    throw new Error("Choose a valid JPEG or PNG photo up to 24 megapixels.");
-  let image: ImageBitmap;
-  try {
-    image = await createImageBitmap(new Blob([data], { type: header.type }), {
+    throw new PhotoInputError("webPhotoFormatLimit");
+  const image = await createImageBitmap(
+    new Blob([data], { type: header.type }),
+    {
       imageOrientation: "from-image",
-    });
-  } catch {
-    throw new Error("This photo could not be opened.");
-  }
+    },
+  );
   if (!canDecodePhoto(image)) {
     image.close();
-    throw new Error("The photo is too large to open.");
+    throw new PhotoInputError("webPhotoTooLarge");
   }
   return image;
 }

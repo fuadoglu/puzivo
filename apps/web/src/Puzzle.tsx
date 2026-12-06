@@ -7,10 +7,7 @@ import {
   startFirstPlay,
   swapTiles,
 } from "@puzivo/first-play";
-import {
-  type createPuzzleSession,
-  progressMessages,
-} from "@puzivo/first-play/session";
+import type { createPuzzleSession } from "@puzivo/first-play/session";
 import {
   type CSSProperties,
   type PointerEvent,
@@ -20,7 +17,10 @@ import {
   useSyncExternalStore,
 } from "react";
 import photo from "../../../assets/starter/tipsoo-lake.jpg";
+import { playerText } from "./player-text";
 import { firstPlaySession } from "./progress";
+
+const { messages } = playerText;
 
 type PointerDrag = {
   id: number;
@@ -66,7 +66,7 @@ type PuzzleProps = {
 export function Puzzle({
   session = firstPlaySession,
   title = starter.title,
-  description = starter.description,
+  description = messages.starterDescription,
   photoUrl = photo,
   restart = startFirstPlay,
   onChoosePhoto,
@@ -76,6 +76,7 @@ export function Puzzle({
     session.subscribe,
     session.getSnapshot,
   );
+  const announcement = playerText.progress(phase);
   const blocked = phase === "loading" || phase === "saving";
   const [preview, setPreview] = useState(false);
   const [hand, setHand] = useState<"left" | "right">("right");
@@ -178,7 +179,7 @@ export function Puzzle({
         <section className="game-heading" aria-labelledby="puzzle-title">
           <div>
             <h1 id="puzzle-title">{title}</h1>
-            <p id="puzzle-instructions">Tap two pieces or drag one to swap.</p>
+            <p id="puzzle-instructions">{messages.swapInstructions}</p>
           </div>
           {!complete && (
             <button
@@ -187,14 +188,14 @@ export function Puzzle({
               aria-pressed={preview}
               onClick={togglePreview}
             >
-              {preview ? "Back to puzzle" : "Preview"}
+              {preview ? messages.backToPuzzle : messages.preview}
             </button>
           )}
         </section>
 
         <section
           ref={board}
-          aria-label="Photo puzzle"
+          aria-label={messages.photoPuzzle}
           aria-describedby="puzzle-instructions"
           className="board"
           style={{ "--columns": columns, "--rows": rows } as CSSProperties}
@@ -215,7 +216,11 @@ export function Puzzle({
                 key={tile.cell}
                 type="button"
                 className="piece"
-                aria-label={tile.label}
+                aria-label={playerText.tileLocation(
+                  tile.piece + 1,
+                  Math.floor(tile.cell / columns) + 1,
+                  (tile.cell % columns) + 1,
+                )}
                 aria-pressed={game.selected === tile.cell}
                 aria-disabled={blocked}
                 data-cell={tile.cell}
@@ -254,15 +259,13 @@ export function Puzzle({
               className="button"
               type="button"
               aria-label={
-                hand === "left"
-                  ? "Use right-hand layout"
-                  : "Use left-hand layout"
+                hand === "left" ? messages.useRightHand : messages.useLeftHand
               }
               onClick={() =>
                 setHand((current) => (current === "left" ? "right" : "left"))
               }
             >
-              {hand === "left" ? "Left hand" : "Right hand"}
+              {hand === "left" ? messages.leftHand : messages.rightHand}
             </button>
             <button
               className="button"
@@ -270,21 +273,21 @@ export function Puzzle({
               aria-pressed={compact}
               onClick={() => setCompact((current) => !current)}
             >
-              Compact board
+              {messages.compactBoard}
             </button>
           </div>
         )}
 
-        {progressMessages[phase] && (
+        {announcement && (
           <p className="progress-message" role="status">
-            {progressMessages[phase]}
+            {announcement}
           </p>
         )}
 
         <div className="game-footer">
-          {!onExit && <p>{starter.credit}</p>}
+          {!onExit && <p>{messages.starterCredit}</p>}
           <div role="status" className="outcome">
-            {complete && "Puzzle complete"}
+            {complete && messages.puzzleComplete}
           </div>
           {complete && (
             <button
@@ -298,7 +301,7 @@ export function Puzzle({
                 );
               }}
             >
-              Play again
+              {messages.playAgain}
             </button>
           )}
         </div>
@@ -310,7 +313,7 @@ export function Puzzle({
             type="button"
             onClick={onChoosePhoto ?? onExit}
           >
-            {onChoosePhoto ? "Play your own photo" : "Back to Tipsoo Lake"}
+            {onChoosePhoto ? messages.playOwnPhoto : messages.backToStarter}
           </button>
         </div>
       )}

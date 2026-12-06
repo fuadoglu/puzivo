@@ -54,6 +54,9 @@ importers:
       '@puzivo/first-play':
         specifier: workspace:*
         version: link:../../packages/first-play
+      '@puzivo/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
       '@shopify/react-native-skia':
         specifier: 2.14.0
         version: 2.14.0(1c83dfe680064f1571eeeeeba7fb4fd2)

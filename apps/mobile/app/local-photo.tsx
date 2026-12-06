@@ -28,7 +28,10 @@ import {
   type LocalImage,
   removePhotoCopy,
 } from "../local-photo-image";
+import { playerText } from "../player-text";
 import { PuzzleBoard } from "../puzzle-board";
+
+const { messages } = playerText;
 
 type Round = Readonly<{
   path: string;
@@ -138,11 +141,7 @@ export default function LocalPhoto() {
       setImage(next);
     } catch (problem) {
       if (ticket === action.current)
-        setError(
-          problem instanceof Error
-            ? problem.message
-            : "The photo could not be opened.",
-        );
+        setError(playerText.photoOpenError(problem));
     } finally {
       if (ticket === action.current) setBusy(false);
     }
@@ -164,8 +163,7 @@ export default function LocalPhoto() {
       setRound({ path, seed, game: startLocalPhoto(grid, seed) });
       setImage(null);
     } catch {
-      if (ticket === action.current)
-        setError("The photo could not be prepared for play.");
+      if (ticket === action.current) setError(messages.photoPreparationFailed);
     } finally {
       if (ticket === action.current) setBusy(false);
     }
@@ -181,17 +179,17 @@ export default function LocalPhoto() {
       <GestureDetector gesture={scroll}>
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.controls}>
-            <Choice label="Back to Tipsoo Lake" onPress={exit} />
+            <Choice label={messages.backToStarter} onPress={exit} />
           </View>
           <Text style={styles.title} accessibilityRole="header">
-            {round ? "My photo" : "Play a local photo"}
+            {round ? messages.myPhoto : messages.playLocalPhoto}
           </Text>
           {round ? (
             <>
               {!complete && (
                 <View style={styles.controls}>
                   <Choice
-                    label={preview ? "Back to puzzle" : "Preview"}
+                    label={preview ? messages.backToPuzzle : messages.preview}
                     selected={preview}
                     onPress={() => setPreview((shown) => !shown)}
                   />
@@ -204,7 +202,7 @@ export default function LocalPhoto() {
                   frozen={complete || preview}
                   blocked={false}
                   source={{ uri: round.path }}
-                  description="Your local photo"
+                  description={messages.localPhotoDescription}
                   scroll={scroll}
                   onSelect={select}
                   onSwap={swap}
@@ -213,10 +211,10 @@ export default function LocalPhoto() {
               {complete && (
                 <View style={styles.controls}>
                   <Text accessibilityLiveRegion="polite" style={styles.outcome}>
-                    Puzzle complete
+                    {messages.puzzleComplete}
                   </Text>
                   <Choice
-                    label="Play again"
+                    label={messages.playAgain}
                     onPress={() => {
                       setRound({
                         ...round,
@@ -229,10 +227,10 @@ export default function LocalPhoto() {
             </>
           ) : (
             <>
-              <Text style={styles.muted}>Your photo stays on this device.</Text>
+              <Text style={styles.muted}>{messages.localPhotoNotice}</Text>
               <View style={styles.controls}>
                 <Choice
-                  label="Choose a photo"
+                  label={messages.chooseNativePhoto}
                   disabled={busy}
                   onPress={() => {
                     void choose();
@@ -241,24 +239,24 @@ export default function LocalPhoto() {
               </View>
               {image && (
                 <>
-                  <Text style={styles.label}>Difficulty</Text>
+                  <Text style={styles.label}>{messages.difficulty}</Text>
                   <View style={styles.controls}>
-                    {localPhotoGrids.map((choice) => (
-                      <Choice
-                        key={choice}
-                        label={choice.replace("x", " × ")}
-                        selected={grid === choice}
-                        disabled={
-                          busy ||
-                          width - 32 < 48 * localPhotoGridSize(choice).columns
-                        }
-                        onPress={() => setGrid(choice)}
-                      />
-                    ))}
+                    {localPhotoGrids.map((choice) => {
+                      const { columns, rows } = localPhotoGridSize(choice);
+                      return (
+                        <Choice
+                          key={choice}
+                          label={playerText.gridSize(columns, rows)}
+                          selected={grid === choice}
+                          disabled={busy || width - 32 < 48 * columns}
+                          onPress={() => setGrid(choice)}
+                        />
+                      );
+                    })}
                   </View>
                   {crop ? (
                     <>
-                      <Text style={styles.label}>Crop position</Text>
+                      <Text style={styles.label}>{messages.cropPosition}</Text>
                       <View style={styles.controls}>
                         {[0, 50, 100].map((anchor, index) => (
                           <Choice
@@ -266,9 +264,16 @@ export default function LocalPhoto() {
                             label={
                               (image.width - crop.width >
                               image.height - crop.height
-                                ? ["Left", "Center", "Right"]
-                                : ["Top", "Center", "Bottom"])[index] ??
-                              "Center"
+                                ? [
+                                    messages.cropLeft,
+                                    messages.cropCenter,
+                                    messages.cropRight,
+                                  ]
+                                : [
+                                    messages.cropTop,
+                                    messages.cropCenter,
+                                    messages.cropBottom,
+                                  ])[index] ?? messages.cropCenter
                             }
                             selected={position === anchor}
                             disabled={busy}
@@ -287,7 +292,7 @@ export default function LocalPhoto() {
                       >
                         <Image
                           source={{ uri: image.uri }}
-                          accessibilityLabel="Cropped photo preview"
+                          accessibilityLabel={messages.cropPreview}
                           accessible
                           resizeMode="stretch"
                           style={{
@@ -301,7 +306,7 @@ export default function LocalPhoto() {
                       </View>
                       <View style={styles.controls}>
                         <Choice
-                          label="Play photo"
+                          label={messages.playPhoto}
                           disabled={busy || size < 48}
                           onPress={() => {
                             void start();
@@ -310,15 +315,13 @@ export default function LocalPhoto() {
                       </View>
                     </>
                   ) : (
-                    <Text style={styles.muted}>
-                      Choose a larger photo or an easier puzzle.
-                    </Text>
+                    <Text style={styles.muted}>{messages.photoTooSmall}</Text>
                   )}
                 </>
               )}
               {busy && (
                 <Text accessibilityLiveRegion="polite" style={styles.muted}>
-                  Preparing photo…
+                  {messages.preparingPhoto}
                 </Text>
               )}
               {error && (

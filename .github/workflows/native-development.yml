@@ -9,6 +9,7 @@ on:
       - 'assets/starter/**'
       - 'packages/game-engine/**'
       - 'packages/first-play/**'
+      - 'packages/localization/**'
       - 'pnpm-lock.yaml'
       - 'scripts/check-native-*.sh'
       - 'scripts/bootstrap-foojay.sh'
@@ -108,7 +109,7 @@ jobs:
         run: |
           df -h "$RUNNER_TEMP"
           free -h
-          pnpm --filter @puzivo/first-play... build
+          pnpm --filter '@puzivo/mobile^...' build
           pnpm --filter @puzivo/mobile exec expo prebuild --platform android --no-install
           if [[ "$NATIVE_CHECK" == development ]]; then
             variant=Debug

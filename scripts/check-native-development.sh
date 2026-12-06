@@ -49,7 +49,7 @@ NODE
 node --version
 pnpm --version
 maestro --version
-pnpm --filter @puzivo/first-play... build
+pnpm --filter '@puzivo/mobile^...' build
 pnpm --filter @puzivo/mobile typecheck
 if [[ "$platform" == ios ]]; then
   # Compile before starting Metro to keep the simulator's first request away

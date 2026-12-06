@@ -1,13 +1,17 @@
 import {
   localPhotoGrids,
   type LocalPhotoGrid,
+  localPhotoGridSize,
   photoCrop,
   startLocalPhoto,
 } from "@puzivo/first-play/local-photo";
 import { createPuzzleSession } from "@puzivo/first-play/session";
 import { useEffect, useRef, useState } from "react";
 import { drawPhotoCrop, openPhoto } from "./photo-image";
+import { playerText } from "./player-text";
 import { Puzzle } from "./Puzzle";
+
+const { messages } = playerText;
 
 type Round = Readonly<{
   photo: string;
@@ -45,7 +49,7 @@ function PhotoSetup({
       try {
         drawPhotoCrop(preview.current, image, next, 360);
       } catch {
-        setMessage("Photo preview is unavailable on this browser.");
+        setMessage(messages.photoPreviewUnavailable);
       }
     }
   }, [grid, image, position]);
@@ -64,11 +68,7 @@ function PhotoSetup({
       setImage(decoded);
     } catch (error) {
       if (ticket === action.current)
-        setMessage(
-          error instanceof Error
-            ? error.message
-            : "This photo could not be opened.",
-        );
+        setMessage(playerText.photoOpenError(error));
     } finally {
       if (ticket === action.current) setBusy(false);
     }
@@ -93,7 +93,7 @@ function PhotoSetup({
       onStart({ photo, restart, session: createPuzzleSession(restart()) });
     } catch {
       if (ticket === action.current)
-        setMessage("The photo could not be prepared for play.");
+        setMessage(messages.photoPreparationFailed);
     } finally {
       if (ticket === action.current) setBusy(false);
     }
@@ -102,11 +102,11 @@ function PhotoSetup({
   return (
     <main className="game photo-setup">
       <button type="button" className="button" onClick={onBack}>
-        Back to Tipsoo Lake
+        {messages.backToStarter}
       </button>
-      <h1>Play a local photo</h1>
-      <p>Your photo stays on this device.</p>
-      <label htmlFor="local-photo-file">Choose a JPEG or PNG photo</label>
+      <h1>{messages.playLocalPhoto}</h1>
+      <p>{messages.localPhotoNotice}</p>
+      <label htmlFor="local-photo-file">{messages.chooseWebPhoto}</label>
       <input
         id="local-photo-file"
         type="file"
@@ -120,7 +120,7 @@ function PhotoSetup({
       />
       {image && (
         <>
-          <label htmlFor="local-photo-grid">Difficulty</label>
+          <label htmlFor="local-photo-grid">{messages.difficulty}</label>
           <select
             id="local-photo-grid"
             value={grid}
@@ -132,15 +132,18 @@ function PhotoSetup({
               if (choice) setGrid(choice);
             }}
           >
-            {localPhotoGrids.map((item) => (
-              <option key={item} value={item}>
-                {item.replace("x", " × ")} pieces
-              </option>
-            ))}
+            {localPhotoGrids.map((item) => {
+              const { columns, rows } = localPhotoGridSize(item);
+              return (
+                <option key={item} value={item}>
+                  {playerText.gridSize(columns, rows, true)}
+                </option>
+              );
+            })}
           </select>
           {crop ? (
             <>
-              <label htmlFor="local-photo-crop">Crop position</label>
+              <label htmlFor="local-photo-crop">{messages.cropPosition}</label>
               <input
                 id="local-photo-crop"
                 type="range"
@@ -156,7 +159,7 @@ function PhotoSetup({
                 ref={preview}
                 className="photo-preview"
                 role="img"
-                aria-label="Cropped photo preview"
+                aria-label={messages.cropPreview}
               />
               <button
                 type="button"
@@ -164,15 +167,15 @@ function PhotoSetup({
                 disabled={busy}
                 onClick={() => void start()}
               >
-                Play photo
+                {messages.playPhoto}
               </button>
             </>
           ) : (
-            <p role="status">Choose a larger photo or an easier puzzle.</p>
+            <p role="status">{messages.photoTooSmall}</p>
           )}
         </>
       )}
-      {busy && <p role="status">Preparing photo…</p>}
+      {busy && <p role="status">{messages.preparingPhoto}</p>}
       {message && <p role="alert">{message}</p>}
     </main>
   );
@@ -197,8 +200,8 @@ export function LocalPlay() {
     return (
       <Puzzle
         key={round.photo}
-        title="My photo"
-        description="Your local photo"
+        title={messages.myPhoto}
+        description={messages.localPhotoDescription}
         photoUrl={round.photo}
         session={round.session}
         restart={round.restart}

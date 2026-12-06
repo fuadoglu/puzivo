@@ -1,9 +1,4 @@
-import {
-  boardCellAt,
-  describeTiles,
-  type FirstPlay,
-  starter,
-} from "@puzivo/first-play";
+import { boardCellAt, describeTiles, type FirstPlay } from "@puzivo/first-play";
 import {
   Image,
   type ImageSourcePropType,
@@ -23,6 +18,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import photo from "../../assets/starter/tipsoo-lake.jpg";
+import { playerText } from "./player-text";
 
 type Tile = ReturnType<typeof describeTiles>[number];
 type Drag = {
@@ -93,7 +89,11 @@ function Piece({
         onPress={() => onSelect(tile.cell)}
         disabled={blocked}
         accessibilityRole="button"
-        accessibilityLabel={tile.label}
+        accessibilityLabel={playerText.tileLocation(
+          tile.piece + 1,
+          Math.floor(tile.cell / columns) + 1,
+          (tile.cell % columns) + 1,
+        )}
         accessibilityState={{ selected, disabled: blocked }}
         style={styles.touch}
       >
@@ -129,7 +129,7 @@ export function PuzzleBoard({
   frozen,
   blocked,
   source = photo,
-  description = starter.description,
+  description = playerText.messages.starterDescription,
   scroll,
   onSelect,
   onSwap,
