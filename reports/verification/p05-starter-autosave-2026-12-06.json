@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "revision": "345a00aa4049267695889ce265c1d89d6058090d",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, Node SQLite, Expo SDK 58 and Playwright Chromium",
+  "checks": [
+    {
+      "id": "autosave-sqlite-crash",
+      "command": "pnpm --filter @puzivo/first-play test",
+      "result": "SIGKILL interrupted the real SQLite transaction running the production statement. The previous revision survived and the retried move committed exactly once. Stale writes and failed-write selection were also tested.",
+      "subjects": [
+        "P05-001",
+        "AT-OFF-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "autosave-chromium-crash",
+      "command": "pnpm test:browser",
+      "result": "Seven cases passed. CDP crashed the actual Chromium renderer after its IndexedDB write request and before transaction completion. Reopening recovered the last committed board and retry committed once.",
+      "subjects": [
+        "P05-001",
+        "AT-OFF-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "autosave-native-relaunch",
+      "command": "GitHub native first-play fixture with SQLite-enabled Android and iOS builds",
+      "result": "The Expo exports passed. A full native simulator and emulator launch and relaunch with the new SQLite module remain pending.",
+      "subjects": [
+        "P05-001",
+        "AT-OFF-001"
+      ],
+      "outcome": "NOT_VERIFIED",
+      "exitCode": null
+    }
+  ]
+}

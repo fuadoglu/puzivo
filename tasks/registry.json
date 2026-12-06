@@ -385,8 +385,10 @@
       "acceptanceTests": [
         "AT-OFF-001"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "reports/verification/p05-starter-autosave-2026-12-06.json"
+      ],
       "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
     },
     {
