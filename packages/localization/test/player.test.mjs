@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { arabic } from "../dist/drafts/ar.js";
 import { azerbaijani } from "../dist/drafts/az.js";
+import { german } from "../dist/drafts/de.js";
+import { spanish } from "../dist/drafts/es.js";
+import { french } from "../dist/drafts/fr.js";
+import { russian } from "../dist/drafts/ru.js";
 import { turkish } from "../dist/drafts/tr.js";
 import { simplifiedChinese } from "../dist/drafts/zh-Hans.js";
 import { traditionalChinese } from "../dist/drafts/zh-Hant.js";
@@ -17,6 +21,10 @@ const english = createPlayerText("en");
 const drafts = {
   ar: arabic,
   az: azerbaijani,
+  de: german,
+  es: spanish,
+  fr: french,
+  ru: russian,
   tr: turkish,
   "zh-Hans": simplifiedChinese,
   "zh-Hant": traditionalChinese,
