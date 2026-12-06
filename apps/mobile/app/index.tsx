@@ -64,7 +64,7 @@ export default function Home() {
   return (
     <SafeAreaView style={styles.screen}>
       <GestureDetector gesture={scroll}>
-        <ScrollView contentContainerStyle={styles.page}>
+        <ScrollView style={styles.scroll} contentContainerStyle={styles.page}>
           <View style={styles.bar}>
             <Text style={styles.brand}>
               PUZIVO<Text style={styles.mode}>.</Text>
@@ -176,24 +176,34 @@ export default function Home() {
               </>
             )}
           </View>
-          <View style={styles.footer}>
-            <Pressable
-              accessibilityRole="button"
-              style={styles.button}
-              onPress={() => router.push("/local-photo")}
-            >
-              <Text style={styles.buttonText}>{messages.playOwnPhoto}</Text>
-            </Pressable>
-          </View>
           <LanguagePicker />
         </ScrollView>
       </GestureDetector>
+      <View style={styles.photoAction}>
+        <Pressable
+          testID="starter-local-photo"
+          accessibilityRole="button"
+          style={styles.button}
+          onPress={() => router.push("/local-photo")}
+        >
+          <Text style={styles.buttonText}>{messages.playOwnPhoto}</Text>
+        </Pressable>
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: "#101113" },
+  scroll: { flex: 1 },
+  photoAction: {
+    alignSelf: "center",
+    alignItems: "flex-start",
+    width: "100%",
+    maxWidth: 464,
+    paddingHorizontal: 16,
+    paddingBottom: 8,
+  },
   page: {
     alignSelf: "center",
     width: "100%",

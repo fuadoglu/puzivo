@@ -134,6 +134,29 @@ for (let offset = 0; offset < image.length; offset += 3) {
 }
 await sharp(image, { raw: { width, height, channels: 3 } }).png().toFile(process.argv[2]);
 NODE
+
+if [[ "$platform" == android ]]; then
+  # Put the synthetic image in the disposable emulator's public photo library.
+  # The production app still receives access through the OS picker.
+  collection=content://media/external_primary/images/media
+  echo 'Inserting the synthetic Android gallery fixture.'
+  adb -s "$device" shell content insert --uri "$collection" \
+    --bind '_display_name:s:puzivo-ci-photo.png' --bind 'mime_type:s:image/png' \
+    --bind 'relative_path:s:Pictures/PUZIVO/'
+  row=$(adb -s "$device" shell \
+    "content query --uri '$collection' --projection _id --where \"_display_name = 'puzivo-ci-photo.png'\"" \
+    | tr -d '\r')
+  if ! [[ "$row" =~ ^Row:\ 0\ _id=([1-9][0-9]*)$ ]]; then
+    printf 'Expected one published fixture row. MediaStore returned: %s\n' "$row" >&2
+    exit 1
+  fi
+  image_uri="$collection/${BASH_REMATCH[1]}"
+  echo 'Writing and comparing the Android gallery fixture bytes.'
+  adb -s "$device" shell -T content write --uri "$image_uri" < "$seed_photo"
+  cmp "$seed_photo" <(adb -s "$device" exec-out content read --uri "$image_uri")
+  echo 'Verified the published Android gallery fixture bytes.'
+fi
+
 (
   cd "$photo_flow_dir"
   maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro-photo" local-photo.yaml
