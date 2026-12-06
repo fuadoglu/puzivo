@@ -194,12 +194,11 @@ jobs:
         with:
           name: ${{ matrix.platform }}-local-photo-ui
           path: |
-            ${{ runner.temp }}/puzivo-maestro-first-play/**/*.png
-            ${{ runner.temp }}/puzivo-maestro-first-play/**/commands-*.json
-            ${{ runner.temp }}/puzivo-maestro-photo/**/*.png
-            ${{ runner.temp }}/puzivo-maestro-photo/**/commands-*.json
-            ${{ runner.temp }}/puzivo-maestro-pack/**/*.png
-            ${{ runner.temp }}/puzivo-maestro-pack/**/commands-*.json
+            ${{ runner.temp }}/puzivo-maestro-*/**/*.png
+            ${{ runner.temp }}/puzivo-maestro-*/**/commands*.json
+            ${{ runner.temp }}/puzivo-maestro-*/**/manifest.json
+            ${{ runner.temp }}/puzivo-maestro-*/**/console.log
+            ${{ runner.temp }}/puzivo-maestro-*/**/maestro.log
           retention-days: 3
           if-no-files-found: ignore
       - name: Save failed native appearance artifacts

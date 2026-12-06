@@ -71,9 +71,12 @@ run_suite() {
   local suite="$1"
   local flow_dir="$2"
   local flow="$3"
+  local output="$scratch/puzivo-maestro-$suite"
+  mkdir -p "$output"
   if (
     cd "$flow_dir" &&
-      maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro-$suite" "$flow"
+      maestro --device "$device" test --test-output-dir "$output" \
+        --debug-output "$output" "$flow" 2>&1 | tee "$output/console.log"
   ); then
     printf 'Native suite %s passed.\n' "$suite"
   else
