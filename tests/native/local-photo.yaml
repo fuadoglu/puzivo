@@ -1,7 +1,7 @@
 appId: me.puzivo.app
 ---
 - addMedia:
-    - ${SEED_PHOTO}
+    - ./puzivo-ci-photo.png
 - scrollUntilVisible:
     element: Play your own photo
     direction: DOWN

@@ -2,7 +2,7 @@
 
 ## 2026-12-06 native reruns and localization
 
-Twenty of 59 tasks are verified (33.9%). The [50% execution plan](plans/MILESTONE-50.md) tracks the route to 30. Native photo acceptance is running again after corrections to the iOS development launch prompt and Android build dependency retrieval. The shared locale matcher and English web startup passed local checks. WebKit also passed a fix for cancelling a drag when focus leaves the board. P04-001 still needs persistence, native and catalog coverage. P03-002 still needs the physical iPhone and Android trials. [Native reruns](https://github.com/fuadoglu/puzivo/actions/runs/47618558378) · [Portable verification](reports/verification/2026-12-06-locale-resolution.md).
+Twenty of 59 tasks are verified (33.9%). The [50% execution plan](plans/MILESTONE-50.md) tracks the route to 30. The refreshed iOS release app passed the clean offline starter solve and restored the saved board on relaunch. Maestro then failed to locate the gallery fixture before opening the picker. The photo flow now uses a workspace-relative image file and still requires both native picker results. The shared locale matcher and English web startup passed local checks. WebKit also passed a fix for cancelling a drag when focus leaves the board. P04-001 still needs persistence, native and catalog coverage. P03-002 still needs the physical iPhone and Android trials. [iOS release result](https://github.com/fuadoglu/puzivo/actions/runs/47611879481/job/145963175354) · [Portable verification](reports/verification/2026-12-06-locale-resolution.md).
 
 ## 2026-12-06 local photo checkpoint
 

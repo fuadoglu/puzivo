@@ -10,6 +10,7 @@ anchor=com.apple/puzivo-first-play
 pf_token=
 pf_rule_file=
 pf_anchor_installed=false
+photo_flow_dir=
 
 test "${GITHUB_ACTIONS:-}" = true
 test ! -e apps/mobile/app/native-module-smoke.tsx
@@ -25,6 +26,10 @@ cleanup() {
   fi
   if [[ -n "$pf_rule_file" ]]; then
     rm -f "$pf_rule_file"
+  fi
+  if [[ -n "$photo_flow_dir" ]]; then
+    rm -f "$photo_flow_dir/local-photo.yaml" "$photo_flow_dir/puzivo-ci-photo.png"
+    rmdir "$photo_flow_dir" || code=1
   fi
   exit "$code"
 }
@@ -109,8 +114,10 @@ case "$platform" in
   *) exit 2 ;;
 esac
 
-maestro --device "$device" test tests/native/first-play.yaml
-seed_photo="$scratch/puzivo-local-photo.png"
+maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro-first-play" tests/native/first-play.yaml
+photo_flow_dir=$(mktemp -d "$scratch/puzivo-photo-flow.XXXXXX")
+cp tests/native/local-photo.yaml "$photo_flow_dir/"
+seed_photo="$photo_flow_dir/puzivo-ci-photo.png"
 node --input-type=module - "$seed_photo" <<'NODE'
 import { createRequire } from "node:module";
 const requireMedia = createRequire(new URL("./packages/media-pipeline/package.json", import.meta.url));
@@ -127,5 +134,7 @@ for (let offset = 0; offset < image.length; offset += 3) {
 }
 await sharp(image, { raw: { width, height, channels: 3 } }).png().toFile(process.argv[2]);
 NODE
-maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro-photo" \
-  -e SEED_PHOTO="$seed_photo" tests/native/local-photo.yaml
+(
+  cd "$photo_flow_dir"
+  maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro-photo" local-photo.yaml
+)
