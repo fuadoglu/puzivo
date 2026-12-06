@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "revision": "15d262d843f06c18711972e40e52181c2ccb38a9",
+  "environment": "GitHub-hosted macOS 26, Xcode 26.4.1, iPhone 17 simulator on iOS 26.4, Maestro 2.12.1, external host egress blocked",
+  "checks": [
+    {
+      "id": "local-photo-ios-offline",
+      "command": "bash scripts/check-native-first-play.sh ios",
+      "result": "The release app was installed cleanly after a verified external HTTPS probe was blocked. Maestro solved, replayed and reopened Tipsoo Lake with the saved board. It added a synthetic photo, selected it in the real iOS system picker, adjusted the crop, completed the private local photo puzzle and verified both saved starter cells after returning. The verification step and the iOS release job exited zero.",
+      "githubActions": {
+        "runId": 47635792121,
+        "jobId": 146038533119,
+        "jobName": "ios first-play",
+        "stepName": "Verify a fresh offline first play"
+      },
+      "subjects": ["P11-001", "AT-PRIVATE-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

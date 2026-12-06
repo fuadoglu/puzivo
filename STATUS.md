@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 local photo verified on iOS
+
+**Twenty-one of 59 tasks are verified (35.6%).** P11-001 passed browser privacy and both native release checks. On iPhone 17 Simulator, a clean offline installation solved and replayed Tipsoo Lake. The real system gallery then supplied a synthetic photo that was cropped and solved offline, and returning restored the saved starter. The separate iOS catalog release and small physical handset trials remain open. [iOS release evidence](reports/verification/p11-local-photo-ios-2026-12-06.json) · [50% execution plan](plans/MILESTONE-50.md).
+
 ## 2026-12-06 isolated Android release checks
 
 The catalog integration branch passed the starter replay, smaller-preview catalog and system photo picker on three clean Android release installations with networking off. The earlier iOS release build solved the starter and reproduced the text-only replay error before reaching the catalog. The newer iOS release run includes the replay correction and runs each scenario independently. The physical P03 checks remain open. [Android release proof](reports/verification/p05-p11-native-android-isolated-2026-12-06.json) · [Earlier iOS result](reports/verification/p05-catalog-ios-replay-interruption-2026-12-06.json) · [iOS release retry](https://github.com/fuadoglu/puzivo/actions/runs/47636379573/job/146040411214).
