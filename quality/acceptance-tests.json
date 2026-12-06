@@ -203,7 +203,16 @@
       "requirement": "PUZ-OFF-002",
       "criteria": "Airplane mode play and resume; storage eviction does not lose current game.",
       "status": "NOT_VERIFIED",
-      "evidence": []
+      "evidence": [
+        "reports/verification/p05-offline-starter-pack-2026-12-06.json"
+      ],
+      "requiredChecks": [
+        "catalog-asset-integrity",
+        "catalog-web-offline",
+        "catalog-web-cache-recovery",
+        "catalog-native-android-offline",
+        "catalog-native-ios-offline"
+      ]
     },
     {
       "id": "AT-OFF-003",

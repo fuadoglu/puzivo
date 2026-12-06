@@ -415,8 +415,10 @@
       "acceptanceTests": [
         "AT-OFF-002"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "reports/verification/p05-offline-starter-pack-2026-12-06.json"
+      ],
       "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
     },
     {

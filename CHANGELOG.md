@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the owner-approved 23-photo starter pack to Relax on web and mobile. Each curated puzzle saves separately and reopens on the same board.
+
 - Bounded the web starter cache per release. A partial or mixed update preserves the active release and saved board. A later online visit can restore an evicted starter cache.
 
 - Added local language preference persistence, device-language fallback, and a selector for reviewed catalogs. English remains the only released catalog.

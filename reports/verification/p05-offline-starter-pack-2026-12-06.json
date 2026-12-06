@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "revision": "880644917cb8b21ae0b19f12d27b11b8a9cb8029",
+  "environment": "macOS 27.2.1, Node 24.22.2, pnpm 11.27.0, Playwright 1.65.2, Expo 58.1.1, Vite 8.4.1",
+  "checks": [
+    {
+      "id": "catalog-asset-integrity",
+      "command": "node --test scripts/starter-pack.test.mjs; pnpm --filter @puzivo/web build; pnpm --filter @puzivo/mobile build; compare all emitted image SHA-256 digests with assets/starter/pack.json",
+      "result": "The source integrity test passed. All 23 approved image digests matched the Vite service worker manifest and the Android and iOS Expo output assets.",
+      "subjects": ["P05-002", "AT-OFF-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "catalog-web-offline",
+      "command": "pnpm test:browser; pnpm test:browser --browser=webkit tests/smoke/first-play.test.ts tests/smoke/offline-update.test.ts tests/smoke/local-photo.test.ts --grep-invert 'interrupted IndexedDB write'",
+      "result": "Chromium passed 14 tests and WebKit passed 10. In both engines the test took the installed site offline, opened the catalog and decoded the photograph, made a move, reloaded the same slot and returned to the saved Tipsoo board.",
+      "subjects": ["P05-002", "AT-OFF-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "catalog-web-cache-recovery",
+      "command": "pnpm test:browser tests/smoke/offline-update.test.ts (Chromium and WebKit)",
+      "result": "Both full browser runs passed the mixed-release and rollback test. It removed the active precache, restored the files on the next online visit and reopened the saved board and image offline.",
+      "subjects": ["P05-002", "AT-OFF-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}
