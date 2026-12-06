@@ -1,5 +1,6 @@
 import type { components } from "@puzivo/api-client";
 import { advertisingRoute, runAdvertising } from "./advertising.js";
+import { controlCenterRoute, readControlCenter } from "./control-center.js";
 import {
   challengeCursor,
   pageSize,
@@ -101,6 +102,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const advertising = advertisingRoute(url.pathname);
+    const controlCenter = controlCenterRoute(url.pathname);
     const requestId = crypto.randomUUID();
     const headers = new Headers({
       "cache-control": "private, no-store",
@@ -109,7 +111,7 @@ export default {
       vary: "Origin",
     });
     const allowedOrigin = origin(
-      advertising?.scope === "management"
+      controlCenter || advertising?.scope === "management"
         ? env.ADMIN_WEB_ORIGIN
         : env.WEB_ORIGIN,
     );
@@ -156,6 +158,7 @@ export default {
       !identity &&
       !moderation &&
       !ranked &&
+      !controlCenter &&
       ![
         "/v1/catalog",
         "/v1/profile",
@@ -198,6 +201,33 @@ export default {
     }
 
     try {
+      if (controlCenter) {
+        const response = await readControlCenter(
+          request,
+          url,
+          controlCenter,
+          env,
+        );
+        if (response.status === 200) {
+          return Response.json(response.body, { status: 200, headers });
+        }
+        if (response.status === 401) return unauthorized();
+        if (response.status === 400) {
+          return error(
+            400,
+            "invalid_request",
+            "Check the Control Center query.",
+          );
+        }
+        if (response.status === 403) {
+          return error(
+            403,
+            "forbidden",
+            "This staff session cannot access the requested view.",
+          );
+        }
+        return unavailable();
+      }
       const command = ranked
         ? await runRanked(request, url, ranked, env)
         : identity

@@ -26,7 +26,7 @@ SELECT is(
       AND starts_with(p.proname,'puzivo_')),
   (SELECT jsonb_agg(jsonb_build_array(name,anon_execute,player_execute,service_execute) ORDER BY name COLLATE "C") FROM (VALUES
       ('puzivo_ad_campaign_action',false,true,false), ('puzivo_ad_create_creative',false,true,false),
-      ('puzivo_ad_delivery',false,true,false), ('puzivo_identity_bootstrap',false,true,false),
+      ('puzivo_ad_delivery',false,true,false), ('puzivo_control_center_read',false,true,false), ('puzivo_identity_bootstrap',false,true,false),
       ('puzivo_league_action',false,true,false), ('puzivo_moderation_action',false,true,false),
       ('puzivo_official_transaction',false,false,true), ('puzivo_private_sharing',false,true,false),
       ('puzivo_update_profile',false,true,false)

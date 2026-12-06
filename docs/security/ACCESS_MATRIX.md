@@ -16,3 +16,17 @@ Deny all unspecified rights. Guest means authenticated anonymous account, not un
 No client service-role. Public views exclude auth UUID, email, IP, token, raw replay, private assets. MFA for admin privileged writes. Every row and RPC needs explicit RLS/role tests; SQL grants and app checks both. Guest quotas/risk controls separate from registration. Age policy may disable sharing and ads; no bypass by guest.
 
 The P06 test matrix covers every exposed application projection and RPC. Guest and registered sessions have the same own-profile scope. Advertising management requires MFA and a scoped advertiser grant. The ranked transaction runs through the backend role. Internal tables and protected columns deny direct access to client roles. Content management and other privileged role workflows retain P13 and G4 verification.
+
+## Control Center staff reads
+
+Every staff view requires a registered AAL2 session, an active profile and a current server-controlled grant. Signatures and issuer are verified before PostgREST evaluates the role. The browser can use the configured admin origin.
+
+| View | Role access |
+| --- | --- |
+| Own staff roles | Any staff role |
+| Curated catalog revisions | Content manager, superadmin |
+| Moderation queue metadata | Moderator, superadmin |
+| Aggregate catalog and open-case counts | Analyst, superadmin |
+| Staff grant and revocation audit | Superadmin |
+
+Ad managers use the independent advertiser grant for campaign operations. Staff grants and the local authorization audit confer no raw media access. [ADR-0019](../adr/0019-control-center-roles.md).

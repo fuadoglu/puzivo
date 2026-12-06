@@ -47,6 +47,10 @@ if [[ "$suite" == blueprint ]]; then
   exit
 fi
 
+# The PostgreSQL-only fixture never starts GoTrue. The HTTP suite tests the
+# provider migration independently against real Auth. Both disposable database
+# paths need the Auth account-type column before privileged role tests run.
+database -U supabase_auth_admin -d postgres -c 'ALTER TABLE auth.users ADD COLUMN IF NOT EXISTS is_anonymous boolean NOT NULL DEFAULT false;'
 docker cp supabase/tests/accounting/seed.sql "$container:/tmp/puzivo-ad-accounting-seed.sql"
 database -c 'CREATE DATABASE puzivo_upgrade TEMPLATE postgres;'
 for migration in supabase/migrations/*.sql; do

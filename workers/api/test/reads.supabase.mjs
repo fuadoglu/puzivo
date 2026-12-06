@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import worker from "../dist/index.js";
 import { checkAdvertising } from "./advertising.supabase.mjs";
 import { checkAuthorizationMatrix } from "./authorization.supabase.mjs";
+import { checkControlCenter } from "./control-center.supabase.mjs";
 import { checkIdentity } from "./identity.supabase.mjs";
 import { checkLeagues } from "./leagues.supabase.mjs";
 import { checkModeration } from "./moderation.supabase.mjs";
@@ -30,13 +31,21 @@ const env = {
   SUPABASE_RANKED_SECRET_KEY: `${servicePayload}.${serviceSignature}`,
   RANKED_NONCE_SECRET: randomBytes(32).toString("hex"),
   CATALOG_CDN_URL: "https://cdn.example.test",
+  ADMIN_WEB_ORIGIN: "https://admin.example.test",
+  WEB_ORIGIN: "https://play.example.test",
 };
 
 const server = createServer(async (incoming, outgoing) => {
   try {
     const url = new URL(incoming.url, gateway.origin);
     const headers = new Headers();
-    for (const key of ["authorization", "content-type", "idempotency-key"]) {
+    for (const key of [
+      "authorization",
+      "content-type",
+      "idempotency-key",
+      "origin",
+      "access-control-request-method",
+    ]) {
       const value = incoming.headers[key];
       if (typeof value === "string") headers.set(key, value);
     }
@@ -294,6 +303,14 @@ try {
     fixtureId,
     first,
     ...roles,
+  });
+  await checkControlCenter({
+    gateway,
+    restOrigin,
+    authOrigin,
+    database,
+    guest: first,
+    serviceToken: env.SUPABASE_RANKED_SECRET_KEY,
   });
 } finally {
   await new Promise((resolve) => server.close(resolve));

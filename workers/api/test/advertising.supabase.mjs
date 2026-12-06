@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
-import { createHmac } from "node:crypto";
-import { localSupabase, uuid } from "./local-supabase.mjs";
+import { localSupabase, uuid, withMfa } from "./local-supabase.mjs";
 
 const campaigns = "/v1/admin/campaigns";
 const fixtures = {
@@ -9,67 +8,6 @@ const fixtures = {
   transition: "aff00000-0000-4000-8000-000000000003",
   media: "aff00000-0000-4000-8000-000000000004",
 };
-
-function totp(secret) {
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-  let bits = 0;
-  let digits = 0;
-  const key = [];
-  for (const char of secret.replace(/=+$/, "").toUpperCase()) {
-    const next = alphabet.indexOf(char);
-    assert.ok(next >= 0, "TOTP secret has valid base32 encoding");
-    bits = (bits << 5) | next;
-    digits += 5;
-    if (digits >= 8) {
-      digits -= 8;
-      key.push(bits >> digits);
-      bits &= (1 << digits) - 1;
-    }
-  }
-  const counter = Buffer.alloc(8);
-  counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30_000)));
-  const hmac = createHmac("sha1", Buffer.from(key)).update(counter).digest();
-  const code = (hmac.readUInt32BE(hmac.at(-1) & 15) & 0x7fffffff) % 1_000_000;
-  return String(code).padStart(6, "0");
-}
-
-async function withMfa(authOrigin, user) {
-  async function authPost(path, body) {
-    const response = await fetch(new URL(path, authOrigin), {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${user.bearer}`,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify(body),
-    });
-    const data = await response.json();
-    assert.equal(
-      response.status,
-      200,
-      `Local Auth ${path} (${data.error_code ?? "ok"})`,
-    );
-    return data;
-  }
-  const factor = await authPost("/factors", {
-    factor_type: "totp",
-    friendly_name: "Disposable local fixture",
-  });
-  assert.match(factor.id, uuid);
-  const challenge = await authPost(`/factors/${factor.id}/challenge`, {});
-  assert.match(challenge.id, uuid);
-  const verified = await authPost(`/factors/${factor.id}/verify`, {
-    challenge_id: challenge.id,
-    code: totp(factor.totp.secret),
-  });
-  const bearer = verified.access_token;
-  assert.equal(typeof bearer, "string");
-  const claims = JSON.parse(
-    Buffer.from(bearer.split(".")[1], "base64url").toString("utf8"),
-  );
-  assert.equal(claims.aal, "aal2");
-  return { id: user.id, bearer };
-}
 
 export async function checkAdvertising({
   gateway,

@@ -40,3 +40,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Private media job decisions](adr/0017-p06-private-media-storage.md) cover scoped objects, bounded processing leases and purge records.
 
 [Ranked transaction decisions](adr/0018-p06-ranked-transactions.md) cover server-derived nonces, replay validation and atomic score awards.
+
+[Control Center roles](adr/0019-control-center-roles.md) defines staff MFA, role scope and the role audit boundary.
