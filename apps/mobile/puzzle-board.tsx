@@ -18,7 +18,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import photo from "../../assets/starter/tipsoo-lake.jpg";
-import { playerText } from "./player-text";
+import { usePlayerText } from "./player-text";
 
 type Tile = ReturnType<typeof describeTiles>[number];
 type Drag = {
@@ -61,6 +61,7 @@ function Piece({
   source: ImageSourcePropType;
   onSelect: BoardProps["onSelect"];
 }) {
+  const playerText = usePlayerText();
   const left = (tile.cell % columns) * size;
   const top = Math.floor(tile.cell / columns) * size;
   const moving = useAnimatedStyle(() => {
@@ -129,11 +130,12 @@ export function PuzzleBoard({
   frozen,
   blocked,
   source = photo,
-  description = playerText.messages.starterDescription,
+  description,
   scroll,
   onSelect,
   onSwap,
 }: BoardProps) {
+  const { messages } = usePlayerText();
   const { columns, rows } = game.board.grid;
   const width = size * columns;
   const height = size * rows;
@@ -212,7 +214,7 @@ export function PuzzleBoard({
       >
         {frozen ? (
           <Image
-            accessibilityLabel={description}
+            accessibilityLabel={description ?? messages.starterDescription}
             accessible
             source={source}
             style={{ width, height }}

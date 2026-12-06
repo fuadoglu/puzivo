@@ -20,14 +20,14 @@ import {
   useNativeGesture,
 } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { playerText } from "../player-text";
+import { LanguagePicker, usePlayerText } from "../player-text";
 import { firstPlaySession } from "../progress";
 import { PuzzleBoard } from "../puzzle-board";
 
 const accent = "#DAF69B";
-const { messages } = playerText;
-
 export default function Home() {
+  const playerText = usePlayerText();
+  const { messages } = playerText;
   const router = useRouter();
   const { width, height } = useWindowDimensions();
   const scroll = useNativeGesture();
@@ -185,6 +185,7 @@ export default function Home() {
               <Text style={styles.buttonText}>{messages.playOwnPhoto}</Text>
             </Pressable>
           </View>
+          <LanguagePicker />
         </ScrollView>
       </GestureDetector>
     </SafeAreaView>

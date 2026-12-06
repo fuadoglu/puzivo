@@ -28,10 +28,8 @@ import {
   type LocalImage,
   removePhotoCopy,
 } from "../local-photo-image";
-import { playerText } from "../player-text";
+import { usePlayerText } from "../player-text";
 import { PuzzleBoard } from "../puzzle-board";
-
-const { messages } = playerText;
 
 type Round = Readonly<{
   path: string;
@@ -66,6 +64,8 @@ function Choice({
 }
 
 export default function LocalPhoto() {
+  const playerText = usePlayerText();
+  const { messages } = playerText;
   const router = useRouter();
   const { width, height } = useWindowDimensions();
   const scroll = useNativeGesture();

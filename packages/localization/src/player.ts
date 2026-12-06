@@ -1,6 +1,9 @@
 import type { Locale, shippedLocales } from "./index.js";
 
 const english = {
+  language: "Language",
+  deviceLanguage: "Use device language",
+  localePreferenceFailed: "Language preference is unavailable on this device.",
   relax: "Relax",
   swapInstructions: "Tap two pieces or drag one to swap.",
   nativeSwapInstructions: "Drag a piece or tap two to swap.",

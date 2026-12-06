@@ -17,10 +17,8 @@ import {
   useSyncExternalStore,
 } from "react";
 import photo from "../../../assets/starter/tipsoo-lake.jpg";
-import { playerText } from "./player-text";
+import { usePlayerText } from "./player-text";
 import { firstPlaySession } from "./progress";
-
-const { messages } = playerText;
 
 type PointerDrag = {
   id: number;
@@ -66,12 +64,14 @@ type PuzzleProps = {
 export function Puzzle({
   session = firstPlaySession,
   title = starter.title,
-  description = messages.starterDescription,
+  description,
   photoUrl = photo,
   restart = startFirstPlay,
   onChoosePhoto,
   onExit,
 }: PuzzleProps) {
+  const playerText = usePlayerText();
+  const { messages } = playerText;
   const { game, phase } = useSyncExternalStore(
     session.subscribe,
     session.getSnapshot,
@@ -209,7 +209,11 @@ export function Puzzle({
           onLostPointerCapture={(event) => clearGesture(event.pointerId)}
         >
           {complete || preview ? (
-            <img className="picture" src={photoUrl} alt={description} />
+            <img
+              className="picture"
+              src={photoUrl}
+              alt={description ?? messages.starterDescription}
+            />
           ) : (
             describeTiles(game.board).map((tile) => (
               <button

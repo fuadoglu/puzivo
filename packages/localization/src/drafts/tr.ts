@@ -1,6 +1,9 @@
 import type { PlayerCatalog } from "../player.js";
 
 export const turkish = {
+  language: "Dil",
+  deviceLanguage: "Cihazın dilini kullan",
+  localePreferenceFailed: "Bu cihazda dil tercihi kullanılamıyor.",
   relax: "Rahat oyun",
   swapInstructions:
     "İki parçaya dokunun veya birini sürükleyerek yerlerini değiştirin.",

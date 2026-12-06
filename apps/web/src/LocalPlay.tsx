@@ -8,10 +8,8 @@ import {
 import { createPuzzleSession } from "@puzivo/first-play/session";
 import { useEffect, useRef, useState } from "react";
 import { drawPhotoCrop, openPhoto } from "./photo-image";
-import { playerText } from "./player-text";
+import { usePlayerText } from "./player-text";
 import { Puzzle } from "./Puzzle";
-
-const { messages } = playerText;
 
 type Round = Readonly<{
   photo: string;
@@ -26,6 +24,8 @@ function PhotoSetup({
   onBack: () => void;
   onStart: (round: Round) => void;
 }) {
+  const playerText = usePlayerText();
+  const { messages } = playerText;
   const [image, setImage] = useState<ImageBitmap | null>(null);
   const [position, setPosition] = useState(50);
   const [grid, setGrid] = useState<LocalPhotoGrid>("2x3");
@@ -52,7 +52,7 @@ function PhotoSetup({
         setMessage(messages.photoPreviewUnavailable);
       }
     }
-  }, [grid, image, position]);
+  }, [grid, image, messages, position]);
 
   async function choosePhoto(file: File) {
     const ticket = ++action.current;
@@ -182,6 +182,7 @@ function PhotoSetup({
 }
 
 export function LocalPlay() {
+  const { messages } = usePlayerText();
   const [choosing, setChoosing] = useState(false);
   const [round, setRound] = useState<Round | null>(null);
   useEffect(

@@ -43,6 +43,12 @@ export {
   PhotoInputError,
   type PlayerCatalog,
 } from "./player.js";
+export {
+  createLocalePreference,
+  localeFallbackForRegion,
+  localeNames,
+  localePreferenceKey,
+} from "./preference.js";
 
 type LocalePreferences = {
   manualLocale?: string | null;
@@ -58,17 +64,20 @@ function matchLocale(
   availableLocales: readonly Locale[],
 ) {
   if (typeof tag !== "string" || !tag) return undefined;
-  let locale: Intl.Locale;
+  let canonical: string | undefined;
   try {
-    locale = new Intl.Locale(tag);
+    [canonical] = Intl.getCanonicalLocales(tag);
   } catch (error) {
     if (error instanceof RangeError) return undefined;
     throw error;
   }
 
-  let candidate = locale.baseName;
-  if (locale.language === "zh" && !locale.script) {
-    candidate = traditionalChineseRegions.has(locale.region ?? "")
+  if (!canonical) return undefined;
+  // A single-character subtag starts extensions or private use.
+  let candidate = canonical.split(/-[a-z0-9](?:-|$)/i)[0] ?? canonical;
+  const [language, scriptOrRegion] = candidate.split("-");
+  if (language === "zh" && scriptOrRegion?.length !== 4) {
+    candidate = traditionalChineseRegions.has(scriptOrRegion ?? "")
       ? "zh-Hant"
       : "zh-Hans";
   }

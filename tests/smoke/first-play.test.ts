@@ -202,6 +202,33 @@ for (const direction of ["ltr", "rtl"]) {
   });
 }
 
+test("an unreleased stored locale stays inactive on an offline reload", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ locale: "tr-TR" });
+  try {
+    const page = await context.newPage();
+    await page.goto(origin);
+    await page.evaluate(async () => {
+      localStorage.setItem("puzivo.player.locale.v1", "az");
+      await navigator.serviceWorker.ready;
+    });
+    await page.waitForFunction(
+      () => navigator.serviceWorker.controller !== null,
+    );
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+    await expect(page.getByRole("button", { name: "Preview" })).toBeVisible();
+    await expect(page.getByRole("combobox", { name: "Language" })).toHaveCount(
+      0,
+    );
+  } finally {
+    await context.close();
+  }
+});
+
 test("reloading after an interrupted IndexedDB write restores only the committed move", async ({
   context,
   page,

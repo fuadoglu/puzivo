@@ -1,6 +1,9 @@
 import type { PlayerCatalog } from "../player.js";
 
 export const azerbaijani = {
+  language: "Dil",
+  deviceLanguage: "Cihazın dilindən istifadə et",
+  localePreferenceFailed: "Bu cihazda dil seçimini saxlamaq mümkün deyil.",
   relax: "Rahat oyun",
   swapInstructions:
     "İki hissəyə toxunun və ya birini sürükləyib yerlərini dəyişin.",
