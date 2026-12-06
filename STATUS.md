@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-07 Linux enlarged text retest
+
+The Linux Workspace reproduced header overflow at 200% text after the curated title fix. The Relax label now wraps within the banner, with its text size preserved. Chromium and WebKit passed all 23 approved catalog routes across five text sizes and both directions on the DejaVu Sans Linux test environment. The scoped retest passed hosted Foundation, Workspace and Database. The prior drafts' native checks run separately, and the physical and provider-account acceptance requirements remain open. Verified progress is 21 of 59 tasks (35.6%). [Web verification](reports/verification/2026-12-07-web-text-reflow.md#linux-header-follow-up) · [Passing hosted checks](https://github.com/fuadoglu/puzivo/actions/runs/47700196138).
+
 ## 2026-12-07 web text reflow and native diagnostics integration
 
 At 200% text size the long approved catalog title now wraps within a 320-pixel mobile viewport. Chromium and WebKit passed both directions with compact board play and catalog navigation offline. All 19 Chromium and 17 portable WebKit cases passed. The integration also includes the native diagnostic capture tested in the successful Android release retest. The prior draft's iOS release job is running on `c4b48c3`. Physical P03-002 and provider-account P01-003 remain the two registry prerequisites. Verified progress is 21 of 59 tasks (35.6%). [Web verification](reports/verification/2026-12-07-web-text-reflow.md) · [Android rerun](https://github.com/fuadoglu/puzivo/actions/runs/47696755654/job/146231378484) · [Prior iOS release job](https://github.com/fuadoglu/puzivo/actions/runs/47693280215/job/146220419437).
