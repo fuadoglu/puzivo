@@ -1,5 +1,11 @@
 import type { components } from "@puzivo/api-client";
 import { advertisingRoute, runAdvertising } from "./advertising.js";
+import {
+  changePublication,
+  edgeCountry,
+  publicationRoute,
+  readCatalogObject,
+} from "./catalog-publication.js";
 import { controlCenterRoute, readControlCenter } from "./control-center.js";
 import {
   challengeCursor,
@@ -102,6 +108,8 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const advertising = advertisingRoute(url.pathname);
+    const publication = publicationRoute(url.pathname);
+    const catalogObject = url.pathname.startsWith("/catalog/");
     const controlCenter = controlCenterRoute(url.pathname);
     const requestId = crypto.randomUUID();
     const headers = new Headers({
@@ -111,7 +119,7 @@ export default {
       vary: "Origin",
     });
     const allowedOrigin = origin(
-      controlCenter || advertising?.scope === "management"
+      publication || controlCenter || advertising?.scope === "management"
         ? env.ADMIN_WEB_ORIGIN
         : env.WEB_ORIGIN,
     );
@@ -147,13 +155,17 @@ export default {
     const commands = advertising ?? sharing ?? league;
     const methods = profileRoute
       ? ["GET", "PATCH"]
-      : bootstrapIdentity || moderation || ranked
+      : publication || bootstrapIdentity || moderation || ranked
         ? ["POST"]
         : commands
           ? Object.keys(commands.actions)
-          : ["GET"];
+          : catalogObject
+            ? ["GET", "HEAD"]
+            : ["GET"];
     if (
       !sessionId &&
+      !publication &&
+      !catalogObject &&
       !commands &&
       !identity &&
       !moderation &&
@@ -184,7 +196,12 @@ export default {
       headers.set("access-control-allow-methods", methods.join(", "));
       headers.set(
         "access-control-allow-headers",
-        (commands || profileRoute || identity || moderation || ranked) &&
+        (commands ||
+          profileRoute ||
+          identity ||
+          moderation ||
+          ranked ||
+          publication) &&
           requestedMethod !== "GET"
           ? "Authorization, Content-Type, Idempotency-Key"
           : "Authorization",
@@ -201,6 +218,52 @@ export default {
     }
 
     try {
+      if (catalogObject) {
+        const response = await readCatalogObject(request, url, env);
+        if (response.status === 404)
+          return error(404, "not_found", "Catalog image unavailable.");
+        if (response.status !== 200) return unavailable();
+        headers.set("content-type", "image/webp");
+        headers.set("content-length", String(response.object.size));
+        if (request.method === "HEAD") await response.object.body.cancel();
+        return new Response(
+          request.method === "HEAD" ? null : response.object.body,
+          { headers },
+        );
+      }
+      if (publication) {
+        const status = await changePublication(request, url, publication, env);
+        if (status === 200) {
+          const body: components["schemas"]["Ack"] = {
+            id: publication.id,
+            status:
+              publication.operation === "publish" ? "accepted" : "completed",
+          };
+          return Response.json(body, { headers });
+        }
+        if (status === 401) return unauthorized();
+        if (status === 403)
+          return error(
+            403,
+            "forbidden",
+            "Catalog publication requires an authorized staff session.",
+          );
+        if (status === 400)
+          return error(
+            400,
+            "invalid_request",
+            "Check the publication request.",
+          );
+        if (status === 404)
+          return error(404, "not_found", "Catalog revision unavailable.");
+        if (status === 409)
+          return error(
+            409,
+            "conflict",
+            "Catalog publication conflicts with existing state.",
+          );
+        return unavailable();
+      }
       if (controlCenter) {
         const response = await readControlCenter(
           request,
@@ -351,7 +414,15 @@ export default {
         upstream.searchParams.set("order", "id.asc");
         upstream.searchParams.set("limit", String(pageSize + 1));
         if (after) upstream.searchParams.set("id", `gt.${after}`);
-        const { data, status } = await requestJson(upstream, config.key);
+        const country = env.CATALOG_ORIGIN ? edgeCountry(request) : null;
+        const { data, status } = country
+          ? await requestJson(
+              new URL("/rest/v1/rpc/puzivo_catalog_manifest", config.base),
+              config.key,
+              undefined,
+              { country, after_id: after },
+            )
+          : await requestJson(upstream, config.key);
         if (status !== 200) return unavailable();
         const catalog = readCatalogPage(data, cdn, after);
         return catalog ? result(catalog, 200, headers) : unavailable();

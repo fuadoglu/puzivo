@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import worker from "../dist/index.js";
 import { checkAdvertising } from "./advertising.supabase.mjs";
 import { checkAuthorizationMatrix } from "./authorization.supabase.mjs";
+import { checkCatalogPublication } from "./catalog-publication.supabase.mjs";
 import { checkControlCenter } from "./control-center.supabase.mjs";
 import { checkIdentity } from "./identity.supabase.mjs";
 import { checkLeagues } from "./leagues.supabase.mjs";
@@ -34,6 +35,23 @@ const env = {
   ADMIN_WEB_ORIGIN: "https://admin.example.test",
   WEB_ORIGIN: "https://play.example.test",
 };
+
+const catalogObjects = new Map();
+function workerRequest(path, country, headers, method = "GET") {
+  const request = new Request(new URL(path, gateway), { method, headers });
+  if (country) Object.defineProperty(request, "cf", { value: { country } });
+  return worker.fetch(request, {
+    ...env,
+    CATALOG_ORIGIN: {
+      async get(key) {
+        const bytes = catalogObjects.get(key);
+        return bytes
+          ? { body: new Response(bytes).body, size: bytes.length }
+          : null;
+      },
+    },
+  });
+}
 
 const server = createServer(async (incoming, outgoing) => {
   try {
@@ -311,6 +329,15 @@ try {
     database,
     guest: first,
     serviceToken: env.SUPABASE_RANKED_SECRET_KEY,
+  });
+  await checkCatalogPublication({
+    gateway,
+    authOrigin,
+    restOrigin,
+    database,
+    guest: first,
+    workerRequest,
+    catalogObjects,
   });
 } finally {
   await new Promise((resolve) => server.close(resolve));

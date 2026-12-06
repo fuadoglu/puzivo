@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added MFA-protected publication, scheduling and archive for immutable curated catalog revisions. Verified regional delivery decisions and retention of exact archived challenge assets and accepted results with disposable Supabase.
+
 - Hardened local media exports against partial files and rechecked license expiry during processing. The foundation validator detects stale statuses for verified requirements.
 
 - Added resumable curated-media batches, isolated WebP processing, crop preview and six deterministic, versioned profiles. Verified immutable media references for existing official challenges.

@@ -541,7 +541,7 @@
         "x-requirements": [
           "PUZ-MEDIA-004"
         ],
-        "description": "Returns globally eligible published catalog revisions in asset ID order. Treat the cursor as opaque and use it as returned. Regional eligibility has a separate release gate."
+        "description": "Returns published, current catalog revisions for the trusted edge country in asset ID order. Requests without a recognized edge country receive worldwide assets. Treat the cursor as opaque. Catalog images are served from their immutable versioned URLs and are subject to current rights."
       }
     },
     "/uploads/init": {
@@ -5284,7 +5284,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -5362,7 +5363,18 @@
               }
             }
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogPublicationRequest"
+              }
+            }
+          }
+        },
+        "description": "Schedules or immediately publishes an exact staged revision. Requires an active content manager or superadmin session with MFA. An existing scheduled or active revision must first be archived."
       }
     },
     "/admin/media/{id}/archive": {
@@ -5392,7 +5404,8 @@
             "schema": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 128
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._~-]{1,128}$"
             }
           }
         ],
@@ -5470,7 +5483,18 @@
               }
             }
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogVersionRequest"
+              }
+            }
+          }
+        },
+        "description": "Archives an exact published revision, including a scheduled publication. Open challenges stop accepting new starts. Eligible historical images stay addressable for their existing references while rights remain current."
       }
     },
     "/admin/jobs": {
@@ -10625,6 +10649,39 @@
         "required": [
           "id",
           "receipt"
+        ]
+      },
+      "CatalogVersionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "version"
+        ]
+      },
+      "CatalogPublicationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Optional future publication time, within the next 365 days and before rights expire."
+          }
+        },
+        "required": [
+          "version"
         ]
       }
     },

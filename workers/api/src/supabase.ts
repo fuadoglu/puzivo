@@ -1,3 +1,5 @@
+import type { CatalogBucket } from "./catalog-publication.js";
+
 export const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 export const sha256 = /^[a-f0-9]{64}$/;
 const maxJsonBytes = 65536;
@@ -8,6 +10,7 @@ export type Env = Readonly<{
   SUPABASE_RANKED_SECRET_KEY?: string;
   RANKED_NONCE_SECRET?: string;
   CATALOG_CDN_URL?: string;
+  CATALOG_ORIGIN?: CatalogBucket;
   WEB_ORIGIN?: string;
   ADMIN_WEB_ORIGIN?: string;
 }>;

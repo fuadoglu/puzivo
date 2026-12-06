@@ -2,10 +2,11 @@ import { linkSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { InvalidMedia, mediaKey } from "./intake.js";
 import { MediaQueue } from "./queue.js";
+import { stage } from "./stage.js";
 import { processNext } from "./worker.js";
 
 const usage =
-  "Usage: media <enqueue|list|process-next|preview|prepare> <private-directory> [arguments]";
+  "Usage: media <enqueue|list|process-next|preview|prepare|stage> <private-directory> [arguments]";
 const [command, directory, ...args] = process.argv.slice(2);
 function write(path: string, contents: Buffer | string) {
   const output = resolve(path);
@@ -30,6 +31,7 @@ try {
         "process-next": 0,
         preview: 3,
         prepare: 3,
+        stage: 3,
       } as Record<string, number>
     )[command] !== args.length
   )
@@ -54,6 +56,13 @@ try {
         const job = processNext(queue);
         console.log(JSON.stringify(job));
         if (job && job.state !== "ready") process.exitCode = 2;
+        break;
+      }
+      case "stage": {
+        const { assetId, revision } = mediaKey(args[0], Number(args[1]));
+        console.log(
+          JSON.stringify(stage(queue, assetId, revision, args[2] ?? "")),
+        );
         break;
       }
       case "preview":

@@ -26,7 +26,9 @@ SELECT is(
       AND starts_with(p.proname,'puzivo_')),
   (SELECT jsonb_agg(jsonb_build_array(name,anon_execute,player_execute,service_execute) ORDER BY name COLLATE "C") FROM (VALUES
       ('puzivo_ad_campaign_action',false,true,false), ('puzivo_ad_create_creative',false,true,false),
-      ('puzivo_ad_delivery',false,true,false), ('puzivo_control_center_read',false,true,false), ('puzivo_identity_bootstrap',false,true,false),
+      ('puzivo_ad_delivery',false,true,false), ('puzivo_catalog_manifest',true,true,false),
+      ('puzivo_catalog_object_allowed',true,true,false), ('puzivo_catalog_publication_command',false,true,false),
+      ('puzivo_control_center_read',false,true,false), ('puzivo_identity_bootstrap',false,true,false),
       ('puzivo_league_action',false,true,false), ('puzivo_moderation_action',false,true,false),
       ('puzivo_official_transaction',false,false,true), ('puzivo_private_sharing',false,true,false),
       ('puzivo_update_profile',false,true,false)
@@ -45,7 +47,8 @@ SELECT is((SELECT count(*) FROM (VALUES
   ('puzivo.official_sessions','nonce_hash'), ('puzivo.league_invites','token_hash'),
   ('puzivo.private_puzzle_invites','token_hash'), ('puzivo.ad_direct_decisions','token_digest'),
   ('puzivo.private_media_variants','object_key'), ('puzivo.account_deletions','receipt_hash'),
-  ('puzivo.ranking_country_history','country'), ('puzivo.official_submissions','replay_digest')
+  ('puzivo.ranking_country_history','country'), ('puzivo.official_submissions','replay_digest'),
+  ('puzivo.catalog_publication_receipts','reviewer'), ('puzivo.catalog_publication_events','idempotency_key')
 ) AS protected(relation_name,column_name) CROSS JOIN (VALUES ('anon'),('authenticated'),('service_role')) AS roles(name)
   WHERE has_column_privilege(roles.name,protected.relation_name,protected.column_name,'SELECT')),
   0::bigint, 'API roles cannot read protected replay, invite, geography and object data');
