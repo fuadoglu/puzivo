@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added resumable curated-media batches, isolated WebP processing, crop preview and six deterministic, versioned profiles. Verified immutable media references for existing official challenges.
+
 - Added MFA-protected Control Center reads and an append-only role audit. Verified cross-role denials and live revocation with disposable Supabase.
 
 - Verified that the bundled Tipsoo Lake puzzle opens and completes offline after a fresh iOS simulator or Android emulator install. Verified both development builds with real Hermes, Router, Skia and gesture worklet checks.

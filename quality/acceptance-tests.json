@@ -315,22 +315,31 @@
       "id": "AT-MEDIA-001",
       "requirement": "PUZ-MEDIA-001",
       "criteria": "Partial batch failure isolated; retry idempotent; unlicensed asset cannot publish.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p08-curated-media-2026-12-06.json"
+      ],
+      "requiredChecks": ["curated-intake-recovery", "curated-license-boundary"]
     },
     {
       "id": "AT-MEDIA-002",
       "requirement": "PUZ-MEDIA-002",
       "criteria": "Malformed and oversized image rejected; all published outputs normalized and hashed.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p08-curated-media-2026-12-06.json"
+      ],
+      "requiredChecks": ["curated-isolated-decoder", "curated-processing-leases"]
     },
     {
       "id": "AT-MEDIA-003",
       "requirement": "PUZ-MEDIA-003",
       "criteria": "One asset yields deterministic profiles; old challenge retains original hash.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p08-curated-media-2026-12-06.json"
+      ],
+      "requiredChecks": ["curated-deterministic-profiles", "curated-frozen-challenge"]
     },
     {
       "id": "AT-MEDIA-004",

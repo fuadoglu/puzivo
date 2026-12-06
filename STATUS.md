@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 30% checkpoint
+
+Eighteen of 59 tasks are verified (30.5%). **P08-001 through P08-003 are verified.** Curated media supports offline resumable batches, private quarantine, bounded normalization, crop preview and six deterministic profiles. The database preserves the original image hash for existing official challenges. P08-004 catalog publication is dependency-ready. [Media verification](reports/verification/2026-12-06-curated-media.md).
+
 ## 2026-12-06 Control Center checkpoint
 
 Fifteen of 59 tasks are verified (25.4%). **P13-001 is verified.** Five real MFA staff roles exercised the protected Control Center views and the database rejected cross-role access and audit rewrites. P08-001 is the next independent media task. P03-002 retains its physical-device evidence requirement. [Verification](reports/verification/2026-12-06-control-center-roles.md).
