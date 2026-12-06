@@ -43,5 +43,8 @@ On source `2f9ec89bda45341cde5338de2e31b96cb7e81748`, Chromium passed the two-fi
 | `pnpm exec playwright test --browser=webkit --grep-invert 'interrupted IndexedDB write\|second touch outside\|touch during a mouse drag'` | Exit 0, 21 portable WebKit cases passed. The excluded cases require Chromium DevTools. |
 | `node scripts/validate-foundation.mjs --verify-evidence-history --verify-github-evidence` | Exit 0, checked 45 revisions and 13 GitHub jobs including the two new native results. |
 | `node --test scripts/foundation.test.mjs` | Exit 0, all 16 reference tests passed. |
+| `node scripts/measure-web-starter.mjs` | Exit 0, all 24 loopback offline reloads passed. The precache used 49 files and 7,059,884 bytes. |
 
 Local environment was macOS arm64, Node 24.22.2, pnpm 11.27.0 and Playwright 1.65.2. The browser result does not cover physical one-finger use. The iPhone and Android acceptance trial remains open.
+
+Draft PR #2 head `2a6d5e23d561de21d4a96e63195f144e589e377a` passed Foundation, Workspace and Database. The hosted Workspace passed the Chromium suite, Expo checks and high-severity dependency audit. The database job passed the blueprint, identity and HTTP integration checks. [Hosted verification](https://github.com/fuadoglu/puzivo/actions/runs/47706589636).
