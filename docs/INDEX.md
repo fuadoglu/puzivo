@@ -48,3 +48,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Curated catalog publication](adr/0021-curated-catalog-publication.md) describes staging receipts, geographic eligibility, archive semantics and the CDN origin boundary.
 
 [Autosave before completion](adr/0022-autosave-before-completion.md) describes the persistence dependency and local storage boundaries.
+
+[Local photo rounds](adr/0023-local-photo-round.md) documents the offline picker, crop and temporary image lifecycle.

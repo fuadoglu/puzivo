@@ -6,6 +6,7 @@ import {
   swapTiles,
 } from "@puzivo/first-play";
 import { progressMessages } from "@puzivo/first-play/session";
+import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
   Pressable,
@@ -26,6 +27,7 @@ import { PuzzleBoard } from "../puzzle-board";
 const accent = "#DAF69B";
 
 export default function Home() {
+  const router = useRouter();
   const { width, height } = useWindowDimensions();
   const scroll = useNativeGesture();
   const { game, phase } = useSyncExternalStore(
@@ -173,6 +175,15 @@ export default function Home() {
                 </Pressable>
               </>
             )}
+          </View>
+          <View style={styles.footer}>
+            <Pressable
+              accessibilityRole="button"
+              style={styles.button}
+              onPress={() => router.push("/local-photo")}
+            >
+              <Text style={styles.buttonText}>Play your own photo</Text>
+            </Pressable>
           </View>
         </ScrollView>
       </GestureDetector>

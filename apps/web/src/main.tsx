@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { Puzzle } from "./Puzzle";
+import { LocalPlay } from "./LocalPlay";
 import "./styles.css";
 
 const root = document.getElementById("root");
@@ -13,7 +13,7 @@ createRoot(root).render(
       </span>
       <span className="mode">Relax</span>
     </header>
-    <Puzzle />
+    <LocalPlay />
   </>,
 );
 

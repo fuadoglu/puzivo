@@ -4,7 +4,13 @@ import {
   type FirstPlay,
   starter,
 } from "@puzivo/first-play";
-import { Image, Pressable, StyleSheet, View } from "react-native";
+import {
+  Image,
+  type ImageSourcePropType,
+  Pressable,
+  StyleSheet,
+  View,
+} from "react-native";
 import {
   GestureDetector,
   type NativeGesture,
@@ -31,6 +37,8 @@ type BoardProps = {
   size: number;
   frozen: boolean;
   blocked: boolean;
+  source?: ImageSourcePropType;
+  description?: string;
   scroll: NativeGesture;
   onSelect: (cell: number) => void;
   onSwap: (source: number, target: number) => void;
@@ -44,6 +52,7 @@ function Piece({
   columns,
   rows,
   drag,
+  source,
   onSelect,
 }: {
   tile: Tile;
@@ -53,6 +62,7 @@ function Piece({
   columns: number;
   rows: number;
   drag: SharedValue<Drag | null>;
+  source: ImageSourcePropType;
   onSelect: BoardProps["onSelect"];
 }) {
   const left = (tile.cell % columns) * size;
@@ -89,7 +99,7 @@ function Piece({
       >
         <Image
           accessible={false}
-          source={photo}
+          source={source}
           style={{
             position: "absolute",
             width: columns * size,
@@ -118,6 +128,8 @@ export function PuzzleBoard({
   size,
   frozen,
   blocked,
+  source = photo,
+  description = starter.description,
   scroll,
   onSelect,
   onSwap,
@@ -200,9 +212,9 @@ export function PuzzleBoard({
       >
         {frozen ? (
           <Image
-            accessibilityLabel={starter.description}
+            accessibilityLabel={description}
             accessible
-            source={photo}
+            source={source}
             style={{ width, height }}
           />
         ) : (
@@ -216,6 +228,7 @@ export function PuzzleBoard({
               columns={columns}
               rows={rows}
               drag={drag}
+              source={source}
               onSelect={onSelect}
             />
           ))

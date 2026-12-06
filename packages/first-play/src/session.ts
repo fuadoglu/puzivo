@@ -1,5 +1,5 @@
 import { createBoard } from "@puzivo/game-engine";
-import { type FirstPlay, startFirstPlay, starter } from "./index.js";
+import { type FirstPlay, startFirstPlay } from "./index.js";
 
 export type Progress = Readonly<{
   format: 1;
@@ -28,8 +28,8 @@ export const progressMessages: Partial<Record<Phase, string>> = {
   reloaded: "Puzzle reloaded from saved progress.",
 };
 
-function decode(value: unknown) {
-  if (value === null) return { revision: 0, game: startFirstPlay() };
+function decode(value: unknown, initial: FirstPlay) {
+  if (value === null) return { revision: 0, game: initial };
   if (
     typeof value !== "object" ||
     value === null ||
@@ -45,12 +45,22 @@ function decode(value: unknown) {
 
   return {
     revision: value.revision,
-    game: { board: createBoard(starter.grid, value.tiles), selected: null },
+    game: {
+      board: createBoard(initial.board.gridId, value.tiles),
+      selected: null,
+    },
   };
 }
 
 export function createFirstPlaySession(open: () => Promise<ProgressStore>) {
-  let snapshot: Snapshot = { game: startFirstPlay(), phase: "loading" };
+  return createPuzzleSession(startFirstPlay(), open);
+}
+
+export function createPuzzleSession(
+  initial: FirstPlay,
+  open?: () => Promise<ProgressStore>,
+) {
+  let snapshot: Snapshot = { game: initial, phase: open ? "loading" : "ready" };
   let store: ProgressStore | null = null;
   let revision = 0;
   let loading: Promise<void> | undefined;
@@ -61,11 +71,12 @@ export function createFirstPlaySession(open: () => Promise<ProgressStore>) {
     for (const listener of listeners) listener();
   }
 
-  function load() {
+  async function load() {
+    if (!open) return;
     loading ??= (async () => {
       try {
         const storage = await open();
-        const restored = decode(await storage.load());
+        const restored = decode(await storage.load(), initial);
         store = storage;
         revision = restored.revision;
         publish(restored.game, "ready");
@@ -98,7 +109,7 @@ export function createFirstPlaySession(open: () => Promise<ProgressStore>) {
         revision += 1;
         publish(next, "ready");
       } else {
-        const restored = decode(await store.load());
+        const restored = decode(await store.load(), initial);
         revision = restored.revision;
         publish(restored.game, "reloaded");
       }

@@ -1,0 +1,107 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const origin = "http://127.0.0.1:47131";
+const cell = (page: Page, position: number) =>
+  page.locator(`[data-cell="${position}"]`);
+
+async function syntheticPhoto(page: Page) {
+  const data = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 360;
+    canvas.height = 240;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Cannot create a synthetic photo");
+    context.fillStyle = "#b21c34";
+    context.fillRect(0, 0, 180, 240);
+    context.fillStyle = "#119048";
+    context.fillRect(180, 0, 180, 240);
+    return canvas.toDataURL().split(",")[1] ?? "";
+  });
+  return Buffer.from(data, "base64");
+}
+
+test("a local photo can be cropped and solved with zero network requests while the starter is preserved", async ({
+  context,
+  page,
+}) => {
+  await page.goto(origin);
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+
+  await cell(page, 1).click();
+  await cell(page, 2).click();
+  await expect(cell(page, 1)).toHaveAttribute("data-piece", "1");
+  const fixture = await syntheticPhoto(page);
+
+  const remote: string[] = [];
+  context.on("request", (request) => {
+    if (/^https?:/.test(request.url())) remote.push(request.url());
+  });
+  await page.getByRole("button", { name: "Play your own photo" }).click();
+  const input = page.getByLabel("Choose a JPEG or PNG photo");
+  await input.setInputFiles({
+    name: "synthetic.png",
+    mimeType: "image/png",
+    buffer: fixture,
+  });
+  const preview = page.getByRole("img", { name: "Cropped photo preview" });
+  await expect(preview).toBeVisible();
+  await page.getByLabel("Difficulty").selectOption("3x4");
+  await expect(preview).toHaveAttribute("height", "240");
+  await page.getByLabel("Difficulty").selectOption("2x3");
+  await page.getByRole("slider", { name: "Crop position" }).press("End");
+  await expect
+    .poll(() =>
+      preview.evaluate((node: HTMLCanvasElement) => {
+        const pixel = node.getContext("2d")?.getImageData(0, 0, 1, 1).data;
+        return pixel && Array.from(pixel);
+      }),
+    )
+    .toEqual([17, 144, 72, 255]);
+
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Play photo" }).click();
+  await expect(page.getByRole("heading", { name: "My photo" })).toBeVisible();
+  let permutation = await page
+    .locator("[data-cell]")
+    .evaluateAll((pieces) =>
+      pieces.map((piece) => Number(piece.getAttribute("data-piece"))),
+    );
+  expect(permutation).toHaveLength(6);
+  for (let at = 0; at < permutation.length; at++) {
+    const target = permutation.indexOf(at);
+    if (target === at) continue;
+    await cell(page, at).click();
+    await cell(page, target).click();
+    permutation = permutation.map((value, index) =>
+      index === at ? at : index === target ? (permutation[at] ?? -1) : value,
+    );
+  }
+  await expect(page.getByText("Puzzle complete")).toBeVisible();
+  const completed = page.getByRole("img", { name: "Your local photo" });
+  await expect(completed).toHaveAttribute("src", /^blob:/);
+  await page.getByRole("button", { name: "Back to Tipsoo Lake" }).click();
+  await expect(cell(page, 1)).toHaveAttribute("data-piece", "1");
+  expect(remote).toEqual([]);
+});
+
+test("local photo setup rejects an oversized dimension before decoding", async ({
+  page,
+}) => {
+  await page.goto(origin);
+  const highResolution = await syntheticPhoto(page);
+  highResolution.writeUInt32BE(100_000, 16);
+  await page.getByRole("button", { name: "Play your own photo" }).click();
+  await page.getByLabel("Choose a JPEG or PNG photo").setInputFiles({
+    name: "invalid.png",
+    mimeType: "image/png",
+    buffer: highResolution,
+  });
+  await expect(page.getByRole("alert")).toHaveText(
+    "Choose a valid JPEG or PNG photo up to 24 megapixels.",
+  );
+  await expect(page.getByRole("button", { name: "Play photo" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Back to Tipsoo Lake" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Tipsoo Lake" }),
+  ).toBeVisible();
+});

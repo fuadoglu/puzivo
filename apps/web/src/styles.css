@@ -106,8 +106,11 @@ button {
   position: relative;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
-  inline-size: min(100%, max(12rem, calc((100dvh - 12.5rem) * 2 / 3)));
-  aspect-ratio: 2 / 3;
+  inline-size: min(
+    100%,
+    max(12rem, calc((100dvh - 12.5rem) * var(--columns) / var(--rows)))
+  );
+  aspect-ratio: var(--columns) / var(--rows);
   flex-shrink: 0;
   direction: ltr;
   overflow: hidden;
@@ -137,7 +140,11 @@ button {
 
 .game[data-compact="true"] .board {
   margin-block-start: auto;
-  inline-size: min(100%, 13rem, max(6rem, calc((100dvh - 15.5rem) * 2 / 3)));
+  inline-size: min(
+    100%,
+    13rem,
+    max(6rem, calc((100dvh - 15.5rem) * var(--columns) / var(--rows)))
+  );
 }
 
 .board-controls {
@@ -213,4 +220,44 @@ button {
   color: var(--muted);
   margin-block: 0.75rem 0;
   font-size: 0.875rem;
+}
+
+.photo-navigation {
+  width: min(calc(100% - 2rem), 24rem);
+  margin-inline: auto;
+  padding-block-end: 1rem;
+}
+
+.photo-setup {
+  gap: 0.75rem;
+}
+
+.photo-setup h1,
+.photo-setup p {
+  margin: 0;
+}
+
+.photo-setup p {
+  color: var(--muted);
+}
+
+.photo-setup input,
+.photo-setup select {
+  max-width: 100%;
+  min-height: 3rem;
+  font: inherit;
+  accent-color: var(--accent);
+}
+
+.photo-setup select {
+  padding-inline: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+}
+
+.photo-preview {
+  align-self: center;
+  max-width: min(100%, 13rem);
+  height: auto;
+  border-radius: 0.85rem;
 }

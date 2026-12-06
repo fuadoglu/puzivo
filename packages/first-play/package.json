@@ -12,6 +12,10 @@
       "types": "./dist/session.d.ts",
       "default": "./dist/session.js"
     },
+    "./local-photo": {
+      "types": "./dist/local-photo.d.ts",
+      "default": "./dist/local-photo.js"
+    },
     "./sqlite": {
       "types": "./dist/sqlite.d.ts",
       "default": "./dist/sqlite.js"

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added local photo selection, a portrait crop and difficulty choices to offline Relax. The photo round is separate from the saved starter.
+
 - Persisted local starter moves atomically in IndexedDB and native SQLite. Verified crash recovery in Chromium and against the native storage statements in SQLite. Native app relaunch verification is pending.
 
 - Added one-finger drag, a drop target preview, and adjustable board placement to first play. Kept tap and keyboard controls. The physical-device usability check remains open.
