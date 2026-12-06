@@ -11,3 +11,7 @@ Source revision `7235ab504ada9ccdd23ecc85fa6675dacc5af7f2`. The web and Expo pla
 | Dependency audit | High threshold passed. Two existing moderate advisories remain in the workspace. |
 
 The review at 320 pixels showed that opening the catalog inherited the starter screen's scroll offset and hid the heading. The route transition now resets the scroll position and focuses the new heading. Both browser cases verify the heading is actually in the viewport. The native system switch and physical display and accessibility scenarios still need execution. P04-002 remains in progress. [Machine evidence](p04-player-appearance-2026-12-06.json).
+
+## Android release theme transition
+
+Revision `b43d5dbbdc720bc1cf94727c94fe0cca5b305246` passed on the Android 16 Pixel 6 emulator. The OS theme was changed to light, dark and back to light while the app was offline. The three captured screens each matched 18 of 18 expected background positions. The measured control-surface fractions were 3.16%, 3.91% and 3.16%, above the 0.50% detection threshold. Maestro verified the saved board, preview and relaunch in dark mode. The iOS appearance job is independent and remains open. [Android log](https://github.com/fuadoglu/puzivo/actions/runs/47650262787/job/146084448224) · [Machine evidence](p04-android-appearance-2026-12-06.json).

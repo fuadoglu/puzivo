@@ -352,7 +352,8 @@
       ],
       "status": "IN_PROGRESS",
       "evidence": [
-        "reports/verification/p04-player-appearance-2026-12-06.json"
+        "reports/verification/p04-player-appearance-2026-12-06.json",
+        "reports/verification/p04-android-appearance-2026-12-06.json"
       ],
       "spec": "docs/product/IDENTITY_GEO.md"
     },

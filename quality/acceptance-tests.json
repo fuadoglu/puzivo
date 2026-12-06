@@ -179,7 +179,8 @@
       "criteria": "Visual regression on phone sizes, long labels and RTL; no hidden controls.",
       "status": "NOT_VERIFIED",
       "evidence": [
-        "reports/verification/p04-player-appearance-2026-12-06.json"
+        "reports/verification/p04-player-appearance-2026-12-06.json",
+        "reports/verification/p04-android-appearance-2026-12-06.json"
       ]
     },
     {

@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 Android appearance and hand label accessibility
+
+Android release passed the offline light, dark and restored-light changes and reopened the saved board in dark mode. The iOS appearance job is still running. The hand toggle now shows the same short destination text used by its accessible name. The built web app passed 24 axe-core scans and 29 browser smoke cases across both engines. Both native exports passed, and a separate native release run checks the label change. Physical P03 checks and the P04 prerequisites remain open. [Android appearance](reports/verification/p04-android-appearance-2026-12-06.json) · [Hand label findings](reports/verification/2026-12-06-first-play-gestures.md#matching-the-visible-and-accessible-hand-labels) · [Native label retest](https://github.com/fuadoglu/puzivo/actions/runs/47651912833).
+
 ## 2026-12-06 required GitHub evidence audit passed
 
 The required Foundation job checked full history and recorded GitHub job metadata for both the broader verification branch and draft PR #2. The broader run also passed Workspace and Database. A throwaway copy of the PR source rejected an actual Android job substituted for the required iOS evidence. The evidence validator and iOS release budget update are on the draft PR. [Broader workflow](https://github.com/fuadoglu/puzivo/actions/runs/47650818995) · [Draft PR Foundation job](https://github.com/fuadoglu/puzivo/actions/runs/47651057788/job/146086965977).

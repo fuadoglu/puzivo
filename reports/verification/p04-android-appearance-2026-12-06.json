@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "revision": "b43d5dbbdc720bc1cf94727c94fe0cca5b305246",
+  "environment": "GitHub-hosted Ubuntu 24.04 x64, Android 16 Pixel 6 emulator, Gradle 9.4.1, Maestro 2.12.1, airplane mode with no active default network",
+  "checks": [
+    {
+      "id": "player-appearance-android-release",
+      "command": "bash scripts/check-native-first-play.sh android appearance",
+      "result": "A fresh release install saved a Tipsoo move offline. The Android system setting switched from light to dark and back to light. All three screenshots matched 18 of 18 background points and the shared control-surface color. The UI check confirmed the two saved cells in dark mode before and after relaunch and verified the preview toggle. The appearance step and job exited zero.",
+      "githubActions": {
+        "runId": 47650262787,
+        "jobId": 146084448224,
+        "jobName": "android appearance",
+        "stepName": "Verify offline system appearance"
+      },
+      "subjects": ["P04-002", "AT-L10N-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}
