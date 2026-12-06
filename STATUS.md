@@ -4,6 +4,8 @@
 
 The web starter cache rejects mixed releases and recovers on the next online visit after managed cache eviction. The saved puzzle reopened offline in Chromium and WebKit. This completes the web cache slice of P05-002. The licensed image pack, native storage checks and P03 prerequisites remain open. Twenty of 59 tasks are verified (33.9%). [Web cache evidence](reports/verification/2026-12-06-web-starter-cache.md).
 
+Twenty-two additional starter photographs have per-image public-domain records and measured portrait derivatives. Together with Tipsoo Lake they form a proposed 23-image pack. The owner decision and native catalog integration remain open. [Candidate report and preview](reports/verification/2026-12-06-starter-candidate-review.md).
+
 ## 2026-12-06 native reruns and localization
 
 Local language preference persistence passed the shared store and offline browser checks on the scoped branch. Native first play receives the ordered device languages through Expo. The release test for that branch and the additional reviewed catalogs remain open. The newer native photo fixture and reachable photo entry are being verified on PR #2. [Language preference evidence](reports/verification/2026-12-06-local-language-preference.md) · [P11 native matrix](https://github.com/fuadoglu/puzivo/actions/runs/47631598849).

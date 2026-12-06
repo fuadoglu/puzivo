@@ -1,0 +1,646 @@
+{
+  "reviewStatus": "AWAITING_OWNER_REVIEW",
+  "rightsCheckedOn": "2026-12-06",
+  "publisher": "National Park Service",
+  "processor": "curated-v1",
+  "candidates": [
+    {
+      "candidateId": "acadia-01",
+      "title": "Little Hunters Beach Cobblestones",
+      "park": "Acadia National Park",
+      "alt": "Dark rounded cobbles on a beach beneath a pale sky.",
+      "source": {
+        "assetId": "528f2494-8a58-4156-a27c-3d74cc8bdfe5",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/528f2494-8a58-4156-a27c-3d74cc8bdfe5",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/528f2494-8a58-4156-a27c-3d74cc8bdfe5/proxyhires.jpg",
+        "credit": "Sardius Stalker",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "3fc233d848afd48d4bbf64ac6b5f64fa38f05c044887bceb0c114cb5e3f4b0a6",
+        "width": 3360,
+        "height": 2240
+      },
+      "portrait": {
+        "crop": {
+          "left": 934,
+          "top": 1,
+          "width": 1492,
+          "height": 2238
+        },
+        "sha256": "b3a0d7d354cef02c0525b7c5752a3445791a6e620f9c68179e3df20f16ed4f20",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 304734,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "acadia-02",
+      "title": "Acadia's Coastline",
+      "park": "Acadia National Park",
+      "alt": "Sunlit cliffs and evergreen trees beside deep blue water.",
+      "source": {
+        "assetId": "f8ee530a-eb59-4c40-afd4-d279347c1329",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/f8ee530a-eb59-4c40-afd4-d279347c1329",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/f8ee530a-eb59-4c40-afd4-d279347c1329/proxyhires.jpg",
+        "credit": "Sardius Stalker",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "a607c37f5e4e64ce308a0e88ba0975453734e1f3d108ecbf981319872e7c2791",
+        "width": 3360,
+        "height": 2240
+      },
+      "portrait": {
+        "crop": {
+          "left": 934,
+          "top": 1,
+          "width": 1492,
+          "height": 2238
+        },
+        "sha256": "4cd167cbee046ce5894392ccdac45132b024d5f2d2796b5d02211970269cf899",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 359760,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "acadia-06",
+      "title": "Cave on Cadillac Cliffs Trail",
+      "park": "Acadia National Park",
+      "alt": "Layered stone framing a dark opening under a rock shelf.",
+      "source": {
+        "assetId": "7db006a0-566d-4013-b165-1e2923d10c2f",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/7db006a0-566d-4013-b165-1e2923d10c2f",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/7db006a0-566d-4013-b165-1e2923d10c2f/original.jpg",
+        "credit": "Sardius Stalker",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "7d63a04ec7d5b9b05339a6db7a0870a292c016a3526253c27933b8e63ba7e802",
+        "width": 2656,
+        "height": 1992
+      },
+      "portrait": {
+        "crop": {
+          "left": 664,
+          "top": 0,
+          "width": 1328,
+          "height": 1992
+        },
+        "sha256": "0f9018e870523b7f027cd15de48505f829d751b32f316bd00001e6adf6e66875",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 295438,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "acadia-07",
+      "title": "Monument Cove Waves",
+      "park": "Acadia National Park",
+      "alt": "White surf tracing the curve of a rocky cove.",
+      "source": {
+        "assetId": "9f968cfb-5dc2-4677-8cbd-d5deac5ab0fc",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/9f968cfb-5dc2-4677-8cbd-d5deac5ab0fc",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/9f968cfb-5dc2-4677-8cbd-d5deac5ab0fc/proxyhires.jpg",
+        "credit": "Sardius Stalker",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "4084bd86f680a66d3a874c376f5b367761f71053b4057f2e7a5faf54612254c4",
+        "width": 1500,
+        "height": 2000
+      },
+      "portrait": {
+        "crop": {
+          "left": 84,
+          "top": 1,
+          "width": 1332,
+          "height": 1998
+        },
+        "sha256": "8740e0d2597812a992a56292f35b8a7fe570ee4a36eab3b514f5224ad11cbe07",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 260420,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "rainier-00",
+      "title": "Wildflowers at Indian Henry's",
+      "park": "Mount Rainier National Park",
+      "alt": "Purple and white flowers in a meadow below a log cabin.",
+      "source": {
+        "assetId": "444fdade-65df-4ba2-a80c-735529c08e8b",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/444fdade-65df-4ba2-a80c-735529c08e8b",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/444fdade-65df-4ba2-a80c-735529c08e8b/original.jpg",
+        "credit": "NPS Photo",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "7fb667f5b12aa21d05a50b2be8e328af10c8e1841fd8c7a53d01c6fd098e48c7",
+        "width": 4032,
+        "height": 3024
+      },
+      "portrait": {
+        "crop": {
+          "left": 1008,
+          "top": 0,
+          "width": 2016,
+          "height": 3024
+        },
+        "sha256": "b9316673eb0ebcbb85e36250176dfe350b64f3759f8a93504b9a934c7eb008dd",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 346266,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "rainier-01",
+      "title": "Mount Rainier from Indian Henry's Hunting Ground",
+      "park": "Mount Rainier National Park",
+      "alt": "Evergreen trees framing a snowy peak under a blue sky.",
+      "source": {
+        "assetId": "7434ffdb-5a2c-4002-bea9-2c86855e40bb",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/7434ffdb-5a2c-4002-bea9-2c86855e40bb",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/7434ffdb-5a2c-4002-bea9-2c86855e40bb/proxyhires.jpg",
+        "credit": "NPS/C. Meleedy",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "21b9900713f6dab7ff0302be32f7a5ea7d41b097f0fece9470fa4d8ac3dde8a8",
+        "width": 1500,
+        "height": 2000
+      },
+      "portrait": {
+        "crop": {
+          "left": 84,
+          "top": 1,
+          "width": 1332,
+          "height": 1998
+        },
+        "sha256": "27c5f58482fa01267b9fbad5a92dda05c63c5e22a5b9249a64c4d57f722f5b31",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 299424,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "rainier-09",
+      "title": "Aurora Lake",
+      "park": "Mount Rainier National Park",
+      "alt": "A snow-covered mountain reflected in shallow water and moss.",
+      "source": {
+        "assetId": "051e4fca-330d-4607-821a-c22908b92baf",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/051e4fca-330d-4607-821a-c22908b92baf",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/051e4fca-330d-4607-821a-c22908b92baf/proxyhires.jpg",
+        "credit": "NPS Photo",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "33869e52409d0700e5c43f409520b6c1672e02218b96acb1505a2ccc7725b877",
+        "width": 2736,
+        "height": 1824
+      },
+      "portrait": {
+        "crop": {
+          "left": 760,
+          "top": 0,
+          "width": 1216,
+          "height": 1824
+        },
+        "sha256": "e7d1b17888c8a8197a41aab278e85bf0e243323a548c3577b65d85edc65ae93d",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 282372,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "rainier-16",
+      "title": "Cliff at Ipsut Pass on the Wonderland Trail",
+      "park": "Mount Rainier National Park",
+      "alt": "A misty rock wall above a green hillside path.",
+      "source": {
+        "assetId": "b6211386-da64-4ae1-afef-7752b6132afc",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/b6211386-da64-4ae1-afef-7752b6132afc",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/b6211386-da64-4ae1-afef-7752b6132afc/original.jpg",
+        "credit": "NPS/C. Roundtree",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "d7d686adc683e01f45a623557310af808a729153df482bdb07dec13db38dfc3f",
+        "width": 1500,
+        "height": 2000
+      },
+      "portrait": {
+        "crop": {
+          "left": 84,
+          "top": 1,
+          "width": 1332,
+          "height": 1998
+        },
+        "sha256": "6392e3676c49a7affa1fbfa15ac1a4fdf72f3144cbb1495cb452d89b60dfef38",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 266964,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "rainier-20",
+      "title": "Carbon River Bridge",
+      "park": "Mount Rainier National Park",
+      "alt": "A narrow wooden footbridge crossing between evergreen banks.",
+      "source": {
+        "assetId": "1d8fb749-ff2e-428f-88ae-84ac91693cdf",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/1d8fb749-ff2e-428f-88ae-84ac91693cdf",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/1d8fb749-ff2e-428f-88ae-84ac91693cdf/proxyhires.jpg",
+        "credit": "NPS/C. Meleedy",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "4b9ec300fcb6dd633107d941fab9949b97781c9d744a468d89ca3657fe405dee",
+        "width": 1500,
+        "height": 2000
+      },
+      "portrait": {
+        "crop": {
+          "left": 84,
+          "top": 1,
+          "width": 1332,
+          "height": 1998
+        },
+        "sha256": "a576b0c4c10efce7158557f2e0e97bc75d326687d777d85260ceaaee49ee374c",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 353978,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "rainier-26",
+      "title": "White River Patrol Cabin",
+      "park": "Mount Rainier National Park",
+      "alt": "A timber cabin in a clearing beneath green branches.",
+      "source": {
+        "assetId": "50b0638f-996a-40e0-a25a-95e061a55b60",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/50b0638f-996a-40e0-a25a-95e061a55b60",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/50b0638f-996a-40e0-a25a-95e061a55b60/proxyhires.jpg",
+        "credit": "NPS/I. Metzen",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "bf9737786209cc15088b64dd60b69f9908c50062019014fbaf99ffac189e2c5e",
+        "width": 2000,
+        "height": 3000
+      },
+      "portrait": {
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 2000,
+          "height": 3000
+        },
+        "sha256": "9e0111bbb1a4ed5e3294874afcd2371e04a6560afa2dc1efb672d3a8e8f4add3",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 307426,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "rainier-31",
+      "title": "Mount Rainier sunrise from Summerland",
+      "park": "Mount Rainier National Park",
+      "alt": "Orange sunlight illuminating a snowy peak behind dark firs.",
+      "source": {
+        "assetId": "3312bb75-55d6-4b7f-8927-ea70bd30a62c",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/3312bb75-55d6-4b7f-8927-ea70bd30a62c",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/3312bb75-55d6-4b7f-8927-ea70bd30a62c/original.jpg",
+        "credit": "NPS/C. Meleedy",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "897b4a55f9b0eb864e7940af39108abb0c64aaece2f3cd45e35782c1542a7100",
+        "width": 4032,
+        "height": 3024
+      },
+      "portrait": {
+        "crop": {
+          "left": 1008,
+          "top": 0,
+          "width": 2016,
+          "height": 3024
+        },
+        "sha256": "7dbc5256ee7229e6d02caa6df13ca25ce0e67dd12e3692182dd43f4465d6b936",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 128604,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "yellowstone-19",
+      "title": "Beehive Geyser, Upper Geyser Basin",
+      "park": "Yellowstone National Park",
+      "alt": "A tall white geyser plume against a slate-blue sky.",
+      "source": {
+        "assetId": "dc92bbaa-1dd8-b71b-0b6c-ba3a46976433",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/dc92bbaa-1dd8-b71b-0b6c-ba3a46976433",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/DC92BBAA-1DD8-B71B-0B6CBA3A46976433/original.jpg",
+        "credit": "NPS/Jim Peaco",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "b10eb8ded554dbafaa974c9404f8f88add803c5b3e9ac004792507b4781df0ce",
+        "width": 1336,
+        "height": 2000
+      },
+      "portrait": {
+        "crop": {
+          "left": 2,
+          "top": 1,
+          "width": 1332,
+          "height": 1998
+        },
+        "sha256": "08f0df77f23a3f3a7bbe42432b3c1c8eef756c4f91fd3d373e2c52e6f7d6ba0c",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 94996,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "yellowstone-31",
+      "title": "Grotto Geyser, Upper Geyser Basin",
+      "park": "Yellowstone National Park",
+      "alt": "Steam drifting past pale mineral formations and evergreen trees.",
+      "source": {
+        "assetId": "dceff041-1dd8-b71b-0b3d-93ba3604fbb2",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/dceff041-1dd8-b71b-0b3d-93ba3604fbb2",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/DCEFF041-1DD8-B71B-0B3D93BA3604FBB2/original.jpg",
+        "credit": "NPS/Jim Peaco",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "26df738d39814657f1992ccb4b6de8dfea0150b8edc7a3b62cb73fa64c940751",
+        "width": 3600,
+        "height": 2428
+      },
+      "portrait": {
+        "crop": {
+          "left": 991,
+          "top": 0,
+          "width": 1618,
+          "height": 2427
+        },
+        "sha256": "83cdde1780b90f02059a8abe6460484c591ab1959b129342b77b4b3e2953d710",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 210018,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "yellowstone-39",
+      "title": "Aerial view of Excelsior Geyser and Grand Prismatic Spring, Midway Geyser Basin",
+      "park": "Yellowstone National Park",
+      "alt": "An aerial view of turquoise hot springs edged in orange and gold.",
+      "source": {
+        "assetId": "dd3611c6-1dd8-b71b-0bb4-68317c62b8f7",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/dd3611c6-1dd8-b71b-0bb4-68317c62b8f7",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/DD3611C6-1DD8-B71B-0BB468317C62B8F7/original.jpg",
+        "credit": "NPS/Jim Peaco",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "bbd42129f029977f4b057928909d3bb927b6eb57952a715a522e7670a4416c88",
+        "width": 3504,
+        "height": 2336
+      },
+      "portrait": {
+        "crop": {
+          "left": 974,
+          "top": 1,
+          "width": 1556,
+          "height": 2334
+        },
+        "sha256": "ba16fba9a65345d2f8be072aef37aa7e856f22cac1961f2189e97b336b316f1d",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 239840,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "zion-00",
+      "title": "Temples and Towers at Sunrise",
+      "park": "Zion National Park",
+      "alt": "Sunlit red and cream cliffs rising above a green valley.",
+      "source": {
+        "assetId": "9863d408-155d-451f-67df-89cc4a0175b1",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/9863d408-155d-451f-67df-89cc4a0175b1",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/9863D408-155D-451F-67DF89CC4A0175B1/original.jpg",
+        "credit": "NPS Photo / Rebecca Alfafara",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "1bd46ab7a653d4fe334d9e4ee59658a92e76d61a158cea1004ba33d9b699fee9",
+        "width": 3648,
+        "height": 2736
+      },
+      "portrait": {
+        "crop": {
+          "left": 912,
+          "top": 0,
+          "width": 1824,
+          "height": 2736
+        },
+        "sha256": "20d874f8db6d869fccc58558be58d98241ea6d050501832dfbcbdbb7902bad52",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 181730,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "zion-03",
+      "title": "The Great White Throne",
+      "park": "Zion National Park",
+      "alt": "A steep sandstone tower with plants at the base of a ravine.",
+      "source": {
+        "assetId": "986f0dbf-155d-451f-6750-8de74fd4c294",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/986f0dbf-155d-451f-6750-8de74fd4c294",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/986F0DBF-155D-451F-67508DE74FD4C294/original.jpg",
+        "credit": "NPS Photo / Christopher Gezon",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "4229848dcc968f7141b199899d87abdaf6d9c99db303cf269700e72fbbf4358a",
+        "width": 1736,
+        "height": 3168
+      },
+      "portrait": {
+        "crop": {
+          "left": 0,
+          "top": 282,
+          "width": 1736,
+          "height": 2604
+        },
+        "sha256": "0f9a9280372f6e89c0f062dd137982af5940b77d2bb4cb8f18acd58444ef2209",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 355106,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "zion-09",
+      "title": "Moonlight on The Sentinel",
+      "park": "Zion National Park",
+      "alt": "Moonlit orange cliffs and a dark pool below a gray sky.",
+      "source": {
+        "assetId": "97649394-155d-451f-67b0-24e3638b7a67",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/97649394-155d-451f-67b0-24e3638b7a67",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/97649394-155D-451F-67B024E3638B7A67/original.jpg",
+        "credit": "NPS Photo / Jonathan Fortner",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "deb148f7487eb4c7ca6efab4980f1b642a2c57fe6d133f9b36d29a3ad56629cc",
+        "width": 2332,
+        "height": 3499
+      },
+      "portrait": {
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 2332,
+          "height": 3498
+        },
+        "sha256": "0a0528a8ba91f03a99682fafae61941a21ddbb0f6f823c4d1b1259c7178e7773",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 96084,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "zion-17",
+      "title": "The Narrows",
+      "park": "Zion National Park",
+      "alt": "Green ferns at the edge of a stream between narrow canyon walls.",
+      "source": {
+        "assetId": "96ed950b-155d-451f-6740-c3e0b38e4082",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/96ed950b-155d-451f-6740-c3e0b38e4082",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/96ED950B-155D-451F-6740C3E0B38E4082/original.jpg",
+        "credit": "NPS Photo",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "311c26e109f72a4abaf296d6647605d70e0e4674a175257db1b00126a70d4807",
+        "width": 2336,
+        "height": 3504
+      },
+      "portrait": {
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 2336,
+          "height": 3504
+        },
+        "sha256": "650b17071c4de6b98ea7d1f329144e26f296ae1ba27149746b6f03bce20c2ece",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 338526,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "zion-23",
+      "title": "Waterfall at Temple of Sinawava",
+      "park": "Zion National Park",
+      "alt": "A slender waterfall on a rust-colored canyon wall.",
+      "source": {
+        "assetId": "985e465c-155d-451f-6705-198daa3d4208",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/985e465c-155d-451f-6705-198daa3d4208",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/985E465C-155D-451F-6705198DAA3D4208/original.jpg",
+        "credit": "NPS Photo / Rebecca Alfafara",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "e449e7bff065e2ebf0c3f10ee5a59ad48bc987ba9b0f1a46c6e971a6f3d9bf32",
+        "width": 2736,
+        "height": 3648
+      },
+      "portrait": {
+        "crop": {
+          "left": 152,
+          "top": 0,
+          "width": 2432,
+          "height": 3648
+        },
+        "sha256": "d0db92f63cd0dd9a8503f58f4da9e80b712875e8bb8dcc7bfa2e97561d4090f0",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 245356,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "zion-28",
+      "title": "Virgin River in Winter",
+      "park": "Zion National Park",
+      "alt": "Snowy rocks and a winding river beneath sandstone peaks.",
+      "source": {
+        "assetId": "9897e8ac-155d-451f-675e-eb78d9381263",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/9897e8ac-155d-451f-675e-eb78d9381263",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/9897E8AC-155D-451F-675EEB78D9381263/original.jpg",
+        "credit": "NPS Photo / Christopher Gezon",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "0617f8cbac98994dd0bc3cdaec5bd15093eac6eb8b970b9d236913159f59b38f",
+        "width": 1406,
+        "height": 2100
+      },
+      "portrait": {
+        "crop": {
+          "left": 3,
+          "top": 0,
+          "width": 1400,
+          "height": 2100
+        },
+        "sha256": "c73819de414b73d0425bb6a02b316089d65f97c3447b22f1459dcfd8018e8b57",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 294056,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "zion-32",
+      "title": "Upper Emerald Pool in Autumn",
+      "park": "Zion National Park",
+      "alt": "Golden leaves below a tall, curved sandstone alcove.",
+      "source": {
+        "assetId": "9882ad70-155d-451f-679c-911afcc1022d",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/9882ad70-155d-451f-679c-911afcc1022d",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/9882AD70-155D-451F-679C911AFCC1022D/original.jpg",
+        "credit": "NPS Photo / Christopher Gezon",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "4de04d409fea071f3cfa0b2d365532aaedc9b270cd8efdfc8886c4f6f652348c",
+        "width": 1321,
+        "height": 2100
+      },
+      "portrait": {
+        "crop": {
+          "left": 0,
+          "top": 60,
+          "width": 1320,
+          "height": 1980
+        },
+        "sha256": "1efc53ca7c81abe6c24bd46a50e3fdf5edddaca1dfbef0e5716d0cb3b73bc5a5",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 342054,
+        "mime": "image/webp"
+      }
+    },
+    {
+      "candidateId": "zion-33",
+      "title": "Virgin River in Autumn",
+      "park": "Zion National Park",
+      "alt": "Yellow autumn trees and a curving river between sandstone cliffs.",
+      "source": {
+        "assetId": "98850c2a-155d-451f-6796-e6cc5f345618",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/98850c2a-155d-451f-6796-e6cc5f345618",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/98850C2A-155D-451F-6796E6CC5F345618/original.jpg",
+        "credit": "NPS Photo / Christopher Gezon",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "4ce1d19e3f10bf96ea6fedc0b0c429fa3b107a84052293543740c57a6170ea88",
+        "width": 1575,
+        "height": 2100
+      },
+      "portrait": {
+        "crop": {
+          "left": 87,
+          "top": 0,
+          "width": 1400,
+          "height": 2100
+        },
+        "sha256": "7305f1380f26f0a955eae877f11bb64262de1ceb210a86f56d38f18b9735a5b8",
+        "width": 1080,
+        "height": 1620,
+        "bytes": 357932,
+        "mime": "image/webp"
+      }
+    }
+  ]
+}
