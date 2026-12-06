@@ -175,7 +175,7 @@
       "task": "P04-001",
       "test": "AT-L10N-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "PUZ-L10N-002",

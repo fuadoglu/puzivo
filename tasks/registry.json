@@ -324,8 +324,10 @@
       "acceptanceTests": [
         "AT-L10N-001"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "reports/verification/p04-locale-draft-expansion-2026-12-06.json"
+      ],
       "spec": "docs/product/IDENTITY_GEO.md"
     },
     {

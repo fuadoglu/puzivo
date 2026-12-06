@@ -167,7 +167,9 @@
       "requirement": "PUZ-L10N-001",
       "criteria": "Mixed device/geo test vectors and 30 locale key completeness; locale never changes geo.",
       "status": "NOT_VERIFIED",
-      "evidence": []
+      "evidence": [
+        "reports/verification/p04-locale-draft-expansion-2026-12-06.json"
+      ]
     },
     {
       "id": "AT-L10N-002",

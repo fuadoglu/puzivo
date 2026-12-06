@@ -53,3 +53,5 @@ The development smoke now handles the exact launch prompt on iOS. The Android wo
 2026-12-06. Prepared and measured a 23-image starter pack using the current Tipsoo puzzle and 22 additional public-domain National Park Service photographs. The source and output checks passed and the owner approved the selected crops and credits. Pack acceptance remains open. [Review report and preview](../reports/verification/2026-12-06-starter-candidate-review.md).
 
 2026-12-06. The approved pack is wired into Relax. Both browser engines passed offline catalog play and reopening without affecting the current starter board. Both native exports include all 23 portraits. Native release execution and P03 acceptance still determine P05-002 promotion. [Pack verification](../reports/verification/2026-12-06-offline-starter-pack.md).
+
+2026-12-06. Added review drafts for Arabic and both Chinese scripts. The current player surface now has six complete key sets. The release catalogs and P03 prerequisites retain their existing approval requirements. [Locale verification](../reports/verification/2026-12-06-locale-draft-expansion.md).

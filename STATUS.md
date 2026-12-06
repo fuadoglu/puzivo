@@ -1,10 +1,14 @@
 # Project status
 
+## 2026-12-06 player locale review
+
+Arabic, Simplified Chinese and Traditional Chinese drafts cover all 55 player messages, including the offline catalog controls. With English, Azerbaijani and Turkish, six of the 30 candidate locales now have complete key sets for this surface. The release bundles still ship English. P04-001 is in progress. [Locale verification](reports/verification/2026-12-06-locale-draft-expansion.md).
+
 ## 2026-12-06 web offline catalog checkpoint
 
 The web starter cache rejects mixed releases and recovers on the next online visit after managed cache eviction. The saved puzzle reopened offline in Chromium and WebKit. This completes the web cache slice of P05-002. The licensed image pack, native storage checks and P03 prerequisites remain open. Twenty of 59 tasks are verified (33.9%). [Web cache evidence](reports/verification/2026-12-06-web-starter-cache.md).
 
-The owner approved the 23-image starter pack and the recorded credits. The pack is playable in Relax on web and mobile source builds, with separate saved progress for each portrait. Chromium and WebKit reopened a catalog round offline and restored Tipsoo Lake independently. Android and iOS exports matched all 23 image hashes. P05-002 is in progress pending native release acceptance and its existing P03 prerequisites. [Pack manifest](assets/starter/pack.json) · [Verification](reports/verification/2026-12-06-offline-starter-pack.md).
+The owner approved the 23-image starter pack and the recorded credits. The pack is playable in Relax on web and mobile source builds, with separate saved progress for each portrait. Chromium and WebKit reopened a catalog round offline and restored Tipsoo Lake independently. Android and iOS exports matched all 23 image hashes. P05-002 is in progress pending native release acceptance and its existing P03 prerequisites. [Pack manifest](assets/starter/pack.json) · [Verification](reports/verification/2026-12-06-offline-starter-pack.md) · [Native catalog run](https://github.com/fuadoglu/puzivo/actions/runs/47634698769).
 
 ## 2026-12-06 native reruns and localization
 
