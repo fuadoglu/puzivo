@@ -84,6 +84,73 @@ test("system appearance changes preserve the board and keep enlarged RTL control
   }
 });
 
+for (const direction of ["ltr", "rtl"]) {
+  test(`the offline curated puzzle reflows at 200% text in ${direction}`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      hasTouch: true,
+      isMobile: true,
+      viewport: { width: 320, height: 568 },
+    });
+    try {
+      const page = await context.newPage();
+      await page.goto(origin);
+      await page.waitForFunction(
+        () => navigator.serviceWorker.controller !== null,
+      );
+      const root = page.locator("html");
+      await expect(root).toHaveCSS("font-size", "16px");
+      await root.evaluate((element, dir) => {
+        element.dir = dir;
+        element.style.fontSize = "32px";
+      }, direction);
+      await context.setOffline(true);
+
+      const catalog = page.getByRole("button", { name: "Offline puzzles" });
+      await catalog.tap();
+      const title = "Little Hunters Beach Cobblestones";
+      await page.getByRole("button", { name: title }).tap();
+      const heading = page.getByRole("heading", { name: title });
+      await expect(heading).toHaveCSS("font-size", "48px");
+      expect(
+        await heading.evaluate((element) => {
+          const headingBounds = element.getBoundingClientRect();
+          const sectionBounds = element
+            .closest("section")
+            ?.getBoundingClientRect();
+          return (
+            sectionBounds &&
+            headingBounds.left >= sectionBounds.left &&
+            headingBounds.right <= sectionBounds.right
+          );
+        }),
+      ).toBe(true);
+      expect(await root.evaluate((element) => element.scrollWidth)).toBe(320);
+
+      const compact = page.getByRole("button", { name: "Compact board" });
+      await compact.tap();
+      await expect(compact).toHaveAttribute("aria-pressed", "true");
+      const [first, second] = await Promise.all([
+        piece(page, 0).boundingBox(),
+        piece(page, 1).boundingBox(),
+      ]);
+      if (!first || !second) throw new Error("Missing piece bounds");
+      expect(first.x).toBeLessThan(second.x);
+      expect(first.width).toBeGreaterThanOrEqual(48);
+      expect(await root.evaluate((element) => element.scrollWidth)).toBe(320);
+      await piece(page, 0).tap();
+      await expect(piece(page, 0)).toHaveAttribute("aria-pressed", "true");
+      await page.getByRole("button", { name: "Back to offline puzzles" }).tap();
+      await expect(
+        page.getByRole("heading", { name: "Offline puzzles" }),
+      ).toBeVisible();
+    } finally {
+      await context.close();
+    }
+  });
+}
+
 test("the approved photo pack opens and resumes a separate puzzle offline", async ({
   context,
   page,

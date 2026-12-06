@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kept long curated puzzle titles within the web layout at 200% text size on small screens.
+
 - Cancelled a web puzzle drag when a second finger lands outside the board. The selected tile and board stay in place.
 
 - Kept the solved image, storage warning and replay available when a curated puzzle can only run in memory. The saved-round completion message now follows the shared session state on web and mobile.
