@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 platform="${1:-}"
+suite="${2:-first-play}"
 device="${PUZIVO_SIMULATOR_ID:?Set the disposable simulator or emulator ID}"
 scratch="${RUNNER_TEMP:?Set the CI runner temporary directory}"
 app_id=me.puzivo.app
@@ -15,6 +16,7 @@ checks_failed=0
 
 test "${GITHUB_ACTIONS:-}" = true
 test ! -e apps/mobile/app/native-module-smoke.tsx
+case "$suite" in first-play|appearance) ;; *) exit 2 ;; esac
 
 cleanup() {
   code=$?
@@ -139,6 +141,10 @@ case "$platform" in
 esac
 
 install_clean
+if [[ "$suite" == appearance ]]; then
+  node scripts/check-native-appearance.mjs "$platform" "$device" "$scratch/puzivo-native-appearance"
+  exit 0
+fi
 run_suite first-play tests/native first-play.yaml
 
 install_clean
