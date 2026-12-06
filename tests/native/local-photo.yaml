@@ -14,7 +14,7 @@ appId: me.puzivo.app
       platform: Android
     commands:
       - tapOn:
-          id: '.*:id/(icon_thumbnail|thumbnail)'
+          id: ".*:id/(icon_thumbnail|thumbnail)"
           index: 0
           optional: true
 - runFlow:
@@ -30,7 +30,7 @@ appId: me.puzivo.app
       notVisible: Crop position
     commands:
       - tapOn:
-          text: '(Photo|Image)(,| taken ).*'
+          text: "(Photo|Image)(,| taken ).*"
           index: 0
           optional: true
 - extendedWaitUntil:

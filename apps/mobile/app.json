@@ -21,7 +21,11 @@
       "bundleIdentifier": "me.puzivo.app"
     },
     "android": {
-      "package": "me.puzivo.app"
+      "package": "me.puzivo.app",
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     }
   }
 }
