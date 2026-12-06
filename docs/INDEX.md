@@ -50,3 +50,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Autosave before completion](adr/0022-autosave-before-completion.md) describes the persistence dependency and local storage boundaries.
 
 [Local photo rounds](adr/0023-local-photo-round.md) documents the offline picker, crop and temporary image lifecycle.
+
+[Local language preference](adr/0024-local-language-preference.md) records device language selection, persistence and the separation from account, ad and ranking geography.

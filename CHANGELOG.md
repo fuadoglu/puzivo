@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added local language preference persistence, device-language fallback, and a selector for reviewed catalogs. English remains the only released catalog.
+
 - Shared player messages across the web and native starter and local photo screens. Prepared Azerbaijani and Turkish drafts for language review. The player continues to use the shipped English catalog.
 
 - Fixed compact web board and control placement for left and right hands under right-to-left page direction.
