@@ -42,3 +42,5 @@ The current [verification report](../reports/verification/2026-12-04.md) and [lo
 [Ranked transaction decisions](adr/0018-p06-ranked-transactions.md) cover server-derived nonces, replay validation and atomic score awards.
 
 [Control Center roles](adr/0019-control-center-roles.md) defines staff MFA, role scope and the role audit boundary.
+
+[Local curated pipeline](adr/0020-local-curated-pipeline.md) describes queue, image normalization and revision boundaries.

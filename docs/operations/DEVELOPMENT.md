@@ -37,3 +37,19 @@ The league fixture checks roster isolation, role changes, ownership transfer, in
 The advertising fixture enrolls TOTP with disposable Supabase Auth and verifies MFA and advertiser scope through the Worker and PostgREST. It checks exact budgets, stale-version races, audit records and emergency pause. Player delivery remains fail-closed. To configure a local administration frontend, set the Worker’s separate `ADMIN_WEB_ORIGIN` for campaign CORS.
 
 The Worker also implements public `GET /v1/bootstrap` and `GET /v1/countries`, and authenticated `GET /v1/challenges` and `GET /v1/sessions/{id}/result`. Use an active Supabase player profile for competition reads. Existing local game startup remains independent of these routes.
+
+## Local curated media
+
+Use `pnpm --filter @puzivo/media-pipeline... build` before running the operator CLI. Choose a dedicated mode-0700 work directory outside the repository. The CLI creates the directory when it is absent.
+
+```sh
+pnpm --filter @puzivo/media-pipeline media enqueue "$media_dir" "$batch_manifest"
+pnpm --filter @puzivo/media-pipeline media list "$media_dir"
+pnpm --filter @puzivo/media-pipeline media process-next "$media_dir"
+pnpm --filter @puzivo/media-pipeline media preview "$media_dir" "$asset_id" 1 "$preview_webp"
+pnpm --filter @puzivo/media-pipeline media prepare "$media_dir" "$asset_id" 1 "$release_candidate_json"
+```
+
+The manifest is an array of up to 50 objects with `assetId`, `revision`, `title`, a relative `file` and `rights` containing `license`, `sourceUrl`, `credit`, `reviewedBy`, `reviewedAt` and `expiresAt`. Timestamps use ISO UTC with milliseconds. A perpetual review has a null expiry. Asset revisions begin at 1. An optional `crop` sets integer `left`, `top`, `width` and `height` in oriented source pixels. The crop must be within the image and exactly 2:3.
+
+Every import emits its per-file outcome on stderr and a JSON array on stdout. Exit 2 means part of the batch was rejected. Re-run the same manifest to resume accepted entries without duplicate jobs. For a changed crop or rights record, increment the revision. Inspection and processing commands use the local queue without a network service. Process one job per invocation and use `list` to review rejected or terminal items. A successful preview emits the real normalized thumbnail. Preparation writes a new local file with provenance, both digests, both normalized WebP images and the six profiles. Store the work directory and candidate artifacts privately.
