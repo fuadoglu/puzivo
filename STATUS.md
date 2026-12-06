@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 iOS replay checkpoint
+
+iOS development passed. The iPhone 17 simulator release build completed the starter puzzle after a clean install with network egress blocked. The replay step opened the local photo screen and stopped the later picker check. Replay now has a separate safe-area button and the test waits for the reset board. P11-001 is still in progress. [Failure evidence and correction](plans/P11-001.md).
+
 ## 2026-12-06 native reruns and localization
 
 Local language preference persistence passed the shared store and offline browser checks on the scoped branch. Native first play receives the ordered device languages through Expo. The release test for that branch and the additional reviewed catalogs remain open. The newer native photo fixture and reachable photo entry are being verified on PR #2. [Language preference evidence](reports/verification/2026-12-06-local-language-preference.md) · [P11 native matrix](https://github.com/fuadoglu/puzivo/actions/runs/47631598849).

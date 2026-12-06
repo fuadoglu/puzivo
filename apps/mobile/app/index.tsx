@@ -160,26 +160,28 @@ export default function Home() {
           <View style={styles.footer}>
             <Text style={styles.muted}>{messages.starterCredit}</Text>
             {complete && (
-              <>
-                <Text accessibilityLiveRegion="polite" style={styles.mode}>
-                  {messages.puzzleComplete}
-                </Text>
-                <Pressable
-                  accessibilityRole="button"
-                  style={[styles.button, styles.activeButton]}
-                  onPress={() => {
-                    void firstPlaySession.change(startFirstPlay);
-                  }}
-                >
-                  <Text style={styles.activeText}>{messages.playAgain}</Text>
-                </Pressable>
-              </>
+              <Text accessibilityLiveRegion="polite" style={styles.mode}>
+                {messages.puzzleComplete}
+              </Text>
             )}
           </View>
           <LanguagePicker />
         </ScrollView>
       </GestureDetector>
       <View style={styles.photoAction}>
+        {complete && (
+          <Pressable
+            testID="starter-replay"
+            accessibilityRole="button"
+            disabled={phase === "saving"}
+            style={[styles.button, styles.activeButton]}
+            onPress={() => {
+              void firstPlaySession.change(startFirstPlay);
+            }}
+          >
+            <Text style={styles.activeText}>{messages.playAgain}</Text>
+          </Pressable>
+        )}
         <Pressable
           testID="starter-local-photo"
           accessibilityRole="button"
@@ -199,6 +201,9 @@ const styles = StyleSheet.create({
   photoAction: {
     alignSelf: "center",
     alignItems: "flex-start",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
     width: "100%",
     maxWidth: 464,
     paddingHorizontal: 16,
