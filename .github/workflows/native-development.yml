@@ -173,24 +173,16 @@ jobs:
           path: |
             ${{ runner.temp }}/puzivo-maestro/**/*.png
             ${{ runner.temp }}/puzivo-maestro/**/commands-*.json
-      - name: Save failed native release test artifacts
-        if: failure() && matrix.check == 'first-play'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ${{ matrix.platform }}-photo-ui
-          path: |
-            ${{ runner.temp }}/puzivo-maestro-first-play/**/*.png
-            ${{ runner.temp }}/puzivo-maestro-first-play/**/commands-*.json
-            ${{ runner.temp }}/puzivo-maestro-photo/**/*.png
-            ${{ runner.temp }}/puzivo-maestro-photo/**/commands-*.json
           retention-days: 3
           if-no-files-found: ignore
-      - name: Save failed native photo test artifacts
+      - name: Save failed native release test artifacts
         if: failure() && matrix.check == 'first-play'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.platform }}-local-photo-ui
           path: |
+            ${{ runner.temp }}/puzivo-maestro-first-play/**/*.png
+            ${{ runner.temp }}/puzivo-maestro-first-play/**/commands-*.json
             ${{ runner.temp }}/puzivo-maestro-photo/**/*.png
             ${{ runner.temp }}/puzivo-maestro-photo/**/commands-*.json
           retention-days: 3
