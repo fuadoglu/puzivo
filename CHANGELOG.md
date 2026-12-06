@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Kept long curated puzzle titles within the web layout at 200% text size on small screens.
+- Kept the web header and long curated puzzle titles within the layout at 200% text size on small screens.
 
 - Cancelled a web puzzle drag when a second finger lands outside the board. The selected tile and board stay in place.
 

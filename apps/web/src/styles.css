@@ -19,8 +19,10 @@ button {
 
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  row-gap: 0.25rem;
   max-inline-size: 66rem;
   padding: 0.9rem 0;
   margin-inline: auto;

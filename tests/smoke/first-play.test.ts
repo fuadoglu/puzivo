@@ -113,6 +113,17 @@ for (const direction of ["ltr", "rtl"]) {
       await page.getByRole("button", { name: title }).tap();
       const heading = page.getByRole("heading", { name: title });
       await expect(heading).toHaveCSS("font-size", "48px");
+      const header = page.locator(".site-header");
+      await expect(header.getByText("Relax")).toHaveCSS("font-size", "28px");
+      expect(
+        await header.evaluate((element) => {
+          const bounds = element.getBoundingClientRect();
+          return Array.from(element.children).every((child) => {
+            const item = child.getBoundingClientRect();
+            return item.left >= bounds.left && item.right <= bounds.right;
+          });
+        }),
+      ).toBe(true);
       expect(
         await heading.evaluate((element) => {
           const headingBounds = element.getBoundingClientRect();
