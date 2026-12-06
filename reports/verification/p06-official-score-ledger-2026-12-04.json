@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "revision": "0b04b0a3700c4f1069381599567104516f20e591",
+  "environment": "macOS arm64 with pinned disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "p06-official-score-ledger-integrity",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "333 assertions passed on each migration path with seventeen additive rollbacks, thirteen restore checks, and seven accounting concurrency checks. A prior accepted result kept its score after upgrade, backfill and restore.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-official-score-ledger-http",
+      "command": "PUZIVO_SMOKE_GATEWAY_PORT=54849 bash scripts/check-read-integration.sh",
+      "result": "Existing real Supabase official session-result polling and all signed HTTP suites passed with the score migration, including disabled UGC and ads.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

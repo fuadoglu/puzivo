@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "revision": "89943fa5be2d80f985d10c73b984bf5980c58147",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2 and pnpm 11.27.0",
+  "checks": [
+    {
+      "id": "foundation-validation",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "Validated 59 requirements, 59 tasks, 59 acceptance tests, nine gates and 71 operations. Thirteen foundation tests passed.",
+      "subjects": [
+        "G0"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "owner-constraint-review",
+      "command": "git diff --exit-code origin/main -- PRODUCT_CONSTITUTION.md",
+      "result": "The constitution matched the original branch. Reviewed the specifications against the release and policy boundaries in ADR-0003.",
+      "subjects": [
+        "G0"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "decision-register",
+      "command": "rg -n 'Open before affected release|Engineering choices pending evidence' docs/operations/OWNER_DECISIONS.md",
+      "result": "The owner and engineering approval items remain documented.",
+      "subjects": [
+        "G0"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "engine-safety",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "Portrait coordinates, immutable swaps, group footprints, seam recomputation, replay validation and Relax wave tests passed.",
+      "subjects": [
+        "P02-001",
+        "AT-GAME-001",
+        "P02-002",
+        "AT-GAME-002",
+        "P02-003",
+        "AT-GAME-003",
+        "P02-005",
+        "AT-GAME-005",
+        "P02-006",
+        "AT-GAME-006"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "generator-properties",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "100,000 seeded production-engine cases across all six grids passed permutation, group cost and constructive solution checks.",
+      "subjects": [
+        "P02-002",
+        "AT-GAME-002",
+        "P02-004",
+        "AT-GAME-004",
+        "G2"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "node-golden-vectors",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "The production generator matched all 24 reference vectors on Node.",
+      "subjects": [
+        "P02-004",
+        "AT-GAME-004",
+        "G2"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "browser-golden-vectors",
+      "command": "pnpm test:browser",
+      "result": "Chromium loaded compiled engine ESM and matched all 24 vectors.",
+      "subjects": [
+        "P02-004",
+        "AT-GAME-004",
+        "G2"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "hermes-golden-vectors",
+      "command": "HERMES_BIN=<matching-runtime> pnpm test:hermes",
+      "result": "A standalone Hermes build from pinned source 9a115f15785851f4ff2747ebb090ddd066fc8ad2 matched all 24 vectors.",
+      "subjects": [
+        "P02-004",
+        "AT-GAME-004",
+        "G2"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

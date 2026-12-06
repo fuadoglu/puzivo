@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "revision": "9a6a10c2c25a82efcdc263394d5bb296fed796e7",
+  "environment": "macOS arm64 with pinned disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "p06-ranking-country-history-integrity",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "348 assertions passed on each migration path, eighteen additive rollbacks, fourteen restore assertions and seven direct-ad concurrency checks. Prior assigned country and locale survived migration and restoration.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-ranking-country-history-http",
+      "command": "PUZIVO_SMOKE_GATEWAY_PORT=54850 bash scripts/check-read-integration.sh",
+      "result": "Existing verified Auth and PostgREST suites passed, including geography bootstrap, scoped profiles and rejection of ranking-country fields on the profile preference route.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

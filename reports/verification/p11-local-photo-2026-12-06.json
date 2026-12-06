@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "revision": "6830dcb72cb14fe8072cca807e07fa1c79aaf6e7",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, Expo SDK 58, Playwright Chromium and WebKit",
+  "checks": [
+    {
+      "id": "local-photo-browser-privacy",
+      "command": "pnpm test:browser && pnpm exec playwright test --browser=webkit tests/smoke/local-photo.test.ts",
+      "result": "Chromium passed ten smoke tests and WebKit passed the three local photo cases. The local flow emitted no HTTP requests online or offline. Starter progress remained, closed photo blobs were revoked, oversized PNG input failed before decoding and a JPEG produced a 24-piece square-cell board.",
+      "subjects": [
+        "P11-001",
+        "AT-PRIVATE-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "local-photo-ios-queued-at-browser-checkpoint",
+      "command": "bash scripts/check-native-first-play.sh ios",
+      "result": "The Expo export and typecheck passed. The full system photo picker and offline solve on the iOS simulator have been queued.",
+      "subjects": [
+        "P11-001",
+        "AT-PRIVATE-001"
+      ],
+      "outcome": "NOT_VERIFIED",
+      "exitCode": null
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+appId: me.puzivo.app
+---
+- runFlow: prepare-saved-starter.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - addMedia:
+          - ./puzivo-ci-photo.png
+- extendedWaitUntil:
+    visible:
+      id: starter-local-photo
+    timeout: 30000
+- tapOn:
+    id: starter-local-photo
+- assertVisible: Your photo stays on this device.
+- tapOn: Choose a photo
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          id: ".*:id/(icon_thumbnail|thumbnail)"
+          index: 0
+          optional: true
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          id: PXGGridLayout-Info
+          index: 0
+          optional: true
+- runFlow:
+    when:
+      notVisible: Crop position
+    commands:
+      - tapOn:
+          text: "(Photo|Image)(,| taken ).*"
+          index: 0
+          optional: true
+- extendedWaitUntil:
+    visible: Cropped photo preview
+    timeout: 30000
+- tapOn: Right
+- scrollUntilVisible:
+    element: Play photo
+    direction: DOWN
+    timeout: 30000
+- tapOn: Play photo
+- assertVisible: My photo
+- evalScript: ${output.photoCell = 0}
+- repeat:
+    times: 5
+    while:
+      notVisible: Puzzle complete
+    commands:
+      - tapOn:
+          text: ${"Piece " + (output.photoCell + 1) + ", row [0-9]+, column [0-9]+"}
+      - tapOn:
+          id: ${"starter-piece-" + output.photoCell}
+      - evalScript: ${output.photoCell = output.photoCell + 1}
+- assertVisible: Puzzle complete
+- assertVisible: Your local photo
+- scrollUntilVisible:
+    element: Back to Tipsoo Lake
+    direction: UP
+    timeout: 30000
+- tapOn: Back to Tipsoo Lake
+- assertVisible: Piece 4, row 1, column 1
+- assertVisible: Piece 1, row 1, column 2

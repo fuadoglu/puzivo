@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "revision": "5edb1adeae1f89d879133be941c6c58f5462b631",
+  "environment": "macOS arm64 with pinned disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "p06-league-seasons-integrity",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "319 assertions per fresh and populated upgrade, sixteen additive rollbacks and schema comparison passed, plus twelve restore checks and seven ad accounting concurrency checks. Twenty-one new assertions verified UTC cadence, license windows, tenant boundaries, immutable scores and anonymization.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-league-seasons-supabase-regression",
+      "command": "PUZIVO_SMOKE_GATEWAY_PORT=54848 bash scripts/check-read-integration.sh",
+      "result": "Existing league and all other signed Supabase suites passed with the migration applied. UGC and advertising stayed disabled.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

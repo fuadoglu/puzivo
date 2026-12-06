@@ -4,13 +4,13 @@
     {
       "id": "PUZ-FOUND-001",
       "title": "Toolchain",
-      "shall": "Pin stable Expo 58 candidate, compatible native packages and Node LTS; freeze lockfile.",
-      "acceptance": "Fresh checkout frozen install, expo-doctor and native dev builds; record exact versions and failures.",
+      "shall": "Pin the portable workspace and SDK-compatible Expo dependencies with an exact lockfile.",
+      "acceptance": "Fresh frozen install, portable builds and browser smoke, with Expo dependency and bundle checks.",
       "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md",
       "task": "P01-001",
       "test": "AT-FOUND-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-FOUND-002",
@@ -21,7 +21,7 @@
       "task": "P01-002",
       "test": "AT-FOUND-002",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-FOUND-003",
@@ -32,7 +32,18 @@
       "task": "P01-003",
       "test": "AT-FOUND-003",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "BLOCKED"
+    },
+    {
+      "id": "PUZ-FOUND-004",
+      "shall": "Build and launch the pinned Expo workspace using supported iOS and Android toolchains.",
+      "acceptance": "iOS and Android development builds launch successfully with native-library smoke evidence.",
+      "status": "VERIFIED",
+      "task": "P01-004",
+      "test": "AT-FOUND-004",
+      "spec": "tasks/P01-004.md",
+      "title": "Native development builds",
+      "priority": "MUST"
     },
     {
       "id": "PUZ-GAME-001",
@@ -43,7 +54,7 @@
       "task": "P02-001",
       "test": "AT-GAME-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-GAME-002",
@@ -54,7 +65,7 @@
       "task": "P02-002",
       "test": "AT-GAME-002",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-GAME-003",
@@ -65,7 +76,7 @@
       "task": "P02-003",
       "test": "AT-GAME-003",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-GAME-004",
@@ -76,7 +87,7 @@
       "task": "P02-004",
       "test": "AT-GAME-004",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-GAME-005",
@@ -87,7 +98,7 @@
       "task": "P02-005",
       "test": "AT-GAME-005",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-GAME-006",
@@ -98,7 +109,7 @@
       "task": "P02-006",
       "test": "AT-GAME-006",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-UX-001",
@@ -109,7 +120,7 @@
       "task": "P03-001",
       "test": "AT-UX-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-UX-002",
@@ -120,7 +131,7 @@
       "task": "P03-002",
       "test": "AT-UX-002",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "BLOCKED"
     },
     {
       "id": "PUZ-UX-003",
@@ -164,7 +175,7 @@
       "task": "P04-001",
       "test": "AT-L10N-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "PUZ-L10N-002",
@@ -175,7 +186,7 @@
       "task": "P04-002",
       "test": "AT-L10N-002",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "PUZ-L10N-003",
@@ -197,7 +208,7 @@
       "task": "P05-001",
       "test": "AT-OFF-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-OFF-002",
@@ -208,7 +219,7 @@
       "task": "P05-002",
       "test": "AT-OFF-002",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "PUZ-OFF-003",
@@ -230,7 +241,7 @@
       "task": "P06-001",
       "test": "AT-API-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-API-002",
@@ -241,7 +252,7 @@
       "task": "P06-002",
       "test": "AT-API-002",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-API-003",
@@ -252,7 +263,7 @@
       "task": "P06-003",
       "test": "AT-API-003",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-API-004",
@@ -263,7 +274,7 @@
       "task": "P06-004",
       "test": "AT-API-004",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-ID-001",
@@ -318,7 +329,7 @@
       "task": "P08-001",
       "test": "AT-MEDIA-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-MEDIA-002",
@@ -329,7 +340,7 @@
       "task": "P08-002",
       "test": "AT-MEDIA-002",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-MEDIA-003",
@@ -340,7 +351,7 @@
       "task": "P08-003",
       "test": "AT-MEDIA-003",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-MEDIA-004",
@@ -351,7 +362,7 @@
       "task": "P08-004",
       "test": "AT-MEDIA-004",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-RANK-001",
@@ -450,7 +461,7 @@
       "task": "P11-001",
       "test": "AT-PRIVATE-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-PRIVATE-002",
@@ -510,7 +521,7 @@
     {
       "id": "PUZ-ADS-003",
       "title": "Ledger",
-      "shall": "Atomic reservation, settlement, expiry and dedup in minor currency units.",
+      "shall": "Reserve, settle, release and deduplicate atomically in exact fixed-point units; round at invoicing.",
       "acceptance": "Parallel decisions cannot exceed budget; duplicate event never bills twice.",
       "spec": "docs/product/ADVERTISING.md",
       "task": "P12-003",
@@ -549,7 +560,7 @@
       "task": "P13-001",
       "test": "AT-ADMIN-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-ADMIN-002",

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "revision": "78ac1c62d64c509e16157465b714a7033e595aeb",
+  "environment": "Standard GitHub-hosted macOS 26.7 runner with Xcode 26.4.1, iPhone 17 iOS 26.4, Node 24.22.2, pnpm 11.27.0 and Maestro 2.12.1, plus the Ubuntu 24.04 integration jobs for the same revision",
+  "checks": [
+    {
+      "id": "ios-dev-build",
+      "command": "bash scripts/check-native-development.sh ios",
+      "result": "GitHub job 145834337706 compiled, installed and opened the development build over loopback. Maestro passed preview, board accessibility, in-app routing, Hermes, the Skia path and a native gesture that executed its worklet.",
+      "subjects": ["P01-004", "AT-FOUND-004", "G1"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "frozen-install",
+      "command": "pnpm install --frozen-lockfile",
+      "result": "The locked workspace installed on the hosted iOS development job and the integration workspace job.",
+      "subjects": ["G1"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "workspace-ci",
+      "command": "gh run view 47571287556 --repo fuadoglu/puzivo --json conclusion,jobs,headSha",
+      "result": "Foundation, workspace and database checks passed on draft integration PR 2 at this revision.",
+      "subjects": ["G1"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "browser-smoke",
+      "command": "pnpm build && pnpm test:browser",
+      "result": "The integration workspace job completed the builds and browser smoke suite.",
+      "subjects": ["G1"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

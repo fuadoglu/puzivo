@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "revision": "43475c8c7361872d7669c482932d45fd775b1481",
+  "environment": "Standard GitHub Actions Ubuntu runner with pinned Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "api-atomic-database",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "Fresh, upgraded and restored schemas passed in GitHub Actions. Thirteen ranked transaction cases passed per fresh and upgraded database. Earlier financial race and rollback checks also passed.",
+      "subjects": [
+        "P06-003",
+        "AT-API-003"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "api-atomic-race-http",
+      "command": "bash scripts/check-read-integration.sh",
+      "result": "Real Auth and PostgREST backed concurrent session issuance and replay with one effect, changed same-key requests returned 409, actor isolation and expiration held, and one accepted replay posted one award.",
+      "subjects": [
+        "P06-003",
+        "AT-API-003"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "revision": "345a00aa4049267695889ce265c1d89d6058090d",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, Node SQLite, Expo SDK 58 and Playwright Chromium",
+  "checks": [
+    {
+      "id": "autosave-sqlite-crash",
+      "command": "pnpm --filter @puzivo/first-play test",
+      "result": "SIGKILL interrupted the real SQLite transaction running the production statement. The previous revision survived and the retried move committed exactly once. Stale writes and failed-write selection were also tested.",
+      "subjects": [
+        "P05-001",
+        "AT-OFF-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "autosave-chromium-crash",
+      "command": "pnpm test:browser",
+      "result": "Seven cases passed. CDP crashed the actual Chromium renderer after its IndexedDB write request and before transaction completion. Reopening recovered the last committed board and retry committed once.",
+      "subjects": [
+        "P05-001",
+        "AT-OFF-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "autosave-android-relaunch",
+      "command": "bash scripts/check-native-first-play.sh android (GitHub Actions job 145943946489, revision 0f89ab3db2c2004bb18e839cfad85795adba37a7)",
+      "result": "The Pixel 6 emulator reported no active network. Maestro passed fresh installation and puzzle completion, an outside drag and a valid swap, then stopped and launched the app and verified the stored changed cells.",
+      "subjects": [
+        "P05-001",
+        "AT-OFF-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "autosave-ios-relaunch",
+      "command": "bash scripts/check-native-first-play.sh ios (GitHub Actions job 145946234626, revision 1e12d5a2bf707cf983e5e747fa73d0d9d72ac9ec)",
+      "result": "The iPhone 17 simulator host could not reach GitHub after the egress block. Maestro passed fresh release launch, solve, outside drag, one valid swap, app stop and relaunch. The two cells still contained the saved pieces.",
+      "subjects": [
+        "P05-001",
+        "AT-OFF-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

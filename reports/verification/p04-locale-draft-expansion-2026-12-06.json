@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "revision": "2bee9b6e80ac1391870cb59cd0249774a3b2c2f0",
+  "environment": "macOS 27.2.1, Node 24.22.2, pnpm 11.27.0, Vite 8.4.1, Expo 58.1.1",
+  "checks": [
+    {
+      "id": "locale-draft-key-integrity",
+      "command": "pnpm --filter @puzivo/localization build; pnpm --filter @puzivo/localization test",
+      "result": "All 14 localization cases passed. Five draft catalogs match all 55 English message keys, include all named substitutions and remain subject to the release catalog filter.",
+      "subjects": ["P04-001", "AT-L10N-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "locale-draft-bundle-isolation",
+      "command": "pnpm build; pnpm --filter @puzivo/mobile exec expo export --platform all --no-bytecode --output-dir <disposable-directory>; inspect generated scripts",
+      "result": "Every normal workspace build passed, including both Hermes exports. The production Vite script and the two native JavaScript inspection exports contain the released English label and omit the checked Arabic and both Chinese draft strings.",
+      "subjects": ["P04-001", "AT-L10N-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "revision": "4c2c89144157dc399eb56cc790e9c30a30bbcf88",
+  "environment": "macOS arm64, Node 24.22.2, pnpm 11.27.0, official vendor pages and read-only dashboard review",
+  "checks": [
+    {
+      "id": "provider-limits",
+      "command": "Review official Workers limits, R2 pricing, Supabase pricing, Expo pricing and GitHub Actions billing pages",
+      "result": "Rechecked the published planning baseline. Cloudflare Workers Free lists 100,000 daily requests. R2 Standard lists 10 GB-month, one million Class A operations and ten million Class B operations per month. Supabase Free lists 500 MB database size, 50,000 monthly active users, 5 GB each for cached and uncached egress and 1 GB file storage. Expo lists up to 15 builds on each mobile platform and 60 workflow minutes. Standard GitHub-hosted runner compute is free in public repositories. Sources are linked in the P01-003 plan.",
+      "subjects": ["P01-003", "AT-FOUND-003"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "local-provider-usage-review",
+      "command": "node --test scripts/provider-usage.test.mjs",
+      "result": "All five tests passed. The local command correctly evaluates the 50%, 70% and 85% thresholds, stays exact near integer boundaries, reports unobserved usage and unavailable alert settings separately, rejects invalid values and emits a normalized summary without usage amounts or limits. The tests use isolated inputs. The command creates no hosted resource and makes no provider requests.",
+      "subjects": ["P01-003", "AT-FOUND-003"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "account-limits-and-alerts",
+      "command": "Open Cloudflare and Supabase dashboards and locate the PUZIVO account and project",
+      "result": "Supabase dashboard sign-in succeeded. Its visible organization listed two projects and neither was identified as PUZIVO. Cloudflare reached an OAuth authorization screen awaiting account selection and consent. No matching account or project limits, usage or enabled delivery routes were verified. No provider account settings or billing were modified.",
+      "subjects": ["P01-003", "AT-FOUND-003"],
+      "outcome": "BLOCKED",
+      "exitCode": null
+    }
+  ]
+}

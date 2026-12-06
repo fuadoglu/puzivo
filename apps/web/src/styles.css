@@ -1,0 +1,339 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: var(--foreground);
+  background: var(--background);
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button {
+  font: inherit;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  row-gap: 0.25rem;
+  max-inline-size: 66rem;
+  padding: 0.9rem 0;
+  margin-inline: auto;
+  border-bottom: 1px solid var(--divider);
+  width: calc(100% - 2rem);
+}
+
+.wordmark {
+  font-size: 1.3rem;
+  font-weight: 850;
+  letter-spacing: 0.095em;
+}
+.wordmark span {
+  color: var(--accent);
+}
+.mode {
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(calc(100% - 2rem), 24rem);
+  margin-inline: auto;
+  padding-block: clamp(1rem, 4vh, 2.5rem) 1rem;
+}
+
+.game-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.5rem 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.game-heading h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.game-heading p,
+.game-footer p,
+.outcome {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.button {
+  cursor: pointer;
+  min-block-size: var(--touch-target);
+  min-inline-size: var(--touch-target);
+  max-inline-size: 100%;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.button[aria-pressed="true"],
+.replay {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.board {
+  --board-touch-width: calc(var(--touch-target) * var(--columns));
+  --board-fit-width: max(
+    12rem,
+    calc((100dvh - 12.5rem) * var(--columns) / var(--rows))
+  );
+  align-self: center;
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  inline-size: min(100%, max(var(--board-touch-width), var(--board-fit-width)));
+  aspect-ratio: var(--columns) / var(--rows);
+  flex-shrink: 0;
+  direction: ltr;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0.85rem;
+  background: var(--board);
+  box-shadow:
+    0 1rem 3rem #0005,
+    0 0 0 1px #ffffff20;
+  touch-action: none;
+}
+
+.game[data-compact="true"] {
+  min-block-size: calc(100dvh - 3.5rem);
+}
+
+.game[data-compact="true"] .board {
+  --board-fit-width: min(
+    13rem,
+    max(6rem, calc((100dvh - 15.5rem) * var(--columns) / var(--rows)))
+  );
+  margin-block-start: auto;
+}
+
+.board-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+}
+
+/* Convert the physical hand preference to the page's logical alignment. */
+:root:not([dir="rtl"]) .game[data-hand="left"],
+:root[dir="rtl"] .game[data-hand="right"] {
+  --hand-alignment: flex-start;
+}
+
+:root:not([dir="rtl"]) .game[data-hand="right"],
+:root[dir="rtl"] .game[data-hand="left"] {
+  --hand-alignment: flex-end;
+}
+
+.game[data-hand] :is(.board, .board-controls) {
+  align-self: var(--hand-alignment);
+}
+
+.piece {
+  position: relative;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  cursor: grab;
+  background-size: calc(var(--columns) * 100%) calc(var(--rows) * 100%);
+  background-repeat: no-repeat;
+  user-select: none;
+  --right: 0px;
+  --bottom: 0px;
+  box-shadow: inset calc(-1 * var(--right)) calc(-1 * var(--bottom)) 0
+    var(--photo-seam);
+}
+.piece[data-seam-right="true"] {
+  --right: 2px;
+}
+.piece[data-seam-bottom="true"] {
+  --bottom: 2px;
+}
+
+.piece:focus-visible,
+.piece[aria-pressed="true"],
+.piece[data-source="true"] {
+  z-index: 2;
+}
+
+.piece[aria-pressed="true"] {
+  outline: 3px solid var(--photo-highlight);
+  outline-offset: -4px;
+}
+
+.piece[data-target="true"] {
+  outline: 3px dashed var(--photo-highlight);
+  outline-offset: -4px;
+  z-index: 1;
+}
+
+.piece:focus-visible {
+  outline: 3px double var(--photo-focus);
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .button[aria-pressed="true"] {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.15em;
+  }
+
+  .piece {
+    box-shadow: none;
+  }
+
+  /* Use the system foreground and background on both lines of each seam. */
+  .piece::before,
+  .piece::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-inline-end: calc(var(--right) / 2) solid CanvasText;
+    border-block-end: calc(var(--bottom) / 2) solid CanvasText;
+  }
+
+  .piece::after {
+    inset-inline-end: calc(var(--right) / 2);
+    inset-block-end: calc(var(--bottom) / 2);
+    border-color: Canvas;
+  }
+
+  .piece:is([aria-pressed="true"], :focus-visible, [data-target="true"]) {
+    outline-color: Highlight;
+    outline-offset: -4px;
+  }
+
+  .piece:focus-visible {
+    outline-width: 4px;
+  }
+
+  .piece[data-target="true"] {
+    outline-style: dashed;
+  }
+}
+
+.picture {
+  width: 100%;
+  height: 100%;
+  grid-area: 1 / 1 / -1 / -1;
+}
+.game-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.outcome {
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.progress-message {
+  color: var(--muted);
+  margin-block: 0.75rem 0;
+  font-size: 0.875rem;
+}
+
+.photo-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: min(calc(100% - 2rem), 24rem);
+  margin-inline: auto;
+  padding-block-end: 1rem;
+}
+
+.offline-catalog {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0 0 1rem;
+}
+
+.catalog-photo {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.5rem;
+  align-content: start;
+  align-items: start;
+  width: 100%;
+  height: 100%;
+  text-align: start;
+}
+
+.catalog-photo img {
+  width: 100%;
+  height: auto;
+}
+
+.photo-setup {
+  gap: 0.75rem;
+}
+
+.photo-setup h1,
+.photo-setup p {
+  margin: 0;
+}
+
+.photo-setup p {
+  color: var(--muted);
+}
+
+.photo-setup input,
+.photo-setup select {
+  max-width: 100%;
+  min-height: 3rem;
+  font: inherit;
+  accent-color: var(--accent);
+}
+
+.photo-setup select {
+  padding-inline: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+}
+
+.photo-preview {
+  align-self: center;
+  max-width: min(100%, 13rem);
+  height: auto;
+  border-radius: 0.85rem;
+}

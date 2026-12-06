@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "revision": "728688f29e3c0c9bfb8685911f14e1cf70e8e7bf",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, pnpm 11.27.0, disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "p06-advertising-migrations",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "186 pgTAP assertions passed on each of fresh and populated upgrade databases, including 36 advertising cases. Nine additive rollback rehearsals and schema comparison passed.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-advertising-contract",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "22 Worker HTTP tests and five generated-client tests passed. OpenAPI lint and foundation validation passed.",
+      "subjects": ["P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-advertising-supabase-http",
+      "command": "bash scripts/check-read-integration.sh",
+      "result": "The six advertising routes passed against disposable local Supabase. Real TOTP verified MFA and advertiser scoping. Exact budgets, concurrent edits and pause, audit and disabled no-fill responses passed.",
+      "subjects": ["P06-001", "AT-API-001", "P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

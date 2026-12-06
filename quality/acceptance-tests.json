@@ -4,79 +4,144 @@
     {
       "id": "AT-FOUND-001",
       "requirement": "PUZ-FOUND-001",
-      "criteria": "Fresh checkout frozen install, expo-doctor and native dev builds; record exact versions and failures.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "criteria": "Fresh frozen install, Expo compatibility checks, portable lint/typecheck/tests/builds and real browser smoke; record exact versions and known failures.",
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p01-portable-2026-12-04.json"
+      ],
+      "requiredChecks": [
+        "frozen-install",
+        "workspace-check",
+        "workspace-build",
+        "browser-smoke",
+        "expo-compatibility",
+        "expo-bundle"
+      ]
     },
     {
       "id": "AT-FOUND-002",
       "requirement": "PUZ-FOUND-002",
       "criteria": "CI on clean branch runs required checks; failed check prevents readiness.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p01-ci-2026-12-04.json"
+      ],
+      "requiredChecks": [
+        "workspace-ci",
+        "required-check-enforcement"
+      ]
     },
     {
       "id": "AT-FOUND-003",
       "requirement": "PUZ-FOUND-003",
       "criteria": "Record current source, account limits and usage alarms; no paid resource created.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "BLOCKED",
+      "evidence": [
+        "reports/verification/p01-portable-2026-12-04.json",
+        "reports/verification/p01-provider-usage-2026-12-07.json"
+      ],
+      "requiredChecks": [
+        "provider-limits",
+        "account-limits-and-alerts"
+      ]
+    },
+    {
+      "id": "AT-FOUND-004",
+      "requirement": "PUZ-FOUND-004",
+      "criteria": "Build and launch development builds on iOS and Android; exercise Hermes and installed native modules.",
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p01-native-ios-2026-12-06.json",
+        "reports/verification/p01-native-android-2026-12-06.json"
+      ],
+      "requiredChecks": [
+        "ios-dev-build",
+        "android-dev-build"
+      ]
     },
     {
       "id": "AT-GAME-001",
       "requirement": "PUZ-GAME-001",
-      "criteria": "Every supported grid renders without stretch or coordinate mirroring.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "criteria": "Accept supported portrait profiles and reject invalid dimensions and out-of-bounds coordinates without mirroring game state.",
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ]
     },
     {
       "id": "AT-GAME-002",
       "requirement": "PUZ-GAME-002",
       "criteria": "Permutation conserved; invalid operation no-op; every board constructively solvable.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ]
     },
     {
       "id": "AT-GAME-003",
       "requirement": "PUZ-GAME-003",
       "criteria": "Golden adjacency tests including row-wrap, split and rejoin.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ]
     },
     {
       "id": "AT-GAME-004",
       "requirement": "PUZ-GAME-004",
       "criteria": "100k seeded property cases; identical golden vectors across runtimes.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ],
+      "requiredChecks": [
+        "generator-properties",
+        "node-golden-vectors",
+        "browser-golden-vectors",
+        "hermes-golden-vectors"
+      ]
     },
     {
       "id": "AT-GAME-005",
       "requirement": "PUZ-GAME-005",
-      "criteria": "Malformed, stale, tampered and duplicate submissions rejected; final identity required.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "criteria": "Replay validation rejects malformed, stale-version, tampered, out-of-time and post-completion moves. Require final identity and exact transposition cost.",
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ]
     },
     {
       "id": "AT-GAME-006",
       "requirement": "PUZ-GAME-006",
-      "criteria": "Ranked challenge invariant under player preferences; difficulty can decrease in Relax.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "criteria": "Ranked selections stay frozen. Calibrated Relax waves can increase, hold or decrease difficulty within eligible image and device profiles.",
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ]
     },
     {
       "id": "AT-UX-001",
       "requirement": "PUZ-UX-001",
-      "criteria": "Fresh offline launch reaches playable curated 2x3 puzzle, no network dependency.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "criteria": "Fresh offline launch reaches a playable curated 2x3 puzzle on iOS and Android from the bundled app. The provisioned browser shell reopens and plays offline.",
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p03-native-offline-2026-12-06.json"
+      ],
+      "requiredChecks": [
+        "first-play-browser",
+        "ios-offline-first-play",
+        "android-offline-first-play"
+      ]
     },
     {
       "id": "AT-UX-002",
       "requirement": "PUZ-UX-002",
       "criteria": "Real device task success with both hands and small screens; accidental drops no-op.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "BLOCKED",
+      "evidence": [
+        "reports/verification/p03-gestures-2026-12-06.json",
+        "reports/verification/p03-native-hand-labels-2026-12-06.json"
+      ]
     },
     {
       "id": "AT-UX-003",
@@ -95,7 +160,7 @@
     {
       "id": "AT-UX-005",
       "requirement": "PUZ-UX-005",
-      "criteria": "VoiceOver/TalkBack checks, 200% text, RTL, high contrast, both orientations of hand use.",
+      "criteria": "VoiceOver/TalkBack checks, 200% text, RTL, high contrast, both orientations of hand use. Verify every supported grid renders without stretch or coordinate mirroring.",
       "status": "NOT_VERIFIED",
       "evidence": []
     },
@@ -104,14 +169,22 @@
       "requirement": "PUZ-L10N-001",
       "criteria": "Mixed device/geo test vectors and 30 locale key completeness; locale never changes geo.",
       "status": "NOT_VERIFIED",
-      "evidence": []
+      "evidence": [
+        "reports/verification/p04-locale-draft-expansion-2026-12-06.json",
+        "reports/verification/p04-locale-four-drafts-2026-12-06.json",
+        "reports/verification/p04-locale-30-candidates-2026-12-06.json"
+      ]
     },
     {
       "id": "AT-L10N-002",
       "requirement": "PUZ-L10N-002",
       "criteria": "Visual regression on phone sizes, long labels and RTL; no hidden controls.",
       "status": "NOT_VERIFIED",
-      "evidence": []
+      "evidence": [
+        "reports/verification/p04-player-appearance-2026-12-06.json",
+        "reports/verification/p04-android-appearance-2026-12-06.json",
+        "reports/verification/p04-ios-appearance-2026-12-06.json"
+      ]
     },
     {
       "id": "AT-L10N-003",
@@ -124,15 +197,38 @@
       "id": "AT-OFF-001",
       "requirement": "PUZ-OFF-001",
       "criteria": "Kill process mid-write, restart and recover consistent state without duplicate move.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "requiredChecks": [
+        "autosave-sqlite-crash",
+        "autosave-chromium-crash",
+        "autosave-android-relaunch",
+        "autosave-ios-relaunch"
+      ],
+      "evidence": [
+        "reports/verification/p05-starter-autosave-2026-12-06.json"
+      ]
     },
     {
       "id": "AT-OFF-002",
       "requirement": "PUZ-OFF-002",
       "criteria": "Airplane mode play and resume; storage eviction does not lose current game.",
       "status": "NOT_VERIFIED",
-      "evidence": []
+      "evidence": [
+        "reports/verification/p05-offline-starter-pack-2026-12-06.json",
+        "reports/verification/p05-catalog-android-2026-12-06.json",
+        "reports/verification/p05-catalog-previews-2026-12-06.json",
+        "reports/verification/p05-p11-native-android-isolated-2026-12-06.json",
+        "reports/verification/p05-catalog-ios-replay-interruption-2026-12-06.json",
+        "reports/verification/p05-catalog-ios-2026-12-06.json",
+        "reports/verification/p05-native-catalog-resume-2026-12-07.json"
+      ],
+      "requiredChecks": [
+        "catalog-asset-integrity",
+        "catalog-web-offline",
+        "catalog-web-cache-recovery",
+        "catalog-native-android-offline",
+        "catalog-native-ios-offline"
+      ]
     },
     {
       "id": "AT-OFF-003",
@@ -145,29 +241,82 @@
       "id": "AT-API-001",
       "requirement": "PUZ-API-001",
       "criteria": "Fresh and upgrade migration pgTAP, rollback rehearsal and schema drift check.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p06-identity-2026-12-04.json",
+        "reports/verification/p06-reads-2026-12-04.json",
+        "reports/verification/p06-discovery-2026-12-04.json",
+        "reports/verification/p06-private-sharing-2026-12-04.json",
+        "reports/verification/p06-private-leagues-2026-12-04.json",
+        "reports/verification/p06-advertising-2026-12-04.json",
+        "reports/verification/p06-identity-bootstrap-2026-12-04.json",
+        "reports/verification/p06-moderation-2026-12-04.json",
+        "reports/verification/p06-backup-restore-2026-12-04.json",
+        "reports/verification/p06-profile-preferences-2026-12-04.json",
+        "reports/verification/p06-ad-creative-schema-2026-12-04.json",
+        "reports/verification/p06-ad-creative-api-2026-12-04.json",
+        "reports/verification/p06-ad-accounting-2026-12-04.json",
+        "reports/verification/p06-league-seasons-2026-12-04.json",
+        "reports/verification/p06-official-score-ledger-2026-12-04.json",
+        "reports/verification/p06-ranking-country-history-2026-12-04.json",
+        "reports/verification/p06-schema-acceptance-2026-12-04.json"
+      ],
+      "requiredChecks": [
+        "api-schema-migrations",
+        "api-schema-security",
+        "api-schema-recovery-and-race",
+        "api-schema-supabase-http"
+      ]
     },
     {
       "id": "AT-API-002",
       "requirement": "PUZ-API-002",
       "criteria": "OpenAPI lint, generated client check, negative payload/auth contract tests.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p01-portable-2026-12-04.json",
+        "reports/verification/p06-reads-2026-12-04.json",
+        "reports/verification/p06-discovery-2026-12-04.json",
+        "reports/verification/p06-private-sharing-2026-12-04.json",
+        "reports/verification/p06-private-leagues-2026-12-04.json",
+        "reports/verification/p06-advertising-2026-12-04.json",
+        "reports/verification/p06-identity-bootstrap-2026-12-04.json",
+        "reports/verification/p06-moderation-2026-12-04.json",
+        "reports/verification/p06-profile-preferences-2026-12-04.json",
+        "reports/verification/p06-ad-creative-api-2026-12-04.json",
+        "reports/verification/p06-versioned-api-contract-2026-12-04.json"
+      ],
+      "requiredChecks": [
+        "api-contract-lint-generated",
+        "api-contract-negative",
+        "api-contract-supabase"
+      ]
     },
     {
       "id": "AT-API-003",
       "requirement": "PUZ-API-003",
       "criteria": "Concurrent requests produce one effect; mismatched same key returns 409.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p06-ranked-transactions-2026-12-04.json"
+      ],
+      "requiredChecks": [
+        "api-atomic-database",
+        "api-atomic-race-http"
+      ]
     },
     {
       "id": "AT-API-004",
       "requirement": "PUZ-API-004",
       "criteria": "Cross-tenant/anonymous/registered/admin matrix tests; no unauthorized write.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p06-authorization-matrix-2026-12-04.json"
+      ],
+      "requiredChecks": [
+        "api-authorization-database-matrix",
+        "api-authorization-live-matrix"
+      ]
     },
     {
       "id": "AT-ID-001",
@@ -201,34 +350,54 @@
       "id": "AT-MEDIA-001",
       "requirement": "PUZ-MEDIA-001",
       "criteria": "Partial batch failure isolated; retry idempotent; unlicensed asset cannot publish.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p08-curated-media-2026-12-06.json"
+      ],
+      "requiredChecks": [
+        "curated-intake-recovery",
+        "curated-license-boundary"
+      ]
     },
     {
       "id": "AT-MEDIA-002",
       "requirement": "PUZ-MEDIA-002",
       "criteria": "Malformed and oversized image rejected; all published outputs normalized and hashed.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p08-curated-media-2026-12-06.json"
+      ],
+      "requiredChecks": [
+        "curated-isolated-decoder",
+        "curated-processing-leases"
+      ]
     },
     {
       "id": "AT-MEDIA-003",
       "requirement": "PUZ-MEDIA-003",
       "criteria": "One asset yields deterministic profiles; old challenge retains original hash.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p08-curated-media-2026-12-06.json"
+      ],
+      "requiredChecks": [
+        "curated-deterministic-profiles",
+        "curated-frozen-challenge"
+      ]
     },
     {
       "id": "AT-MEDIA-004",
       "requirement": "PUZ-MEDIA-004",
       "criteria": "Archived assets stop new games; immutable old challenge/replay retained per policy.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p08-catalog-publication-2026-12-06.json"
+      ]
     },
     {
       "id": "AT-RANK-001",
       "requirement": "PUZ-RANK-001",
-      "criteria": "Expired, repeated, wrong-version and incomplete attempts rejected.",
+      "criteria": "Server rejects expired, repeated, wrong-version and incomplete attempts. Concurrent retried submissions cause one persisted effect.",
       "status": "NOT_VERIFIED",
       "evidence": []
     },
@@ -285,8 +454,19 @@
       "id": "AT-PRIVATE-001",
       "requirement": "PUZ-PRIVATE-001",
       "criteria": "Network inspection confirms zero private photo traffic in local mode.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "requiredChecks": [
+        "local-photo-browser-privacy",
+        "local-photo-ios-offline",
+        "local-photo-android-offline"
+      ],
+      "evidence": [
+        "reports/verification/p11-local-photo-2026-12-06.json",
+        "reports/verification/p11-local-photo-android-2026-12-06.json",
+        "reports/verification/p11-ios-replay-regression-2026-12-06.json",
+        "reports/verification/p05-p11-native-android-isolated-2026-12-06.json",
+        "reports/verification/p11-local-photo-ios-2026-12-06.json"
+      ]
     },
     {
       "id": "AT-PRIVATE-002",
@@ -348,8 +528,14 @@
       "id": "AT-ADMIN-001",
       "requirement": "PUZ-ADMIN-001",
       "criteria": "Role matrix and denied cross-role endpoints tested server-side.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p13-control-center-2026-12-06.json"
+      ],
+      "requiredChecks": [
+        "control-center-role-matrix",
+        "control-center-database"
+      ]
     },
     {
       "id": "AT-ADMIN-002",
@@ -396,7 +582,7 @@
     {
       "id": "AT-REL-001",
       "requirement": "PUZ-REL-001",
-      "criteria": "G0–G8 evidence, staging smoke, owner approval before publishing.",
+      "criteria": "G0–G7 verified; signed builds, staging smoke and owner approval supply G8 evidence before publishing.",
       "status": "NOT_VERIFIED",
       "evidence": []
     },

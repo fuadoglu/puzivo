@@ -9,7 +9,16 @@
         "owner constraints traceable",
         "unresolved decisions documented"
       ],
-      "status": "NOT_VERIFIED"
+      "status": "VERIFIED",
+      "requiredChecks": [
+        "foundation-validation",
+        "owner-constraint-review",
+        "decision-register"
+      ],
+      "dependsOn": [],
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ]
     },
     {
       "id": "G1",
@@ -20,7 +29,21 @@
         "native and web builds",
         "lockfile and CI evidence"
       ],
-      "status": "NOT_VERIFIED"
+      "status": "BLOCKED",
+      "requiredChecks": [
+        "frozen-install",
+        "workspace-ci",
+        "browser-smoke",
+        "ios-dev-build",
+        "android-dev-build"
+      ],
+      "dependsOn": [
+        "G0"
+      ],
+      "evidence": [
+        "reports/verification/p01-native-ios-2026-12-06.json",
+        "reports/verification/p01-native-android-2026-12-06.json"
+      ]
     },
     {
       "id": "G2",
@@ -31,7 +54,19 @@
         "100k property cases",
         "cross-runtime vectors"
       ],
-      "status": "NOT_VERIFIED"
+      "status": "VERIFIED",
+      "requiredChecks": [
+        "generator-properties",
+        "node-golden-vectors",
+        "browser-golden-vectors",
+        "hermes-golden-vectors"
+      ],
+      "dependsOn": [
+        "G0"
+      ],
+      "evidence": [
+        "reports/verification/p02-engine-2026-12-04.json"
+      ]
     },
     {
       "id": "G3",
@@ -41,7 +76,15 @@
       "criteria": [
         "real device and usability evidence"
       ],
-      "status": "NOT_VERIFIED"
+      "status": "NOT_VERIFIED",
+      "requiredChecks": [
+        "real-device-usability",
+        "prototype-accessibility"
+      ],
+      "dependsOn": [
+        "G0"
+      ],
+      "evidence": []
     },
     {
       "id": "G4",
@@ -60,7 +103,16 @@
       "criteria": [
         "functional and negative tests"
       ],
-      "status": "NOT_VERIFIED"
+      "status": "NOT_VERIFIED",
+      "requiredChecks": [
+        "feature-end-to-end",
+        "rls-negative",
+        "transaction-concurrency"
+      ],
+      "dependsOn": [
+        "G0"
+      ],
+      "evidence": []
     },
     {
       "id": "G5",
@@ -70,7 +122,17 @@
       "criteria": [
         "no open critical/high security defects"
       ],
-      "status": "NOT_VERIFIED"
+      "status": "NOT_VERIFIED",
+      "requiredChecks": [
+        "security-review",
+        "dependency-audit",
+        "secret-scan",
+        "privacy-and-consent"
+      ],
+      "dependsOn": [
+        "G0"
+      ],
+      "evidence": []
     },
     {
       "id": "G6",
@@ -80,7 +142,15 @@
       "criteria": [
         "measured performance/cost"
       ],
-      "status": "NOT_VERIFIED"
+      "status": "NOT_VERIFIED",
+      "requiredChecks": [
+        "device-performance",
+        "load-and-cost"
+      ],
+      "dependsOn": [
+        "G0"
+      ],
+      "evidence": []
     },
     {
       "id": "G7",
@@ -90,7 +160,14 @@
       "criteria": [
         "owner reviewed compliance"
       ],
-      "status": "NOT_VERIFIED"
+      "status": "NOT_VERIFIED",
+      "requiredChecks": [
+        "owner-compliance-review"
+      ],
+      "dependsOn": [
+        "G0"
+      ],
+      "evidence": []
     },
     {
       "id": "G8",
@@ -98,9 +175,28 @@
         "P15"
       ],
       "criteria": [
-        "owner release approval, restore, signed builds"
+        "Owner approval, signed builds, staging smoke, restore, rollback and monitoring before publication. P15-002 records the subsequent rollout and operational checks."
       ],
-      "status": "NOT_VERIFIED"
+      "status": "NOT_VERIFIED",
+      "requiredChecks": [
+        "signed-builds",
+        "staging-smoke",
+        "backup-restore",
+        "rollback",
+        "release-monitoring",
+        "owner-release-approval"
+      ],
+      "dependsOn": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "evidence": []
     }
   ]
 }

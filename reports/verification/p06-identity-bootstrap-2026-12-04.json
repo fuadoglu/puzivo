@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "revision": "ecb7e13eafd0e3dc6c3f8e903d280cc44c72d266",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, pnpm 11.27.0, disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "p06-identity-bootstrap-migrations",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "Fresh and populated upgrade databases each passed 202 pgTAP assertions including bootstrap identity and installation integrity. Ten rollbacks and schema comparison passed.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-identity-bootstrap-contract",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "24 Worker HTTP tests, OpenAPI lint, generated client and foundation tests passed.",
+      "subjects": ["P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-identity-bootstrap-supabase-http",
+      "command": "bash scripts/check-read-integration.sh",
+      "result": "Real local Supabase Auth and PostgREST verified guest and registered bootstrap, concurrent idempotent provisioning, exclusive installation ownership and deletion-state rejection.",
+      "subjects": ["P06-001", "AT-API-001", "P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

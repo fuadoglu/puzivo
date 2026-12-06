@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "revision": "254a6b7ab3d68276b68528672553024657159997",
+  "environment": "GitHub-hosted macOS 26.7.2 with Xcode 26.4.1 and iPhone 17 iOS 26.4, Ubuntu 24.04 x64 with compile SDK 37.0 and Pixel 6 Android 16, Maestro 2.12.1; local macOS arm64 with Node 24.22.2, pnpm 11.27.0 and Playwright Chromium",
+  "checks": [
+    {
+      "id": "first-play-browser",
+      "command": "EXPO_NO_TELEMETRY=1 TURBO_FORCE=true pnpm build && pnpm test:browser",
+      "result": "All workspace builds and five browser cases passed, including a cached offline reopen and solve, invalid drag cancellation and keyboard completion.",
+      "subjects": ["P03-001", "AT-UX-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "ios-offline-first-play",
+      "command": "bash scripts/check-native-first-play.sh ios",
+      "result": "GitHub job 145820901712 built Release for iPhone 17, confirmed external egress was blocked before a fresh install, then completed the starter board and cleared the temporary firewall rules.",
+      "subjects": ["P03-001", "AT-UX-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "android-offline-first-play",
+      "command": "bash scripts/check-native-first-play.sh android",
+      "result": "GitHub job 145820901709 verified the release APK bundle, no active default network before a fresh install, and a complete starter solve and replay control on Android 16.",
+      "subjects": ["P03-001", "AT-UX-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

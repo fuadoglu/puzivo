@@ -1,0 +1,32 @@
+appId: me.puzivo.app
+---
+- runFlow:
+    when:
+      platform: iOS
+      visible: '^Open in ["“]PUZIVO["”]\?$'
+    commands:
+      - tapOn:
+          text: "^Open$"
+          retryTapIfNoChange: true
+      - extendedWaitUntil:
+          notVisible: '^Open in ["“]PUZIVO["”]\?$'
+          timeout: 15000
+- extendedWaitUntil:
+    visible: Tipsoo Lake
+    timeout: 60000
+- tapOn:
+    id: starter-preview
+    retryTapIfNoChange: true
+- assertVisible: Back to puzzle
+- tapOn:
+    id: starter-preview
+    retryTapIfNoChange: true
+- assertVisible: Piece .*, row 1, column 1
+- tapOn: Open native module checks
+- extendedWaitUntil:
+    visible: Native module smoke
+    timeout: 30000
+- assertVisible: Hermes active
+- assertVisible: Skia path active
+- tapOn: Run native gesture
+- assertVisible: Native worklet ran

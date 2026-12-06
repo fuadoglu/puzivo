@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "revision": "1c43c86aba6b357e5060919973a233df89eafc52",
+  "environment": "GitHub-hosted Ubuntu 24.04 x64, Pixel 6 emulator on Android 16, Gradle 9.4.1, Maestro 2.12.1, airplane mode with no active default network",
+  "checks": [
+    {
+      "id": "local-photo-android-offline",
+      "command": "bash scripts/check-native-first-play.sh android",
+      "result": "GitHub job 146025190611 compared the synthetic PNG with the published MediaStore bytes. Maestro opened the Android system picker, selected the image, changed the crop, solved the local puzzle and returned to the same two saved Tipsoo Lake cells. The release job exited zero.",
+      "githubActions": {
+        "runId": 47631598849,
+        "jobId": 146025190611,
+        "jobName": "android first-play",
+        "stepName": "Verify a fresh offline first play"
+      },
+      "subjects": ["P11-001", "AT-PRIVATE-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "revision": "e5180f79b52ae66c7c200222d77bc93200c3cebd",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, pnpm 11.27.0, disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "p06-private-sharing-migrations",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "119 pgTAP assertions passed on each of fresh and populated upgrade databases, including 36 private sharing cases. Five additive rollback rehearsals and schema comparison passed.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-private-sharing-contract",
+      "command": "TURBO_FORCE=true pnpm check",
+      "result": "Fifteen Worker HTTP tests and five generated-client tests passed. Both OpenAPI lint and foundation requirements validation passed for the 71-operation contract.",
+      "subjects": ["P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "p06-private-sharing-supabase-http",
+      "command": "bash scripts/check-read-integration.sh",
+      "result": "Eight standalone routes passed against local Supabase using signed guest and registered players. Cross-owner access, disabled sharing, missing eligibility, unapproved uploads and revoked access were denied. A concurrent last-use race made one grant.",
+      "subjects": ["P06-001", "AT-API-001", "P06-002", "AT-API-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "revision": "fcf46b0b595d76314054272641ca8002e8a2d8b4",
+  "environment": "macOS arm64 with disposable Supabase PostgreSQL 17.11, Auth v2.197.0 and PostgREST v16.5",
+  "checks": [
+    {
+      "id": "api-schema-migrations",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "375 pgTAP checks per fresh and populated upgrade path, nineteen additive rollback rehearsals and schema comparison passed.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "api-schema-security",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "RLS on all application tables, direct schema denial for API roles and trusted paths on privileged RPCs passed. Media lease, retry and private object integrity passed.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "api-schema-recovery-and-race",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "Fourteen backup-restore checks and seven multi-session direct-ad budget tests passed.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "api-schema-supabase-http",
+      "command": "PUZIVO_SMOKE_GATEWAY_PORT=54851 bash scripts/check-read-integration.sh",
+      "result": "Existing signed Supabase HTTP suites passed with the private media migration applied. Photo sharing and ad delivery remained disabled.",
+      "subjects": ["P06-001", "AT-API-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

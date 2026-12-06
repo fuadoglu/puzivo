@@ -1,0 +1,22 @@
+{
+  "files": {
+    "includes": [
+      "apps/**",
+      "packages/**",
+      "workers/**",
+      "tests/**",
+      "package.json",
+      "tsconfig.base.json",
+      "turbo.json",
+      "playwright.config.ts",
+      "!**/dist",
+      "!**/.expo",
+      "!packages/api-client/generated",
+      "!apps/mobile/android",
+      "!apps/mobile/ios"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space"
+  }
+}

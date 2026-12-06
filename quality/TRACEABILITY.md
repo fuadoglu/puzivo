@@ -1,12 +1,13 @@
 # Requirement traceability (generated baseline)
 
-Machine source: specs/requirements.json, tasks/registry.json, quality/acceptance-tests.json. All implementation statuses initially NOT_STARTED; do not edit this projection alone.
+Machine source: specs/requirements.json, tasks/registry.json, quality/acceptance-tests.json. Read current statuses and evidence in the machine registries.
 
 | Requirement | Task | Acceptance | Specification |
 |---|---|---|---|
-| PUZ-FOUND-001 — Toolchain | P01-001 | AT-FOUND-001 | [Spec](../docs/architecture/TECHNICAL_ARCHITECTURE.md) |
+| PUZ-FOUND-001 — Portable toolchain | P01-001 | AT-FOUND-001 | [Spec](../docs/architecture/TECHNICAL_ARCHITECTURE.md) |
 | PUZ-FOUND-002 — CI | P01-002 | AT-FOUND-002 | [Spec](../docs/architecture/TECHNICAL_ARCHITECTURE.md) |
 | PUZ-FOUND-003 — Cost | P01-003 | AT-FOUND-003 | [Spec](../docs/architecture/TECHNICAL_ARCHITECTURE.md) |
+| PUZ-FOUND-004 — Native development builds | P01-004 | AT-FOUND-004 | [Spec](../tasks/P01-004.md) |
 | PUZ-GAME-001 — Portrait | P02-001 | AT-GAME-001 | [Spec](../docs/game/GAME_RULES.md) |
 | PUZ-GAME-002 — Swap | P02-002 | AT-GAME-002 | [Spec](../docs/game/GAME_RULES.md) |
 | PUZ-GAME-003 — Merge | P02-003 | AT-GAME-003 | [Spec](../docs/game/GAME_RULES.md) |

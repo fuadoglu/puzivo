@@ -1,0 +1,219 @@
+name: Native build and first-play verification
+on:
+  push:
+    branches: [codex/native-offline-first-play]
+  pull_request:
+    paths:
+      - '.github/workflows/native-development.yml'
+      - 'apps/mobile/**'
+      - 'assets/design/**'
+      - 'assets/starter/**'
+      - 'packages/game-engine/**'
+      - 'packages/first-play/**'
+      - 'packages/localization/**'
+      - 'pnpm-lock.yaml'
+      - 'scripts/check-native-*.sh'
+      - 'scripts/bootstrap-foojay.sh'
+      - 'scripts/foojay-repository.init.gradle'
+      - 'tests/native/**'
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Native platform to verify
+        type: choice
+        default: all
+        options: [all, ios, android]
+      check:
+        description: Native check to run
+        type: choice
+        default: all
+        options: [all, development, first-play, appearance]
+permissions:
+  contents: read
+jobs:
+  native:
+    name: ${{ matrix.platform }} ${{ matrix.check }}
+    runs-on: ${{ matrix.platform == 'ios' && 'macos-26' || 'ubuntu-24.04' }}
+    timeout-minutes: ${{ matrix.platform == 'ios' && matrix.check != 'development' && 75 || 65 }}
+    concurrency:
+      group: native-${{ matrix.platform }}-${{ matrix.check }}-${{ github.ref }}
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      matrix:
+        # Push and pull request events retain the full development and first-play matrix.
+        platform: ${{ fromJSON(inputs.platform == 'ios' && '["ios"]' || inputs.platform == 'android' && '["android"]' || '["ios","android"]') }}
+        check: ${{ fromJSON(inputs.check == 'development' && '["development"]' || inputs.check == 'first-play' && '["first-play"]' || inputs.check == 'appearance' && '["appearance"]' || '["development","first-play"]') }}
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+      MAESTRO_CLI_NO_ANALYTICS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install locked workspace
+        run: |
+          npm install --global corepack@0.36.0
+          corepack enable
+          pnpm install --frozen-lockfile
+      - name: Install pinned Maestro CLI
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/maestro.zip"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.12.1/maestro.zip -o "$archive"
+          printf '%s  %s\n' '54dbb0716425626604973cbb374c585ca30272375d9ce15177a1152765ddd9d7' "$archive" | shasum -a 256 -c -
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
+      - name: Boot iOS simulator
+        if: matrix.platform == 'ios'
+        shell: bash
+        run: |
+          export DEVELOPER_DIR=/Applications/Xcode_26.4.1.app/Contents/Developer
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          sw_vers
+          xcodebuild -version
+          pod --version
+          ios_device=$(xcrun simctl list devices available -j | node -e '
+            const state = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+            const device = Object.entries(state.devices)
+              .filter(([runtime]) => runtime.includes("iOS-26-4"))
+              .flatMap(([, devices]) => devices)
+              .find(({ name }) => name === "iPhone 17");
+            if (!device) process.exit(1);
+            console.log(device.udid);
+          ')
+          xcrun simctl boot "$ios_device"
+          xcrun simctl bootstatus "$ios_device" -b
+          xcrun simctl list devices booted
+          echo "PUZIVO_SIMULATOR_ID=$ios_device" >> "$GITHUB_ENV"
+      - name: Prepare Android SDK and JVM
+        if: matrix.platform == 'android'
+        shell: bash
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          "$JAVA_HOME_17_X64/bin/java" -version
+          sdk_root="${ANDROID_HOME:?Android SDK directory is required}"
+          for path in "$sdk_root"/cmdline-tools/*/bin; do
+            if [[ -x "$path/sdkmanager" && -x "$path/avdmanager" ]]; then
+              export PATH="$path:$PATH"
+              printf '%s\n' "$path" "$sdk_root/platform-tools" "$sdk_root/emulator" >> "$GITHUB_PATH"
+              break
+            fi
+          done
+          command -v sdkmanager
+          sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+      - name: Compile Android before booting the emulator
+        if: matrix.platform == 'android'
+        shell: bash
+        env:
+          NATIVE_CHECK: ${{ matrix.check }}
+        run: |
+          df -h "$RUNNER_TEMP"
+          free -h
+          pnpm --filter '@puzivo/mobile^...' build
+          pnpm --filter @puzivo/mobile exec expo prebuild --platform android --no-install
+          if [[ "$NATIVE_CHECK" == development ]]; then
+            variant=Debug
+          else
+            variant=Release
+          fi
+          cd apps/mobile/android
+          gradle_args=(":app:assemble$variant" --no-daemon --max-workers=2 --stacktrace -PreactNativeArchitectures=x86_64)
+          gradle_log="$RUNNER_TEMP/puzivo-android-gradle.log"
+          if ! ./gradlew "${gradle_args[@]}" 2>&1 | tee "$gradle_log"; then
+            foojay_marker='org.gradle.toolchains.foojay-resolver-convention:org.gradle.toolchains.foojay-resolver-convention.gradle.plugin:1.0.0'
+            if ! grep -Fq "could not resolve plugin artifact '$foojay_marker'" "$gradle_log"; then
+              exit 1
+            fi
+            echo "Retrying Gradle with the verified Foojay 1.0.0 artifacts."
+            export PUZIVO_FOOJAY_REPOSITORY="$RUNNER_TEMP/puzivo-foojay"
+            bash "$GITHUB_WORKSPACE/scripts/bootstrap-foojay.sh" "$PUZIVO_FOOJAY_REPOSITORY"
+            ./gradlew "${gradle_args[@]}" --init-script "$GITHUB_WORKSPACE/scripts/foojay-repository.init.gradle"
+          fi
+      - name: Boot Android emulator
+        if: matrix.platform == 'android'
+        shell: bash
+        run: |
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install --yes --no-install-recommends libpulse0
+          sdkmanager 'emulator' 'system-images;android-36;google_apis;x86_64'
+          sdkmanager --list_installed
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/puzivo-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | avdmanager create avd --name puzivo-ci --package 'system-images;android-36;google_apis;x86_64' --device pixel_6
+          emulator -version
+          emulator -list-avds | grep -Fx puzivo-ci
+          emulator -avd puzivo-ci -port 5554 -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on > "$RUNNER_TEMP/puzivo-emulator.log" 2>&1 &
+          emulator_pid=$!
+          serial=emulator-5554
+          echo "PUZIVO_SIMULATOR_ID=$serial" >> "$GITHUB_ENV"
+          for attempt in $(seq 1 90); do
+            kill -0 "$emulator_pid" 2>/dev/null || break
+            if [[ "$(adb -s "$serial" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then
+              adb -s "$serial" shell input keyevent 82
+              adb -s "$serial" shell getprop ro.build.version.release
+              exit 0
+            fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/puzivo-emulator.log"
+          exit 1
+      - name: Launch and exercise the development app
+        if: matrix.check == 'development'
+        shell: bash
+        run: bash scripts/check-native-development.sh ${{ matrix.platform }}
+      - name: Verify a fresh offline first play
+        if: matrix.check == 'first-play'
+        shell: bash
+        run: bash scripts/check-native-first-play.sh ${{ matrix.platform }}
+      - name: Verify offline system appearance
+        if: matrix.check == 'appearance'
+        shell: bash
+        run: bash scripts/check-native-first-play.sh ${{ matrix.platform }} appearance
+      - name: Save failed native UI test artifacts
+        if: failure() && matrix.check == 'development'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.platform }}-development-ui
+          path: |
+            ${{ runner.temp }}/puzivo-maestro/**/*.png
+            ${{ runner.temp }}/puzivo-maestro/**/commands-*.json
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Save failed native release test artifacts
+        if: failure() && matrix.check == 'first-play'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.platform }}-local-photo-ui
+          path: |
+            ${{ runner.temp }}/puzivo-maestro-*/**/*.png
+            ${{ runner.temp }}/puzivo-maestro-*/**/commands*.json
+            ${{ runner.temp }}/puzivo-maestro-*/**/manifest.json
+            ${{ runner.temp }}/puzivo-maestro-*/**/console.log
+            ${{ runner.temp }}/puzivo-maestro-*/**/maestro.log
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Save failed native appearance artifacts
+        if: failure() && matrix.check == 'appearance'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.platform }}-appearance-ui
+          path: |
+            ${{ runner.temp }}/puzivo-native-appearance/**/*.png
+            ${{ runner.temp }}/puzivo-native-appearance/**/commands-*.json
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Log remaining Android resources
+        if: always() && matrix.platform == 'android'
+        shell: bash
+        run: |
+          df -h "$RUNNER_TEMP"
+          free -h

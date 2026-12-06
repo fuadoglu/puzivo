@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "revision": "89c5d78ba08b015f3a7df6fe4f16c25caf04538d",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, SQLite 3.53.4, Sharp 0.35.6, libvips 8.18.8 and disposable Supabase PostgreSQL 17.11",
+  "checks": [
+    {
+      "id": "curated-intake-recovery",
+      "command": "pnpm --filter @puzivo/media-pipeline test",
+      "result": "Partial batches kept valid files, rejected missing or expired rights, checked per-file CLI progress, and resumed without duplicates after process restart. Four concurrent imports made one receipt. Transactional quota and revision conflict checks passed.",
+      "subjects": ["P08-001", "AT-MEDIA-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "curated-license-boundary",
+      "command": "pnpm --filter @puzivo/media-pipeline test && bash scripts/check-database.sh identity",
+      "result": "The local prepare command failed without a processed licensed asset and the expired candidate check failed closed. Both database paths denied publication with an empty license.",
+      "subjects": ["P08-001", "AT-MEDIA-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "curated-isolated-decoder",
+      "command": "pnpm --filter @puzivo/media-pipeline test",
+      "result": "The child worker rejected truncated JPEG, SVG and oversized decoded PNG. The conforming JPEG was rotated, re-encoded as two fixed portrait WebPs and verified for absent EXIF and ICC data and byte-matching SHA-256 hashes.",
+      "subjects": ["P08-002", "AT-MEDIA-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "curated-processing-leases",
+      "command": "pnpm --filter @puzivo/media-pipeline test",
+      "result": "An active lease blocked another worker. Expiry enabled reclamation, the stale completion was denied and the third failed attempt left a terminal record.",
+      "subjects": ["P08-002", "AT-MEDIA-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "curated-deterministic-profiles",
+      "command": "pnpm --filter @puzivo/media-pipeline test",
+      "result": "Six profile seeds, geometry and texture values regenerated identically. CLI preview matched the stored thumbnail. A different crop produced its own master hash without overwriting the first asset and profiles.",
+      "subjects": ["P08-003", "AT-MEDIA-003"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "curated-frozen-challenge",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "On fresh and populated databases, inserting an alternate crop revision preserved the prior official challenge's original hash. Hash overwrite, deletion of the used revision and repointing the official puzzle all failed.",
+      "subjects": ["P08-003", "AT-MEDIA-003"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}
