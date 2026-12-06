@@ -114,8 +114,17 @@ jobs:
             variant=Release
           fi
           cd apps/mobile/android
-          ./gradlew ":app:assemble$variant" --no-daemon --max-workers=2 --stacktrace \
-            -PreactNativeArchitectures=x86_64
+          gradle_args=(":app:assemble$variant" --no-daemon --max-workers=2 --stacktrace -PreactNativeArchitectures=x86_64)
+          gradle_log="$RUNNER_TEMP/puzivo-android-gradle.log"
+          if ! ./gradlew "${gradle_args[@]}" 2>&1 | tee "$gradle_log"; then
+            foojay_marker='org.gradle.toolchains.foojay-resolver-convention:org.gradle.toolchains.foojay-resolver-convention.gradle.plugin:1.0.0'
+            if ! grep -Fq "could not resolve plugin artifact '$foojay_marker'" "$gradle_log"; then
+              exit 1
+            fi
+            echo "Retrying the pinned Foojay plugin resolution once."
+            sleep 5
+            ./gradlew "${gradle_args[@]}" --refresh-dependencies
+          fi
       - name: Boot Android emulator
         if: matrix.platform == 'android'
         shell: bash
