@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Hardened local media exports against partial files and rechecked license expiry during processing. The foundation validator detects stale statuses for verified requirements.
+
 - Added resumable curated-media batches, isolated WebP processing, crop preview and six deterministic, versioned profiles. Verified immutable media references for existing official challenges.
 
 - Added MFA-protected Control Center reads and an append-only role audit. Verified cross-role denials and live revocation with disposable Supabase.

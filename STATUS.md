@@ -6,7 +6,7 @@ Eighteen of 59 tasks are verified (30.5%). **P08-001 through P08-003 are verifie
 
 ## 2026-12-06 Control Center checkpoint
 
-Fifteen of 59 tasks are verified (25.4%). **P13-001 is verified.** Five real MFA staff roles exercised the protected Control Center views and the database rejected cross-role access and audit rewrites. P08-001 is the next independent media task. P03-002 retains its physical-device evidence requirement. [Verification](reports/verification/2026-12-06-control-center-roles.md).
+Fifteen of 59 tasks are verified (25.4%). **P13-001 is verified.** Five real MFA staff roles exercised the protected Control Center views and the database rejected cross-role access and audit rewrites. P03-002 retains its physical-device evidence requirement. [Verification](reports/verification/2026-12-06-control-center-roles.md).
 
 ## 2026-12-06 native verification
 
@@ -22,4 +22,4 @@ Twelve of 59 tasks are verified (20.3%). G0 and G2 are verified. The [task regis
 - **P06-001 and P06-002 verified.** Fresh and populated upgrade paths, rollback rehearsals and restore passed. The versioned API audit covered 71 operations and 31 JSON request bodies. [Schema verification](reports/verification/2026-12-04-p06-schema-acceptance.md) · [Contract verification](reports/verification/2026-12-04-p06-versioned-api-contract.md).
 - **P06-003 and P06-004 verified.** Real Supabase validated concurrent ranked starts and one-award submissions. The authorization matrix verified all exposed projections and RPCs, with 394 assertions on each migration path and matching database snapshots across denied writes. [Transaction verification](reports/verification/2026-12-04-p06-ranked-transactions.md) · [Authorization verification](reports/verification/2026-12-04-p06-authorization-matrix.md).
 
-P08-001 is dependency-ready using the verified engine and P06 baseline. Hosted photo sharing, ads and ranked activation default to disabled and retain their existing approvals and release criteria. [Owner decision register](docs/operations/OWNER_DECISIONS.md) · [Integration review](https://github.com/fuadoglu/puzivo/pull/2).
+Hosted photo sharing, ads and ranked activation default to disabled and retain their existing approvals and release criteria. [Owner decision register](docs/operations/OWNER_DECISIONS.md) · [Integration review](https://github.com/fuadoglu/puzivo/pull/2).

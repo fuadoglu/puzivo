@@ -1,4 +1,5 @@
-import { writeFileSync } from "node:fs";
+import { linkSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { InvalidMedia, mediaKey } from "./intake.js";
 import { MediaQueue } from "./queue.js";
 import { processNext } from "./worker.js";
@@ -7,7 +8,15 @@ const usage =
   "Usage: media <enqueue|list|process-next|preview|prepare> <private-directory> [arguments]";
 const [command, directory, ...args] = process.argv.slice(2);
 function write(path: string, contents: Buffer | string) {
-  writeFileSync(path, contents, { flag: "wx", mode: 0o600, flush: true });
+  const output = resolve(path);
+  const staging = mkdtempSync(join(dirname(output), ".puzivo-media-"));
+  const file = join(staging, "artifact");
+  try {
+    writeFileSync(file, contents, { flag: "wx", mode: 0o600, flush: true });
+    linkSync(file, output);
+  } finally {
+    rmSync(staging, { recursive: true, force: true });
+  }
 }
 
 try {

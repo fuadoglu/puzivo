@@ -18,6 +18,16 @@ test('reject unearned verification', () => {
   );
   assert.ok(result.errors.includes('missing evidence P01-002'));
 });
+test('a verified task cannot leave a stale requirement status', () => {
+  const catalog = JSON.parse(read('specs/requirements.json'));
+  const requirement = catalog.requirements.find(item => item.id === 'PUZ-FOUND-004');
+  requirement.status = 'BLOCKED';
+  const result = validateFoundation(
+    path => path === 'specs/requirements.json' ? JSON.stringify(catalog) : read(path),
+    exists,
+  );
+  assert.ok(result.errors.includes('stale requirement status PUZ-FOUND-004'));
+});
 test('golden vectors',()=>{for(const v of JSON.parse(read('specs/generator-vectors.json')).vectors)assert.deepEqual(generate(v.n,v.seed),v.board);});
 test('100k reference permutation and constructive solvability cases',()=>{const grids=[6,12,24,35,54,96];for(let i=1;i<=100000;i++){const n=grids[i%grids.length];const b=generate(n,i);assert.equal(new Set(b).size,n);assert.ok(!b.every((v,j)=>v===j));const s=solve(b);assert.ok(s.board.every((v,j)=>v===j));assert.ok(s.moves.length<n);assert.deepEqual(swap(swap(b,0,1),0,1),b);}});
 test('adjacency no wrap',()=>{assert.ok(joined([0,1,2,3,4,5],2,0,1));assert.ok(!joined([0,1,2,3,4,5],2,1,2));assert.deepEqual(swap([0,1],0,3),[0,1]);});

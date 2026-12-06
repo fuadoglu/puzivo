@@ -4,6 +4,7 @@ import {
   mkdir,
   mkdtemp,
   readFile,
+  readdir,
   rm,
   symlink,
   writeFile,
@@ -192,6 +193,27 @@ test("lease ownership is atomic, expires across restart, and attempts are bounde
   );
 });
 
+test("a source whose license expired in the queue is rejected before preparation", async (t) => {
+  const { batch, db, manifest } = await sandbox(t);
+  await photograph(join(batch, "source.jpg"));
+  const now = Date.now();
+  const expired = {
+    ...rights,
+    reviewedAt: new Date(now - 180_000).toISOString(),
+    expiresAt: new Date(now - 30_000).toISOString(),
+  };
+  await writeFile(manifest, JSON.stringify([asset(1, { rights: expired })]));
+  const queue = new MediaQueue(db);
+  t.after(() => queue.close());
+  assert.equal(queue.enqueueBatch(manifest, now - 60_000)[0].state, "queued");
+  assert.deepEqual(processNext(queue), {
+    assetId: id(1),
+    revision: 1,
+    state: "rejected",
+  });
+  assert.throws(() => queue.ready(id(1), 1), /processed/);
+});
+
 test("isolated worker rejects malformed and oversized inputs and exports normalized, hashed crops", async (t) => {
   const { path, batch, db, manifest } = await sandbox(t);
   await photograph(join(batch, "source.jpg"));
@@ -228,8 +250,17 @@ test("isolated worker rejects malformed and oversized inputs and exports normali
   );
 
   const file = join(path, "prepared.json");
-  await run(process.execPath, [cli, "prepare", db, id(4), "1", file]);
-  const output = JSON.parse(await readFile(file, "utf8"));
+  const attempts = await Promise.allSettled(
+    Array.from({ length: 3 }, () =>
+      run(process.execPath, [cli, "prepare", db, id(4), "1", file]),
+    ),
+  );
+  assert.equal(
+    attempts.filter(({ status }) => status === "fulfilled").length,
+    1,
+  );
+  const exported = await readFile(file, "utf8");
+  const output = JSON.parse(exported);
   assert.equal(
     output.sourceSha256,
     sha256(await readFile(join(batch, "source.jpg"))),
@@ -278,6 +309,10 @@ test("isolated worker rejects malformed and oversized inputs and exports normali
   assert.throws(
     () => queue.ready(id(4), 1, Date.parse("2099-12-06T00:00:00.000Z")),
     /license review/,
+  );
+  assert.equal(await readFile(file, "utf8"), exported);
+  assert.ok(
+    (await readdir(path)).every((entry) => !entry.startsWith(".puzivo-media-")),
   );
   const rejected = spawnSync(process.execPath, [
     cli,

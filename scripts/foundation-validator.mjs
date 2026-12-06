@@ -184,6 +184,9 @@ export function validateFoundation(read, exists) {
     if (!t?.requirements?.includes(r.id) || !t.acceptanceTests?.includes(r.test) || a?.requirement !== r.id) {
       errors.push(`broken trace ${r.id}`);
     }
+    if (t?.status === 'VERIFIED' && r.status !== 'VERIFIED') {
+      errors.push(`stale requirement status ${r.id}`);
+    }
     if (r.status === 'VERIFIED' && (t?.status !== 'VERIFIED' || a?.status !== 'VERIFIED')) {
       errors.push(`unverified trace ${r.id}`);
     }

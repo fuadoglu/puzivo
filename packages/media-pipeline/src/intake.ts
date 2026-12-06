@@ -6,7 +6,15 @@ import {
   closeSync,
   realpathSync,
 } from "node:fs";
-import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
+import {
+  basename,
+  dirname,
+  isAbsolute,
+  join,
+  relative,
+  resolve,
+  sep,
+} from "node:path";
 import { createHash } from "node:crypto";
 
 export const maxSourceBytes = 10 * 1024 * 1024;
@@ -81,10 +89,10 @@ function time(value: unknown): string {
 }
 
 export function verifyRights(rights: Rights, now: number) {
-  if (
-    Date.parse(rights.reviewedAt) > now ||
-    (rights.expiresAt !== null && Date.parse(rights.expiresAt) <= now)
-  )
+  const reviewedAt = Date.parse(rights.reviewedAt);
+  const expiresAt =
+    rights.expiresAt === null ? Infinity : Date.parse(rights.expiresAt);
+  if (!(reviewedAt <= now && expiresAt > now))
     throw new InvalidMedia("Current license review is required");
 }
 
@@ -215,12 +223,13 @@ export function sourcePath(manifest: string, file: string) {
     );
   const root = realpathSync(dirname(manifest));
   const path = resolve(root, file);
-  const fromRoot = relative(root, realpathSync(dirname(path)));
+  const parent = realpathSync(dirname(path));
+  const fromRoot = relative(root, parent);
   if (
     isAbsolute(fromRoot) ||
     fromRoot === ".." ||
     fromRoot.startsWith(`..${sep}`)
   )
     throw new InvalidMedia("Image path leaves the batch directory");
-  return path;
+  return join(parent, basename(path));
 }

@@ -38,7 +38,7 @@
       "id": "PUZ-FOUND-004",
       "shall": "Build and launch the pinned Expo workspace using supported iOS and Android toolchains.",
       "acceptance": "iOS and Android development builds launch successfully with native-library smoke evidence.",
-      "status": "BLOCKED",
+      "status": "VERIFIED",
       "task": "P01-004",
       "test": "AT-FOUND-004",
       "spec": "tasks/P01-004.md",
@@ -120,7 +120,7 @@
       "task": "P03-001",
       "test": "AT-UX-001",
       "priority": "MUST",
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-UX-002",
@@ -329,7 +329,7 @@
       "task": "P08-001",
       "test": "AT-MEDIA-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-MEDIA-002",
@@ -340,7 +340,7 @@
       "task": "P08-002",
       "test": "AT-MEDIA-002",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-MEDIA-003",
@@ -351,7 +351,7 @@
       "task": "P08-003",
       "test": "AT-MEDIA-003",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-MEDIA-004",
@@ -560,7 +560,7 @@
       "task": "P13-001",
       "test": "AT-ADMIN-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "VERIFIED"
     },
     {
       "id": "PUZ-ADMIN-002",
