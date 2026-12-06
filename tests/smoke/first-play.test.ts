@@ -1,4 +1,7 @@
-import { expect, type Page, test } from "@playwright/test";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 
 const origin = "http://127.0.0.1:47131";
 const initial = ["0", "3", "1", "4", "2", "5"];
@@ -300,6 +303,47 @@ test("touch first play reopens offline and solves the bundled portrait photo", a
     expect(external).toEqual([]);
   } finally {
     await context.close();
+  }
+});
+
+test("a fresh browser process restores a saved starter move offline", async ({
+  browserName,
+  playwright,
+}) => {
+  const profile = await mkdtemp(join(tmpdir(), "puzivo-starter-relaunch-"));
+  const options = {
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 320, height: 640 },
+  };
+  const browserType = playwright[browserName];
+  let context: BrowserContext | undefined;
+  try {
+    context = await browserType.launchPersistentContext(profile, options);
+    const original = context.pages()[0] ?? (await context.newPage());
+    await original.goto(origin);
+    await original.waitForFunction(
+      () => navigator.serviceWorker.controller !== null,
+    );
+    await piece(original, 1).tap();
+    await piece(original, 2).tap();
+    await expect(piece(original, 1)).toHaveAttribute("data-piece", "1");
+    const saved = await boardPieces(original);
+    await context.close();
+    context = undefined;
+
+    context = await browserType.launchPersistentContext(profile, {
+      ...options,
+      offline: true,
+    });
+    const reopened = context.pages()[0] ?? (await context.newPage());
+    const response = await reopened.goto(origin);
+    expect(response?.fromServiceWorker()).toBe(true);
+    expect(await reopened.evaluate(() => navigator.onLine)).toBe(false);
+    await expect.poll(() => boardPieces(reopened)).toEqual(saved);
+  } finally {
+    await context?.close();
+    await rm(profile, { recursive: true });
   }
 });
 
