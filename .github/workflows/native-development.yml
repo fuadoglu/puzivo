@@ -172,6 +172,16 @@ jobs:
             ${{ runner.temp }}/puzivo-maestro/**/commands-*.json
           retention-days: 3
           if-no-files-found: ignore
+      - name: Save failed native photo test artifacts
+        if: failure() && matrix.check == 'first-play'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.platform }}-local-photo-ui
+          path: |
+            ${{ runner.temp }}/puzivo-maestro-photo/**/*.png
+            ${{ runner.temp }}/puzivo-maestro-photo/**/commands-*.json
+          retention-days: 3
+          if-no-files-found: ignore
       - name: Log remaining Android resources
         if: always() && matrix.platform == 'android'
         shell: bash

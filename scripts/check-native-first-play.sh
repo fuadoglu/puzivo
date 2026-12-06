@@ -110,3 +110,22 @@ case "$platform" in
 esac
 
 maestro --device "$device" test tests/native/first-play.yaml
+seed_photo="$scratch/puzivo-local-photo.png"
+node --input-type=module - "$seed_photo" <<'NODE'
+import { createRequire } from "node:module";
+const requireMedia = createRequire(new URL("./packages/media-pipeline/package.json", import.meta.url));
+const sharp = requireMedia("sharp");
+const width = 360;
+const height = 240;
+const image = Buffer.alloc(width * height * 3);
+for (let offset = 0; offset < image.length; offset += 3) {
+  const x = (offset / 3) % width;
+  const y = Math.floor(offset / 3 / width);
+  image[offset] = Math.floor(x * 255 / width);
+  image[offset + 1] = Math.floor(y * 255 / height);
+  image[offset + 2] = 100;
+}
+await sharp(image, { raw: { width, height, channels: 3 } }).png().toFile(process.argv[2]);
+NODE
+maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro-photo" \
+  -e SEED_PHOTO="$seed_photo" tests/native/local-photo.yaml
