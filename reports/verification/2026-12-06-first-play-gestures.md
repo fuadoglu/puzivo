@@ -20,3 +20,11 @@ Both native release jobs passed on `ca11df55b444594b4f7720c3832be6ce85f73079`. O
 ## Draft integration image decode regression
 
 The initial WebKit integration run found the visible offline preview image element with `naturalWidth` still `0`. The earlier assertion sampled its dimensions once. The smoke test now waits for the exact decoded dimensions and checks them again after reopening the completed board offline. All six targeted WebKit trials, all 15 Chromium cases and all 14 portable WebKit cases passed. The browser still verifies a service-worker response on offline navigation and reopening. The app sources, backend features and locked packages match the successful scoped native revision.
+
+## Second finger outside the web board
+
+On the parent revision `4fdd0c04db16425446245ba70d30e908496c5f5d`, a two-finger trial at 320 × 670 showed that the first finger's target stayed highlighted when the second finger landed outside the board. The new test failed on the expected target attribute. The fix at `a5813bbf0fedb37692ab4dd6396e6701dc668b60` observes the second pointer before it reaches its page target. It clears the lifted tile and target, cancels the pending swap and preserves the selected tile. A subsequent single-finger tap still works. The listener is removed when the round unmounts and adds no work to pointer movement or stored progress.
+
+On macOS 27.2.1 arm64 with Node 24.22.2, pnpm 11.27.0 and Playwright 1.65.2, `pnpm check`, `pnpm --filter @puzivo/web... build`, `pnpm test:browser` and `pnpm exec playwright test --browser=webkit --grep-invert 'interrupted IndexedDB write|second touch outside'` exited 0. Chromium passed 17 cases, including the browser's DevTools two-finger input. WebKit passed all 15 portable cases, including Escape cancellation and one-handed layouts. The two Chromium DevTools tests were excluded from WebKit. `node scripts/validate-foundation.mjs --verify-evidence-history --verify-github-evidence` checked 44 revisions and 11 GitHub jobs. All 16 foundation reference tests passed.
+
+Self-review covered extra touches inside and outside the board, pointer capture, click suppression, cleanup and keyboard fallback. The native recognizer was unchanged. The two-finger reproduction has Chromium input evidence. Physical phone use and WebKit two-finger input remain unverified.

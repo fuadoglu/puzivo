@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 second touch during a web puzzle drag
+
+The web round now cancels the pending drag when a second finger lands off the board. The selected tile and board are preserved, and the next tap works. The production web build, all 17 Chromium cases and 15 portable WebKit cases passed. Physical P03-002 and provider-account P01-003 remain open. Verified progress is 21 of 59 tasks (35.6%). [Gesture verification](reports/verification/2026-12-06-first-play-gestures.md#second-finger-outside-the-web-board).
+
 ## 2026-12-06 offline completion and unavailable progress storage
 
 A curated puzzle solved with unavailable storage still shows the intact photo, the storage warning and replay. The web and native views now use the same completion state. Chromium and WebKit passed the offline storage failure test. Workspace checks and both Hermes exports passed. Native runtime under storage failure and the P03 physical trial remain open. Verified progress is 21 of 59 (35.6%). [Storage verification](reports/verification/2026-12-06-first-play-completion-storage.md).
