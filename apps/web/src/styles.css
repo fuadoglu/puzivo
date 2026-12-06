@@ -105,15 +105,17 @@ button {
 }
 
 .board {
+  --board-touch-width: calc(var(--touch-target) * var(--columns));
+  --board-fit-width: max(
+    12rem,
+    calc((100dvh - 12.5rem) * var(--columns) / var(--rows))
+  );
   align-self: center;
   display: grid;
   position: relative;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
-  inline-size: min(
-    100%,
-    max(12rem, calc((100dvh - 12.5rem) * var(--columns) / var(--rows)))
-  );
+  inline-size: min(100%, max(var(--board-touch-width), var(--board-fit-width)));
   aspect-ratio: var(--columns) / var(--rows);
   flex-shrink: 0;
   direction: ltr;
@@ -132,12 +134,11 @@ button {
 }
 
 .game[data-compact="true"] .board {
-  margin-block-start: auto;
-  inline-size: min(
-    100%,
+  --board-fit-width: min(
     13rem,
     max(6rem, calc((100dvh - 15.5rem) * var(--columns) / var(--rows)))
   );
+  margin-block-start: auto;
 }
 
 .board-controls {
