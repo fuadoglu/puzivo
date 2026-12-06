@@ -19,6 +19,8 @@ export const spanish = {
   compactBoard: "Tablero compacto",
   loadingPuzzle: "Cargando el rompecabezas guardado…",
   volatileProgress: "No se puede guardar el progreso en este dispositivo.",
+  catalogResumeUnavailable:
+    "No se puede reanudar el rompecabezas automáticamente.",
   saveFailed: "No se pudo guardar el movimiento. Inténtalo de nuevo.",
   reloadedProgress: "Se recuperó el progreso guardado del rompecabezas.",
   starterCredit: "Foto del Servicio de Parques Nacionales de Estados Unidos",

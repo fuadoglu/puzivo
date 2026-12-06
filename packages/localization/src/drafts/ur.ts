@@ -19,6 +19,7 @@ export const urdu = {
   compactBoard: "چھوٹا بورڈ",
   loadingPuzzle: "محفوظ پہیلی لوڈ ہو رہی ہے…",
   volatileProgress: "اس ڈیوائس پر پیش رفت محفوظ نہیں ہو سکتی۔",
+  catalogResumeUnavailable: "پہیلی خود بخود دوبارہ نہیں کھل سکتی۔",
   saveFailed: "یہ چال محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
   reloadedProgress: "پہیلی محفوظ پیش رفت سے بحال ہو گئی۔",
   starterCredit: "تصویر امریکی نیشنل پارک سروس کی ہے",

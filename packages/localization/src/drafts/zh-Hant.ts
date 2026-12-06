@@ -18,6 +18,7 @@ export const traditionalChinese = {
   compactBoard: "精簡棋盤",
   loadingPuzzle: "正在載入已儲存的拼圖…",
   volatileProgress: "無法在這部裝置上儲存進度。",
+  catalogResumeUnavailable: "無法自動繼續拼圖。",
   saveFailed: "無法儲存這次移動。請再試一次。",
   reloadedProgress: "已還原儲存的拼圖進度。",
   starterCredit: "相片來源：美國國家公園管理局",

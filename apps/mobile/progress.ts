@@ -11,6 +11,8 @@ import {
   writeStarterProgress,
 } from "@puzivo/first-play/sqlite";
 import { openDatabaseAsync } from "expo-sqlite";
+import Storage from "expo-sqlite/kv-store";
+import { createCatalogProgress } from "./catalog-progress";
 
 let database: ReturnType<typeof openDatabaseAsync> | undefined;
 
@@ -61,3 +63,4 @@ export async function openProgress(key?: string): Promise<ProgressStore> {
 }
 
 export const firstPlaySession = createFirstPlaySession(openProgress);
+export const catalogProgress = createCatalogProgress(Storage);

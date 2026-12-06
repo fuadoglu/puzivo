@@ -48,12 +48,14 @@ export function StarterRound({
   photo,
   actions,
   status,
+  onInteract,
 }: {
   session: ReturnType<typeof createPuzzleSession>;
   restart?: typeof startFirstPlay;
   photo?: RoundPhoto;
   actions: readonly RoundAction[];
   status?: string;
+  onInteract?: () => void;
 }) {
   const styles = stylesByAppearance[usePlayerAppearance()];
   const playerText = usePlayerText();
@@ -71,15 +73,17 @@ export function StarterRound({
   const [compact, setCompact] = useState(false);
   const select = useCallback(
     (cell: number) => {
+      onInteract?.();
       void session.change((current) => selectTile(current, cell));
     },
-    [session],
+    [onInteract, session],
   );
   const swap = useCallback(
     (source: number, target: number) => {
+      onInteract?.();
       void session.change((current) => swapTiles(current, source, target));
     },
-    [session],
+    [onInteract, session],
   );
   const previewLabel = preview ? messages.backToPuzzle : messages.preview;
   const completion = puzzleCompletion(snapshot);
@@ -118,7 +122,10 @@ export function StarterRound({
                 accessibilityRole="button"
                 accessibilityLabel={previewLabel}
                 accessibilityState={{ selected: preview }}
-                onPress={() => setPreview((open) => !open)}
+                onPress={() => {
+                  onInteract?.();
+                  setPreview((open) => !open);
+                }}
                 style={[styles.button, preview && styles.activeButton]}
               >
                 <Text style={preview ? styles.activeText : styles.buttonText}>

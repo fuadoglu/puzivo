@@ -18,6 +18,7 @@ export const korean = {
   compactBoard: "작은 퍼즐판",
   loadingPuzzle: "저장한 퍼즐을 불러오는 중…",
   volatileProgress: "이 기기에 진행 상황을 저장할 수 없습니다.",
+  catalogResumeUnavailable: "퍼즐을 자동으로 이어할 수 없습니다.",
   saveFailed: "이동을 저장하지 못했습니다. 다시 시도해 주세요.",
   reloadedProgress: "저장한 진행 상황에서 퍼즐을 복원했습니다.",
   starterCredit: "사진 제공: 미국 국립공원관리청",

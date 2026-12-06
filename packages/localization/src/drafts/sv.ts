@@ -20,6 +20,7 @@ export const swedish = {
   compactBoard: "Kompakt spelbräde",
   loadingPuzzle: "Läser in sparat pussel…",
   volatileProgress: "Förloppet kan inte sparas på den här enheten.",
+  catalogResumeUnavailable: "Pusslet kan inte återupptas automatiskt.",
   saveFailed: "Draget kunde inte sparas. Försök igen.",
   reloadedProgress: "Pusslet återställdes från sparat förlopp.",
   starterCredit: "Foto från amerikanska National Park Service",

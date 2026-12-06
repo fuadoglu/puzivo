@@ -19,6 +19,7 @@ export const japanese = {
   compactBoard: "小さめのボード",
   loadingPuzzle: "保存したパズルを読み込み中…",
   volatileProgress: "この端末では進行状況を保存できません。",
+  catalogResumeUnavailable: "パズルを自動で再開できません。",
   saveFailed: "操作を保存できませんでした。もう一度お試しください。",
   reloadedProgress: "保存した進行状況からパズルを復元しました。",
   starterCredit: "写真提供：米国国立公園局",

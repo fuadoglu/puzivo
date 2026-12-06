@@ -18,6 +18,7 @@ const english = {
   compactBoard: "Compact board",
   loadingPuzzle: "Loading saved puzzle…",
   volatileProgress: "Progress cannot be saved on this device.",
+  catalogResumeUnavailable: "Automatic puzzle resume is unavailable.",
   saveFailed: "Move could not be saved. Try again.",
   reloadedProgress: "Puzzle reloaded from saved progress.",
   starterCredit: "Photo by the National Park Service",

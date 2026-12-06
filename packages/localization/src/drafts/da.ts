@@ -18,6 +18,7 @@ export const danish = {
   compactBoard: "Kompakt spilleplade",
   loadingPuzzle: "Indlæser gemt puslespil…",
   volatileProgress: "Fremskridt kan ikke gemmes på denne enhed.",
+  catalogResumeUnavailable: "Puslespillet kan ikke genoptages automatisk.",
   saveFailed: "Trækket kunne ikke gemmes. Prøv igen.",
   reloadedProgress: "Puslespillet blev gendannet fra den gemte tilstand.",
   starterCredit: "Foto fra USA’s National Park Service",

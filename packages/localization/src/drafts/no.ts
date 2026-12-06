@@ -18,6 +18,7 @@ export const norwegian = {
   compactBoard: "Kompakt spillebrett",
   loadingPuzzle: "Laster inn lagret puslespill…",
   volatileProgress: "Fremdriften kan ikke lagres på denne enheten.",
+  catalogResumeUnavailable: "Puslespillet kan ikke gjenopptas automatisk.",
   saveFailed: "Trekket kunne ikke lagres. Prøv igjen.",
   reloadedProgress: "Puslespillet ble gjenopprettet fra lagret fremdrift.",
   starterCredit: "Foto fra USAs National Park Service",

@@ -20,6 +20,7 @@ export const polish = {
   compactBoard: "Kompaktowa plansza",
   loadingPuzzle: "Wczytywanie zapisanej układanki…",
   volatileProgress: "Na tym urządzeniu nie można zapisać postępów.",
+  catalogResumeUnavailable: "Nie można automatycznie wznowić układanki.",
   saveFailed: "Nie udało się zapisać ruchu. Spróbuj ponownie.",
   reloadedProgress: "Przywrócono zapisany stan układanki.",
   starterCredit: "Zdjęcie amerykańskiej Służby Parków Narodowych",

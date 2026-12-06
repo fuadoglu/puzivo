@@ -19,6 +19,7 @@ export const persian = {
   compactBoard: "صفحهٔ فشرده",
   loadingPuzzle: "در حال بارگیری پازل ذخیره‌شده…",
   volatileProgress: "ذخیرهٔ پیشرفت در این دستگاه ممکن نیست.",
+  catalogResumeUnavailable: "ادامهٔ خودکار پازل در دسترس نیست.",
   saveFailed: "حرکت ذخیره نشد. دوباره تلاش کنید.",
   reloadedProgress: "پازل از پیشرفت ذخیره‌شده بازیابی شد.",
   starterCredit: "عکس از سازمان پارک‌های ملی ایالات متحده",

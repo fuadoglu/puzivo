@@ -20,6 +20,7 @@ export const dutch = {
   compactBoard: "Compact speelbord",
   loadingPuzzle: "Opgeslagen puzzel wordt geladen…",
   volatileProgress: "De voortgang kan op dit apparaat niet worden opgeslagen.",
+  catalogResumeUnavailable: "De puzzel kan niet automatisch worden hervat.",
   saveFailed: "De zet kon niet worden opgeslagen. Probeer het opnieuw.",
   reloadedProgress: "De puzzel is geladen vanuit de opgeslagen voortgang.",
   starterCredit: "Foto van de Amerikaanse National Park Service",

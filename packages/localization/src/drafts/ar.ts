@@ -18,6 +18,7 @@ export const arabic = {
   compactBoard: "لوحة مدمجة",
   loadingPuzzle: "جارٍ تحميل الأحجية المحفوظة…",
   volatileProgress: "يتعذّر حفظ التقدّم على هذا الجهاز.",
+  catalogResumeUnavailable: "يتعذّر استئناف اللغز تلقائيًا.",
   saveFailed: "تعذّر حفظ الحركة. حاول مرة أخرى.",
   reloadedProgress: "استُعيدت الأحجية من التقدّم المحفوظ.",
   starterCredit: "الصورة من إدارة المتنزهات الوطنية الأمريكية",

@@ -18,6 +18,7 @@ export const vietnamese = {
   compactBoard: "Bàn chơi thu gọn",
   loadingPuzzle: "Đang tải ván đã lưu…",
   volatileProgress: "Không thể lưu tiến độ trên thiết bị này.",
+  catalogResumeUnavailable: "Không thể tự động tiếp tục câu đố.",
   saveFailed: "Không thể lưu nước đi. Hãy thử lại.",
   reloadedProgress: "Đã khôi phục ván chơi từ tiến độ đã lưu.",
   starterCredit: "Ảnh của Cục Công viên Quốc gia Hoa Kỳ",

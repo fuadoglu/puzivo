@@ -20,6 +20,7 @@ export const turkish = {
   compactBoard: "Küçük tahta",
   loadingPuzzle: "Kayıtlı yapboz yükleniyor…",
   volatileProgress: "İlerleme bu cihaza kaydedilemiyor.",
+  catalogResumeUnavailable: "Bulmaca otomatik olarak sürdürülemiyor.",
   saveFailed: "Hamle kaydedilemedi. Yeniden deneyin.",
   reloadedProgress: "Yapboz kayıtlı ilerlemeden geri yüklendi.",
   starterCredit: "Fotoğraf: ABD Ulusal Park Servisi",

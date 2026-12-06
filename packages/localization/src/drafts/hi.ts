@@ -18,6 +18,7 @@ export const hindi = {
   compactBoard: "छोटा बोर्ड",
   loadingPuzzle: "सहेजी गई पहेली लोड हो रही है…",
   volatileProgress: "इस डिवाइस पर प्रगति सहेजी नहीं जा सकती।",
+  catalogResumeUnavailable: "पहेली अपने आप फिर से नहीं खुल सकती।",
   saveFailed: "चाल सहेजी नहीं जा सकी। फिर कोशिश करें।",
   reloadedProgress: "सहेजी गई प्रगति से पहेली वापस आ गई है।",
   starterCredit: "फ़ोटो: अमेरिका की राष्ट्रीय उद्यान सेवा",

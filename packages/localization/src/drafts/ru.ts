@@ -20,6 +20,7 @@ export const russian = {
   compactBoard: "Компактное поле",
   loadingPuzzle: "Загружаем сохранённый пазл…",
   volatileProgress: "На этом устройстве не удаётся сохранить прогресс.",
+  catalogResumeUnavailable: "Автоматически продолжить пазл не удаётся.",
   saveFailed: "Не удалось сохранить ход. Попробуйте ещё раз.",
   reloadedProgress: "Пазл восстановлен из сохранения.",
   starterCredit: "Фото Службы национальных парков США",

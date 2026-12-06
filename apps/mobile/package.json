@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "expo start --dev-client",
     "build": "expo export --platform all",
+    "test": "node --test test/*.test.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "check:expo": "expo install --check && expo-doctor"
   },

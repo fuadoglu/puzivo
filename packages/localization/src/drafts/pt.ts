@@ -21,6 +21,8 @@ export const portuguese = {
   compactBoard: "Tabuleiro compacto",
   loadingPuzzle: "Carregando o quebra-cabeça salvo…",
   volatileProgress: "Não é possível salvar o progresso neste dispositivo.",
+  catalogResumeUnavailable:
+    "Não é possível retomar o quebra-cabeça automaticamente.",
   saveFailed: "Não foi possível salvar a jogada. Tente novamente.",
   reloadedProgress:
     "O quebra-cabeça foi restaurado a partir do progresso salvo.",

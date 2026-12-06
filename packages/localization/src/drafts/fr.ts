@@ -21,6 +21,7 @@ export const french = {
   compactBoard: "Plateau compact",
   loadingPuzzle: "Chargement du puzzle enregistré…",
   volatileProgress: "Impossible d’enregistrer la progression sur cet appareil.",
+  catalogResumeUnavailable: "Le puzzle ne peut pas reprendre automatiquement.",
   saveFailed: "Impossible d’enregistrer le déplacement. Réessayez.",
   reloadedProgress: "La progression du puzzle a été restaurée.",
   starterCredit: "Photo du National Park Service des États-Unis",

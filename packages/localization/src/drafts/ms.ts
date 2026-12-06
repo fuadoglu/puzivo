@@ -21,6 +21,7 @@ export const malay = {
   compactBoard: "Papan padat",
   loadingPuzzle: "Memuatkan teka-teki yang disimpan…",
   volatileProgress: "Kemajuan tidak dapat disimpan pada peranti ini.",
+  catalogResumeUnavailable: "Teka-teki tidak dapat disambung secara automatik.",
   saveFailed: "Langkah tidak dapat disimpan. Cuba lagi.",
   reloadedProgress: "Teka-teki dipulihkan daripada kemajuan yang disimpan.",
   starterCredit: "Foto daripada National Park Service Amerika Syarikat",

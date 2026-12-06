@@ -20,6 +20,8 @@ export const italian = {
   loadingPuzzle: "Caricamento del puzzle salvato…",
   volatileProgress:
     "Non è possibile salvare i progressi su questo dispositivo.",
+  catalogResumeUnavailable:
+    "Non è possibile riprendere il puzzle automaticamente.",
   saveFailed: "Non è stato possibile salvare la mossa. Riprova.",
   reloadedProgress: "Il puzzle è stato ripristinato dal salvataggio.",
   starterCredit: "Foto del National Park Service degli Stati Uniti",

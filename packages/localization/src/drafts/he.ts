@@ -19,6 +19,7 @@ export const hebrew = {
   compactBoard: "לוח קומפקטי",
   loadingPuzzle: "הפאזל השמור נטען…",
   volatileProgress: "אין אפשרות לשמור התקדמות במכשיר הזה.",
+  catalogResumeUnavailable: "לא ניתן להמשיך את הפאזל באופן אוטומטי.",
   saveFailed: "לא ניתן לשמור את המהלך. אפשר לנסות שוב.",
   reloadedProgress: "הפאזל שוחזר מההתקדמות שנשמרה.",
   starterCredit: "תמונה משירות הפארקים הלאומיים של ארצות הברית",

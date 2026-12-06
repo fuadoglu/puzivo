@@ -21,6 +21,8 @@ export const indonesian = {
   compactBoard: "Papan ringkas",
   loadingPuzzle: "Memuat puzzle yang tersimpan…",
   volatileProgress: "Progres tidak dapat disimpan di perangkat ini.",
+  catalogResumeUnavailable:
+    "Teka-teki tidak dapat dilanjutkan secara otomatis.",
   saveFailed: "Langkah tidak dapat disimpan. Coba lagi.",
   reloadedProgress: "Puzzle dilanjutkan dari progres yang tersimpan.",
   starterCredit: "Foto dari National Park Service Amerika Serikat",

@@ -20,6 +20,7 @@ export const ukrainian = {
   compactBoard: "Компактне поле",
   loadingPuzzle: "Завантажуємо збережений пазл…",
   volatileProgress: "На цьому пристрої не вдається зберегти поступ.",
+  catalogResumeUnavailable: "Не вдалося автоматично продовжити пазл.",
   saveFailed: "Не вдалося зберегти хід. Спробуйте ще раз.",
   reloadedProgress: "Пазл відновлено зі збереженого стану.",
   starterCredit: "Фото Служби національних парків США",

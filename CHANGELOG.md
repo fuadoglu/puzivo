@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kept the native offline catalog playable when the automatic resume marker is unavailable, with a separate notice about automatic resume.
+
 - Kept the web header and long curated puzzle titles within the layout at 200% text size on small screens.
 
 - Cancelled a web puzzle drag when a second finger lands outside the board. The selected tile and board stay in place.

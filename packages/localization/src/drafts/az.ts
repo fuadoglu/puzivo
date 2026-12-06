@@ -20,6 +20,7 @@ export const azerbaijani = {
   compactBoard: "Yığcam lövhə",
   loadingPuzzle: "Saxlanmış oyun yüklənir…",
   volatileProgress: "Oyun bu cihazda saxlanıla bilmir.",
+  catalogResumeUnavailable: "Pazlı avtomatik bərpa etmək mümkün deyil.",
   saveFailed: "Gedişi saxlamaq mümkün olmadı. Yenidən cəhd edin.",
   reloadedProgress: "Oyun saxlanmış vəziyyətdən bərpa edildi.",
   starterCredit: "Şəkil ABŞ Milli Park Xidmətinə məxsusdur",

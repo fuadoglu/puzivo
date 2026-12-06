@@ -18,6 +18,7 @@ export const bengali = {
   compactBoard: "ছোট বোর্ড",
   loadingPuzzle: "সংরক্ষিত পাজল লোড হচ্ছে…",
   volatileProgress: "এই ডিভাইসে অগ্রগতি সংরক্ষণ করা যাচ্ছে না।",
+  catalogResumeUnavailable: "পাজলটি স্বয়ংক্রিয়ভাবে আবার খোলা যাচ্ছে না।",
   saveFailed: "চালটি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
   reloadedProgress: "সংরক্ষিত অগ্রগতি থেকে পাজলটি ফিরিয়ে আনা হয়েছে।",
   starterCredit: "ছবি: যুক্তরাষ্ট্রের ন্যাশনাল পার্ক সার্ভিস",

@@ -20,6 +20,7 @@ export const finnish = {
   compactBoard: "Pieni pelilauta",
   loadingPuzzle: "Ladataan tallennettua palapeliä…",
   volatileProgress: "Edistymistä ei voi tallentaa tälle laitteelle.",
+  catalogResumeUnavailable: "Palapeliä ei voi jatkaa automaattisesti.",
   saveFailed: "Siirtoa ei voitu tallentaa. Yritä uudelleen.",
   reloadedProgress: "Palapeli palautettiin tallennetusta tilanteesta.",
   starterCredit: "Kuva: Yhdysvaltain kansallispuistopalvelu",

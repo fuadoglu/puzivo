@@ -18,6 +18,7 @@ export const simplifiedChinese = {
   compactBoard: "紧凑棋盘",
   loadingPuzzle: "正在加载已保存的拼图…",
   volatileProgress: "无法在此设备上保存进度。",
+  catalogResumeUnavailable: "无法自动继续拼图。",
   saveFailed: "无法保存这次移动。请重试。",
   reloadedProgress: "已恢复保存的拼图进度。",
   starterCredit: "照片来源：美国国家公园管理局",

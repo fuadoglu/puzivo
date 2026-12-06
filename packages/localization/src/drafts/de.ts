@@ -22,6 +22,8 @@ export const german = {
   loadingPuzzle: "Gespeichertes Puzzle wird geladen…",
   volatileProgress:
     "Der Fortschritt lässt sich auf diesem Gerät nicht speichern.",
+  catalogResumeUnavailable:
+    "Das Puzzle kann nicht automatisch fortgesetzt werden.",
   saveFailed: "Der Zug konnte nicht gespeichert werden. Versuche es erneut.",
   reloadedProgress:
     "Das Puzzle wurde mit dem gespeicherten Fortschritt geladen.",

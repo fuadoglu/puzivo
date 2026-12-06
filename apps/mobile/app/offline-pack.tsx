@@ -1,10 +1,7 @@
-import { playerTouchTarget } from "../../../assets/design/player-palette";
-import { playerStyleVariants, usePlayerAppearance } from "../player-appearance";
 import { startLocalPhoto } from "@puzivo/first-play/local-photo";
 import { createPuzzleSession } from "@puzivo/first-play/session";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import Storage from "expo-sqlite/kv-store";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   FlatList,
   Image,
@@ -14,13 +11,14 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { playerTouchTarget } from "../../../assets/design/player-palette";
 import {
   type CatalogPhoto,
   offlineCatalog,
 } from "../../../assets/starter/catalog";
-import { activeCatalogKey } from "../catalog-progress";
+import { playerStyleVariants, usePlayerAppearance } from "../player-appearance";
 import { usePlayerText } from "../player-text";
-import { openProgress } from "../progress";
+import { catalogProgress, openProgress } from "../progress";
 import { StarterRound } from "../starter-round";
 
 export default function OfflinePack() {
@@ -32,27 +30,32 @@ export default function OfflinePack() {
     (entry) => entry.id === id && entry.id !== "tipsoo-lake",
   );
   const changing = useRef(false);
+  const mounted = useRef(true);
   const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState("");
+  const resumeUnavailable = useSyncExternalStore(
+    catalogProgress.subscribe,
+    catalogProgress.getSnapshot,
+  );
+  const status = resumeUnavailable ? messages.catalogResumeUnavailable : "";
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   async function change(next: CatalogPhoto | null, starter = false) {
     if (changing.current) return;
     changing.current = true;
     setBusy(true);
-    setStatus("");
     try {
-      if (next) {
-        await Storage.setItem(activeCatalogKey, next.progressKey);
-      } else {
-        await Storage.removeItem(activeCatalogKey);
-      }
+      await catalogProgress.remember(next?.progressKey ?? null);
+      if (!mounted.current) return;
       if (starter) router.dismissTo("/");
       else router.setParams({ id: next?.id ?? "" });
-    } catch {
-      setStatus(messages.volatileProgress);
     } finally {
       changing.current = false;
-      setBusy(false);
+      if (mounted.current) setBusy(false);
     }
   }
 
