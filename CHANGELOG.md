@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kept the solved image, storage warning and replay available when a curated puzzle can only run in memory. The saved-round completion message now follows the shared session state on web and mobile.
+
 - Added a local benchmark that measures the first playable web tile, starter cache readiness and offline reload on a production build.
 
 - Added shared light and dark player palettes that follow system appearance. Web puzzle navigation now reveals and focuses the next screen heading.

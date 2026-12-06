@@ -1,13 +1,15 @@
 import {
   boardCellAt,
   describeTiles,
-  isSolved,
   selectTile,
   starter,
   startFirstPlay,
   swapTiles,
 } from "@puzivo/first-play";
-import type { createPuzzleSession } from "@puzivo/first-play/session";
+import {
+  type createPuzzleSession,
+  puzzleCompletion,
+} from "@puzivo/first-play/session";
 import {
   type CSSProperties,
   type PointerEvent,
@@ -78,10 +80,8 @@ export function Puzzle({
 }: PuzzleProps) {
   const playerText = usePlayerText();
   const { messages } = playerText;
-  const { game, phase } = useSyncExternalStore(
-    session.subscribe,
-    session.getSnapshot,
-  );
+  const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
+  const { game, phase } = snapshot;
   const announcement = playerText.progress(phase);
   const blocked = phase === "loading" || phase === "saving";
   const [preview, setPreview] = useState(false);
@@ -90,7 +90,8 @@ export function Puzzle({
   const [highlight, setHighlight] = useState<Highlight | null>(null);
   const gesture = useRef<PointerDrag | null>(null);
   const suppressClick = useRef(false);
-  const complete = isSolved(game.board);
+  const completion = puzzleCompletion(snapshot);
+  const solved = completion !== "playing";
   const attribution = credit ?? (onExit ? null : messages.starterCredit);
   const { columns, rows } = game.board.grid;
   const replayButton = useRef<HTMLButtonElement>(null);
@@ -101,8 +102,8 @@ export function Puzzle({
   }, [session]);
 
   useEffect(() => {
-    if (complete) replayButton.current?.focus();
-  }, [complete]);
+    if (solved) replayButton.current?.focus();
+  }, [solved]);
 
   useEffect(() => {
     function cancelDrag(event: KeyboardEvent) {
@@ -133,7 +134,7 @@ export function Puzzle({
       }
       return;
     }
-    if (blocked || complete || preview || event.button !== 0) return;
+    if (blocked || solved || preview || event.button !== 0) return;
     const source = cellAt(event, columns, rows);
     if (source === null) return;
     suppressClick.current = false;
@@ -190,7 +191,7 @@ export function Puzzle({
             </h1>
             <p id="puzzle-instructions">{messages.swapInstructions}</p>
           </div>
-          {!complete && (
+          {!solved && (
             <button
               className="button preview"
               type="button"
@@ -217,7 +218,7 @@ export function Puzzle({
           onPointerCancel={(event) => clearGesture(event.pointerId)}
           onLostPointerCapture={(event) => clearGesture(event.pointerId)}
         >
-          {complete || preview ? (
+          {solved || preview ? (
             <img
               className="picture"
               src={photoUrl}
@@ -266,7 +267,7 @@ export function Puzzle({
           )}
         </section>
 
-        {!complete && (
+        {!solved && (
           <div className="board-controls">
             <button
               className="button"
@@ -297,9 +298,9 @@ export function Puzzle({
         <div className="game-footer">
           {attribution && <p>{attribution}</p>}
           <div role="status" className="outcome">
-            {complete && messages.puzzleComplete}
+            {completion === "complete" && messages.puzzleComplete}
           </div>
-          {complete && (
+          {solved && (
             <button
               ref={replayButton}
               className="button replay"

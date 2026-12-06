@@ -1,4 +1,4 @@
-import { createBoard } from "@puzivo/game-engine";
+import { createBoard, isSolved } from "@puzivo/game-engine";
 import { type FirstPlay, startFirstPlay } from "./index.js";
 
 export type Progress = Readonly<{
@@ -20,6 +20,11 @@ type Phase =
   | "failed"
   | "reloaded";
 type Snapshot = Readonly<{ game: FirstPlay; phase: Phase }>;
+
+export function puzzleCompletion({ game, phase }: Snapshot) {
+  if (!isSolved(game.board)) return "playing";
+  return phase === "loading" || phase === "volatile" ? "unsaved" : "complete";
+}
 
 export const progressMessages: Partial<Record<Phase, string>> = {
   loading: "Loading saved puzzle…",

@@ -1,13 +1,13 @@
-import { playerTouchTarget } from "../../assets/design/player-palette";
-import { playerStyleVariants, usePlayerAppearance } from "./player-appearance";
 import {
-  isSolved,
   selectTile,
   starter,
   startFirstPlay,
   swapTiles,
 } from "@puzivo/first-play";
-import type { createPuzzleSession } from "@puzivo/first-play/session";
+import {
+  type createPuzzleSession,
+  puzzleCompletion,
+} from "@puzivo/first-play/session";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
   type ImageSourcePropType,
@@ -23,6 +23,8 @@ import {
   useNativeGesture,
 } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { playerTouchTarget } from "../../assets/design/player-palette";
+import { playerStyleVariants, usePlayerAppearance } from "./player-appearance";
 import { LanguagePicker, usePlayerText } from "./player-text";
 import { PuzzleBoard } from "./puzzle-board";
 
@@ -58,10 +60,8 @@ export function StarterRound({
   const { messages } = playerText;
   const { width, height } = useWindowDimensions();
   const scroll = useNativeGesture();
-  const { game, phase } = useSyncExternalStore(
-    session.subscribe,
-    session.getSnapshot,
-  );
+  const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
+  const { game, phase } = snapshot;
   const announcement = playerText.progress(phase);
   useEffect(() => {
     void session.load();
@@ -82,7 +82,8 @@ export function StarterRound({
     [session],
   );
   const previewLabel = preview ? messages.backToPuzzle : messages.preview;
-  const complete = isSolved(game.board);
+  const completion = puzzleCompletion(snapshot);
+  const solved = completion !== "playing";
   const { columns, rows } = game.board.grid;
   const size = Math.floor(
     Math.min(
@@ -111,7 +112,7 @@ export function StarterRound({
                 {messages.nativeSwapInstructions}
               </Text>
             </View>
-            {!complete && (
+            {!solved && (
               <Pressable
                 testID="starter-preview"
                 accessibilityRole="button"
@@ -137,7 +138,7 @@ export function StarterRound({
             <PuzzleBoard
               game={game}
               size={size}
-              frozen={preview || complete}
+              frozen={preview || solved}
               blocked={phase === "loading" || phase === "saving"}
               scroll={scroll}
               {...(photo && { source: photo.image, description: photo.alt })}
@@ -146,7 +147,7 @@ export function StarterRound({
             />
           </View>
 
-          {!complete && (
+          {!solved && (
             <View
               style={[
                 styles.controls,
@@ -193,7 +194,7 @@ export function StarterRound({
             <Text style={styles.muted}>
               {photo?.credit ?? messages.starterCredit}
             </Text>
-            {complete && (
+            {completion === "complete" && (
               <Text accessibilityLiveRegion="polite" style={styles.mode}>
                 {messages.puzzleComplete}
               </Text>
@@ -208,7 +209,7 @@ export function StarterRound({
         </ScrollView>
       </GestureDetector>
       <View style={styles.photoAction}>
-        {complete && (
+        {solved && (
           <Pressable
             testID="starter-replay"
             accessibilityRole="button"

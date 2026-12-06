@@ -225,6 +225,45 @@ test("touch first play reopens offline and solves the bundled portrait photo", a
   }
 });
 
+test("an offline solve without storage shows the intact image and the progress warning", async ({
+  context,
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const open = IDBFactory.prototype.open;
+    IDBFactory.prototype.open = function (name, version) {
+      if (name === "puzivo-local-progress") {
+        throw new DOMException(
+          "Progress storage is unavailable",
+          "SecurityError",
+        );
+      }
+      return open.call(this, name, version);
+    };
+  });
+  await page.goto(origin);
+  const warning = page.getByText("Progress cannot be saved on this device.", {
+    exact: true,
+  });
+  await expect(warning).toBeVisible();
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await context.setOffline(true);
+
+  for (const [source, target] of solution) {
+    await piece(page, source).click();
+    await piece(page, target).click();
+  }
+  await expect(
+    page.getByRole("img", { name: /Mount Rainier/ }),
+  ).toHaveJSProperty("naturalWidth", 960);
+  await expect(warning).toBeVisible();
+  await expect(page.getByText("Puzzle complete", { exact: true })).toHaveCount(
+    0,
+  );
+  await page.getByRole("button", { name: "Play again" }).click();
+  await expect.poll(() => boardPieces(page)).toEqual(initial);
+});
+
 test("drag outside cancels, a valid drag swaps once, and keyboard moves can finish", async ({
   page,
 }) => {

@@ -5,8 +5,17 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
-import { isSolved, selectTile, swapTiles } from "../dist/index.js";
-import { createFirstPlaySession } from "../dist/session.js";
+import {
+  isSolved,
+  selectTile,
+  startFirstPlay,
+  swapTiles,
+} from "../dist/index.js";
+import {
+  createFirstPlaySession,
+  createPuzzleSession,
+  puzzleCompletion,
+} from "../dist/session.js";
 import {
   initializeCatalogProgress,
   initializeStarterProgress,
@@ -18,6 +27,7 @@ import {
 
 const firstMove = (game) => swapTiles(game, 1, 2);
 const nextMove = (game) => swapTiles(game, 2, 4);
+const finalMove = (game) => swapTiles(game, 3, 4);
 
 function durableStore(db) {
   const read = db.prepare(readStarterProgress);
@@ -92,6 +102,24 @@ test("an unsuccessful write preserves selection and never reports an accepted sw
   assert.deepEqual(session.getSnapshot(), { phase: "failed", game: selected });
 });
 
+test("a storage failure allows an unsaved solve while a session-only round can complete", async () => {
+  const unavailable = createFirstPlaySession(async () => {
+    throw new Error("Cannot open progress storage");
+  });
+  const sessionOnly = createPuzzleSession(startFirstPlay());
+  for (const session of [unavailable, sessionOnly]) {
+    await session.load();
+    await session.change(firstMove);
+    await session.change(nextMove);
+    await session.change(finalMove);
+    assert.equal(isSolved(session.getSnapshot().game.board), true);
+  }
+
+  assert.equal(unavailable.getSnapshot().phase, "volatile");
+  assert.equal(puzzleCompletion(unavailable.getSnapshot()), "unsaved");
+  assert.equal(puzzleCompletion(sessionOnly.getSnapshot()), "complete");
+});
+
 test("the final swap appears solved only after a durable commit", async () => {
   const db = new DatabaseSync(":memory:");
   try {
@@ -105,7 +133,6 @@ test("the final swap appears solved only after a durable commit", async () => {
         return store.write(expected, next);
       },
     }));
-    const finalMove = (game) => swapTiles(game, 3, 4);
     await session.load();
     await session.change(firstMove);
     await session.change(nextMove);
@@ -113,11 +140,13 @@ test("the final swap appears solved only after a durable commit", async () => {
     const rejected = session.change(finalMove);
     assert.equal(session.getSnapshot().phase, "saving");
     assert.equal(isSolved(session.getSnapshot().game.board), false);
+    assert.equal(puzzleCompletion(session.getSnapshot()), "playing");
     assert.equal((await store.load()).revision, 2);
     commit.reject(new Error("The final write was interrupted"));
     await rejected;
     assert.equal(session.getSnapshot().phase, "failed");
     assert.equal(isSolved(session.getSnapshot().game.board), false);
+    assert.equal(puzzleCompletion(session.getSnapshot()), "playing");
     assert.equal((await store.load()).revision, 2);
 
     commit = Promise.withResolvers();
@@ -127,11 +156,12 @@ test("the final swap appears solved only after a durable commit", async () => {
     await retried;
     assert.equal(session.getSnapshot().phase, "ready");
     assert.equal(isSolved(session.getSnapshot().game.board), true);
+    assert.equal(puzzleCompletion(session.getSnapshot()), "complete");
     assert.equal((await store.load()).revision, 3);
 
     const reopened = createFirstPlaySession(async () => store);
     await reopened.load();
-    assert.equal(isSolved(reopened.getSnapshot().game.board), true);
+    assert.equal(puzzleCompletion(reopened.getSnapshot()), "complete");
   } finally {
     db.close();
   }
