@@ -28,3 +28,9 @@ A loopback-only routing probe enumerated the 75 OpenAPI operations. Forty-four r
 This was a repository self-review. Physical-device G3 checks and owner-side provider, cost, policy, signing and release approvals remain open. The next dependency-ready catalog task is P08-004.
 
 [Integration PR](https://github.com/fuadoglu/puzivo/pull/2) · [Baseline integration CI](https://github.com/fuadoglu/puzivo/actions/runs/47600737484).
+
+## Offline pack and locale regression
+
+2026-12-06 on the approved starter pack and locale development line. `bash scripts/check-read-integration.sh` exited 0 against fresh disposable Supabase Auth, PostgREST and PostgreSQL. The API checked the public and private reads, private sharing, leagues, advertising, ranked transactions, moderation, staff and curated publication. UGC and ad eligibility stayed disabled by default. Denied writes left stored state unchanged.
+
+`bash scripts/check-database.sh identity` exited 0. Fresh and populated upgrade schemas matched. Rollback rehearsal and disposable logical backup and restore passed. The concurrent ad budget test rejected the second reservation and found no orphaned row. The local runs made no calls to the hosted PUZIVO services.

@@ -2,7 +2,7 @@
 
 ## 2026-12-06 player locale review
 
-Arabic, Simplified Chinese and Traditional Chinese drafts cover all 55 player messages, including the offline catalog controls. With English, Azerbaijani and Turkish, six of the 30 candidate locales now have complete key sets for this surface. The release bundles still ship English. P04-001 is in progress. [Locale verification](reports/verification/2026-12-06-locale-draft-expansion.md).
+Ten of the 30 candidate locales have complete drafts for the current 55-message player surface, including the offline catalog controls. The release bundles still ship English. P04-001 is in progress. [Locale verification](reports/verification/2026-12-06-locale-draft-expansion.md).
 
 ## 2026-12-06 web offline catalog checkpoint
 

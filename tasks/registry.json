@@ -326,7 +326,8 @@
       ],
       "status": "IN_PROGRESS",
       "evidence": [
-        "reports/verification/p04-locale-draft-expansion-2026-12-06.json"
+        "reports/verification/p04-locale-draft-expansion-2026-12-06.json",
+        "reports/verification/p04-locale-four-drafts-2026-12-06.json"
       ],
       "spec": "docs/product/IDENTITY_GEO.md"
     },

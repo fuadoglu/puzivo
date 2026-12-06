@@ -168,7 +168,8 @@
       "criteria": "Mixed device/geo test vectors and 30 locale key completeness; locale never changes geo.",
       "status": "NOT_VERIFIED",
       "evidence": [
-        "reports/verification/p04-locale-draft-expansion-2026-12-06.json"
+        "reports/verification/p04-locale-draft-expansion-2026-12-06.json",
+        "reports/verification/p04-locale-four-drafts-2026-12-06.json"
       ]
     },
     {

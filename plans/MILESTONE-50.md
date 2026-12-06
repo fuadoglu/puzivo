@@ -55,3 +55,5 @@ The development smoke now handles the exact launch prompt on iOS. The Android wo
 2026-12-06. The approved pack is wired into Relax. Both browser engines passed offline catalog play and reopening without affecting the current starter board. Both native exports include all 23 portraits. Native release execution and P03 acceptance still determine P05-002 promotion. [Pack verification](../reports/verification/2026-12-06-offline-starter-pack.md).
 
 2026-12-06. Added review drafts for Arabic and both Chinese scripts. The current player surface now has six complete key sets. The release catalogs and P03 prerequisites retain their existing approval requirements. [Locale verification](../reports/verification/2026-12-06-locale-draft-expansion.md).
+
+2026-12-06. German, Spanish, French and Russian added another four complete review catalogs. The local Supabase API and fresh, upgrade and restore suites also passed on the same development line. [Locale verification](../reports/verification/2026-12-06-locale-draft-expansion.md) · [Supabase regression](../reports/verification/2026-12-06-checkpoint-audit.md#offline-pack-and-locale-regression).
