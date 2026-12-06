@@ -1,5 +1,6 @@
 appId: me.puzivo.app
 ---
+- runFlow: prepare-saved-starter.yaml
 - runFlow:
     when:
       platform: iOS

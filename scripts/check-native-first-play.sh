@@ -11,6 +11,7 @@ pf_token=
 pf_rule_file=
 pf_anchor_installed=false
 photo_flow_dir=
+checks_failed=0
 
 test "${GITHUB_ACTIONS:-}" = true
 test ! -e apps/mobile/app/native-module-smoke.tsx
@@ -28,7 +29,7 @@ cleanup() {
     rm -f "$pf_rule_file"
   fi
   if [[ -n "$photo_flow_dir" ]]; then
-    rm -f "$photo_flow_dir/local-photo.yaml" "$photo_flow_dir/puzivo-ci-photo.png"
+    rm -f "$photo_flow_dir/local-photo.yaml" "$photo_flow_dir/prepare-saved-starter.yaml" "$photo_flow_dir/puzivo-ci-photo.png"
     rmdir "$photo_flow_dir" || code=1
   fi
   exit "$code"
@@ -42,6 +43,43 @@ if lsof -nP -iTCP:8081 -sTCP:LISTEN; then
   exit 1
 fi
 
+install_clean() {
+  case "$platform" in
+    ios)
+      if xcrun simctl get_app_container "$device" "$app_id" app >/dev/null 2>&1; then
+        xcrun simctl uninstall "$device" "$app_id"
+      fi
+      if xcrun simctl get_app_container "$device" "$app_id" app >/dev/null 2>&1; then
+        echo "The app is still installed on the simulator." >&2
+        exit 1
+      fi
+      xcrun simctl install "$device" "$app"
+      ;;
+    android)
+      if [[ -n "$(adb -s "$device" shell pm list packages "$app_id")" ]]; then
+        adb -s "$device" uninstall "$app_id"
+      fi
+      test -z "$(adb -s "$device" shell pm list packages "$app_id")"
+      adb -s "$device" install "$app"
+      ;;
+  esac
+}
+
+run_suite() {
+  local suite="$1"
+  local flow_dir="$2"
+  local flow="$3"
+  if (
+    cd "$flow_dir" &&
+      maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro-$suite" "$flow"
+  ); then
+    printf 'Native suite %s passed.\n' "$suite"
+  else
+    printf 'Native suite %s failed.\n' "$suite" >&2
+    checks_failed=1
+  fi
+}
+
 case "$platform" in
   ios)
     pnpm --filter '@puzivo/mobile^...' build
@@ -51,14 +89,6 @@ case "$platform" in
       -derivedDataPath "$scratch/puzivo-ios-release" CODE_SIGNING_ALLOWED=NO -quiet build
     app="$scratch/puzivo-ios-release/Build/Products/Release-iphonesimulator/PUZIVO.app"
     test -s "$app/main.jsbundle"
-    if xcrun simctl get_app_container "$device" "$app_id" app >/dev/null 2>&1; then
-      xcrun simctl uninstall "$device" "$app_id"
-    fi
-    if xcrun simctl get_app_container "$device" "$app_id" app >/dev/null 2>&1; then
-      echo "The app is still installed on the simulator." >&2
-      exit 1
-    fi
-
     # The simulator uses the Mac's network. Deny external egress during the
     # install and first launch, leaving the local UI driver transport available.
     probe_host=github.com
@@ -85,16 +115,11 @@ case "$platform" in
       exit 1
     fi
     echo "Verified that a reachable external HTTPS endpoint is offline on the simulator host."
-    xcrun simctl install "$device" "$app"
     ;;
   android)
     [[ "$device" =~ ^emulator-[0-9]+$ ]]
     app=apps/mobile/android/app/build/outputs/apk/release/app-release.apk
     unzip -t "$app" assets/index.android.bundle
-    if [[ -n "$(adb -s "$device" shell pm list packages "$app_id")" ]]; then
-      adb -s "$device" uninstall "$app_id"
-    fi
-    test -z "$(adb -s "$device" shell pm list packages "$app_id")"
     adb -s "$device" reverse --remove-all
     adb -s "$device" shell cmd connectivity airplane-mode enable
     adb -s "$device" shell svc wifi disable
@@ -109,14 +134,19 @@ case "$platform" in
       sleep 1
     done
     adb -s "$device" shell dumpsys connectivity | grep -E '^Active default network: (none|null)[[:space:]]*$'
-    adb -s "$device" install "$app"
     ;;
   *) exit 2 ;;
 esac
 
-maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro-first-play" tests/native/first-play.yaml
+install_clean
+run_suite first-play tests/native first-play.yaml
+
+install_clean
+run_suite pack tests/native offline-pack.yaml
+
+install_clean
 photo_flow_dir=$(mktemp -d "$scratch/puzivo-photo-flow.XXXXXX")
-cp tests/native/local-photo.yaml "$photo_flow_dir/"
+cp tests/native/local-photo.yaml tests/native/prepare-saved-starter.yaml "$photo_flow_dir/"
 seed_photo="$photo_flow_dir/puzivo-ci-photo.png"
 node --input-type=module - "$seed_photo" <<'NODE'
 import { createRequire } from "node:module";
@@ -157,8 +187,5 @@ if [[ "$platform" == android ]]; then
   echo 'Verified the published Android gallery fixture bytes.'
 fi
 
-(
-  cd "$photo_flow_dir"
-  maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro-photo" local-photo.yaml
-)
-maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro-pack" tests/native/offline-pack.yaml
+run_suite photo "$photo_flow_dir" local-photo.yaml
+exit "$checks_failed"

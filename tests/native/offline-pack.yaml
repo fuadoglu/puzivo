@@ -1,5 +1,6 @@
 appId: me.puzivo.app
 ---
+- runFlow: prepare-saved-starter.yaml
 - tapOn:
     id: starter-offline-catalog
 - assertVisible: Offline puzzles
