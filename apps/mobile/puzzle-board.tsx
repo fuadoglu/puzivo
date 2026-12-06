@@ -30,6 +30,7 @@ type BoardProps = {
   game: FirstPlay;
   size: number;
   frozen: boolean;
+  blocked: boolean;
   scroll: NativeGesture;
   onSelect: (cell: number) => void;
   onSwap: (source: number, target: number) => void;
@@ -38,6 +39,7 @@ type BoardProps = {
 function Piece({
   tile,
   selected,
+  blocked,
   size,
   columns,
   rows,
@@ -46,6 +48,7 @@ function Piece({
 }: {
   tile: Tile;
   selected: boolean;
+  blocked: boolean;
   size: number;
   columns: number;
   rows: number;
@@ -78,9 +81,10 @@ function Piece({
       <Pressable
         testID={`starter-piece-${tile.cell}`}
         onPress={() => onSelect(tile.cell)}
+        disabled={blocked}
         accessibilityRole="button"
         accessibilityLabel={tile.label}
-        accessibilityState={{ selected }}
+        accessibilityState={{ selected, disabled: blocked }}
         style={styles.touch}
       >
         <Image
@@ -113,6 +117,7 @@ export function PuzzleBoard({
   game,
   size,
   frozen,
+  blocked,
   scroll,
   onSelect,
   onSwap,
@@ -136,7 +141,7 @@ export function PuzzleBoard({
     };
   }
   const pan = usePanGesture({
-    enabled: !frozen,
+    enabled: !frozen && !blocked,
     minDistance: 8,
     block: scroll,
     maxPointers: 1,
@@ -206,6 +211,7 @@ export function PuzzleBoard({
               key={tile.cell}
               tile={tile}
               selected={game.selected === tile.cell}
+              blocked={blocked}
               size={size}
               columns={columns}
               rows={rows}

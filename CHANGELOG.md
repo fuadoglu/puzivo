@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Persisted local starter moves atomically in IndexedDB and native SQLite. Verified crash recovery in Chromium and against the native storage statements in SQLite. Native app relaunch verification is pending.
+
 - Added one-finger drag, a drop target preview, and adjustable board placement to first play. Kept tap and keyboard controls. The physical-device usability check remains open.
 
 - Added MFA-protected publication, scheduling and archive for immutable curated catalog revisions. Verified regional delivery decisions and retention of exact archived challenge assets and accepted results with disposable Supabase.

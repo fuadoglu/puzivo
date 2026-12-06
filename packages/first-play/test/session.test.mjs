@@ -1,0 +1,136 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import test from "node:test";
+import { selectTile, swapTiles } from "../dist/index.js";
+import { createFirstPlaySession } from "../dist/session.js";
+import {
+  initializeStarterProgress,
+  readStarterProgress,
+  writeStarterProgress,
+} from "../dist/sqlite.js";
+
+const firstMove = (game) => swapTiles(game, 1, 2);
+const nextMove = (game) => swapTiles(game, 2, 4);
+
+function durableStore(db) {
+  const read = db.prepare(readStarterProgress);
+  const write = db.prepare(writeStarterProgress);
+  return {
+    async load() {
+      const row = read.get();
+      return row ? JSON.parse(row.snapshot) : null;
+    },
+    async write(expected, next) {
+      return (
+        write.run({
+          expected,
+          next: next.revision,
+          snapshot: JSON.stringify(next),
+        }).changes === 1
+      );
+    },
+  };
+}
+
+test("an unsuccessful write preserves selection and never reports an accepted swap", async () => {
+  const store = {
+    load: async () => null,
+    write: async () => {
+      throw new Error("Temporary disk error");
+    },
+  };
+  const session = createFirstPlaySession(async () => store);
+  await session.load();
+  await session.change((game) => selectTile(game, 1));
+  const selected = session.getSnapshot().game;
+  await session.change((game) => selectTile(game, 2));
+  assert.deepEqual(session.getSnapshot(), { phase: "failed", game: selected });
+});
+
+test("a restarted SQLite connection reads only committed moves after SIGKILL", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "puzivo-offline-test-"));
+  const path = join(directory, "starter.db");
+  const writer = new DatabaseSync(path);
+  let child;
+  try {
+    writer.exec(initializeStarterProgress);
+    const store = durableStore(writer);
+    const original = createFirstPlaySession(async () => store);
+    const secondTab = createFirstPlaySession(async () => store);
+    await Promise.all([original.load(), secondTab.load()]);
+    await original.change(firstMove);
+    const committed = original.getSnapshot().game.board.tiles;
+    assert.deepEqual(committed, [0, 1, 3, 4, 2, 5]);
+    await secondTab.change((game) => swapTiles(game, 0, 5));
+    assert.deepEqual(secondTab.getSnapshot().game.board.tiles, committed);
+    assert.equal(secondTab.getSnapshot().phase, "reloaded");
+
+    const script = `
+      import { DatabaseSync } from "node:sqlite";
+      const db = new DatabaseSync(process.argv[1]);
+      db.exec("PRAGMA synchronous=FULL; BEGIN IMMEDIATE;");
+      const write = db.prepare(${JSON.stringify(writeStarterProgress)});
+      if (write.run({ expected: 1, next: 2, snapshot: '{"format":1,"revision":2,"tiles":[0,1,2,4,3,5]}' }).changes !== 1)
+        throw new Error("Uncommitted write did not run");
+      console.log("before-commit");
+      setInterval(() => {}, 1000);
+    `;
+    child = spawn(
+      process.execPath,
+      ["--input-type=module", "-e", script, path],
+      {
+        stdio: ["ignore", "pipe", "inherit"],
+      },
+    );
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(
+        () => reject(new Error("Child did not reach the commit boundary")),
+        5000,
+      );
+      child.once("error", (error) => {
+        clearTimeout(timeout);
+        reject(error);
+      });
+      child.once("exit", () => {
+        clearTimeout(timeout);
+        reject(new Error("Writer exited early"));
+      });
+      child.stdout.once("data", (message) => {
+        clearTimeout(timeout);
+        if (message.toString().trim() === "before-commit") resolve();
+        else reject(new Error("Unexpected child response"));
+      });
+    });
+    const exit = new Promise((resolve) =>
+      child.once("exit", (_code, signal) => resolve(signal)),
+    );
+    child.kill("SIGKILL");
+    assert.equal(await exit, "SIGKILL");
+
+    const resumedDb = new DatabaseSync(path);
+    try {
+      const resumed = createFirstPlaySession(async () =>
+        durableStore(resumedDb),
+      );
+      await resumed.load();
+      assert.deepEqual(resumed.getSnapshot().game.board.tiles, committed);
+      await resumed.change(nextMove);
+      assert.deepEqual(
+        resumed.getSnapshot().game.board.tiles,
+        [0, 1, 2, 4, 3, 5],
+      );
+      assert.equal(resumedDb.prepare(readStarterProgress).get().revision, 2);
+    } finally {
+      resumedDb.close();
+    }
+  } finally {
+    if (child && !child.signalCode && child.exitCode === null)
+      child.kill("SIGKILL");
+    writer.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+});

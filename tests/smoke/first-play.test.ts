@@ -80,7 +80,7 @@ test("touch first play reopens offline and solves the bundled portrait photo", a
       ),
     ).toBe(1440);
     await page.getByRole("button", { name: "Play again" }).tap();
-    expect(await boardPieces(page)).toEqual(initial);
+    await expect.poll(() => boardPieces(page)).toEqual(initial);
     expect(external).toEqual([]);
   } finally {
     await context.close();
@@ -120,12 +120,15 @@ test("drag outside cancels, a valid drag swaps once, and keyboard moves can fini
   await page.mouse.down();
   await page.mouse.move(targetX, targetY, { steps: 8 });
   await page.mouse.up();
-  expect(await boardPieces(page)).toEqual(["0", "1", "3", "4", "2", "5"]);
+  await expect
+    .poll(() => boardPieces(page))
+    .toEqual(["0", "1", "3", "4", "2", "5"]);
 
-  for (const [source, target] of solution.slice(1)) {
-    await piece(page, source).press("Enter");
-    await piece(page, target).press("Space");
-  }
+  await piece(page, 2).press("Enter");
+  await piece(page, 4).press("Space");
+  await expect(piece(page, 2)).toHaveAttribute("data-piece", "2");
+  await piece(page, 3).press("Enter");
+  await piece(page, 4).press("Space");
   await expect(page.getByRole("status")).toHaveText("Puzzle complete");
   await expect(page.getByRole("button", { name: "Play again" })).toBeFocused();
 });
@@ -157,8 +160,58 @@ test("small-screen hand controls position a smaller board without changing its t
     expect(await boardPieces(page)).toEqual(initial);
     await piece(page, 1).tap();
     await piece(page, 2).tap();
-    expect(await boardPieces(page)).toEqual(["0", "1", "3", "4", "2", "5"]);
+    await expect
+      .poll(() => boardPieces(page))
+      .toEqual(["0", "1", "3", "4", "2", "5"]);
   } finally {
     await context.close();
   }
+});
+
+test("reloading after an interrupted IndexedDB write restores only the committed move", async ({
+  context,
+  page,
+}) => {
+  await page.goto(origin);
+  await piece(page, 1).click();
+  await piece(page, 2).click();
+  await expect(piece(page, 2)).toHaveAttribute("data-piece", "3");
+
+  await page.evaluate(() => {
+    const write = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (...args) {
+      const request = write.apply(this, args);
+      request.addEventListener("success", () => {
+        console.info("uncommitted-progress-write");
+        // Keep the write callback running so the browser has not committed it.
+        const deadline = performance.now() + 5000;
+        while (performance.now() < deadline) {
+          // The test crashes this renderer after observing the log.
+        }
+      });
+      return request;
+    };
+  });
+  const renderer = await context.newCDPSession(page);
+  await piece(page, 2).click();
+  const uncommitted = page.waitForEvent(
+    "console",
+    (event) => event.text() === "uncommitted-progress-write",
+  );
+  await piece(page, 4).click();
+  await uncommitted;
+  const crashed = page.waitForEvent("crash");
+  const crashCommand = renderer.send("Page.crash").catch(() => {});
+  await crashed;
+  await page.close();
+  await crashCommand;
+
+  const recovered = await context.newPage();
+  await recovered.goto(origin);
+  await expect(piece(recovered, 2)).toHaveAttribute("data-piece", "3");
+  await expect(piece(recovered, 4)).toHaveAttribute("data-piece", "2");
+  await piece(recovered, 2).click();
+  await piece(recovered, 4).click();
+  await expect(piece(recovered, 2)).toHaveAttribute("data-piece", "2");
+  await expect(piece(recovered, 4)).toHaveAttribute("data-piece", "3");
 });

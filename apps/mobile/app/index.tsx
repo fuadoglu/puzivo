@@ -5,7 +5,8 @@ import {
   startFirstPlay,
   swapTiles,
 } from "@puzivo/first-play";
-import { useCallback, useState } from "react";
+import { progressMessages } from "@puzivo/first-play/session";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
   Pressable,
   ScrollView,
@@ -19,6 +20,7 @@ import {
   useNativeGesture,
 } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { firstPlaySession } from "../progress";
 import { PuzzleBoard } from "../puzzle-board";
 
 const accent = "#DAF69B";
@@ -26,19 +28,24 @@ const accent = "#DAF69B";
 export default function Home() {
   const { width, height } = useWindowDimensions();
   const scroll = useNativeGesture();
-  const [game, setGame] = useState(startFirstPlay);
+  const { game, phase } = useSyncExternalStore(
+    firstPlaySession.subscribe,
+    firstPlaySession.getSnapshot,
+  );
+  useEffect(() => {
+    void firstPlaySession.load();
+  }, []);
   const [preview, setPreview] = useState(false);
   const [hand, setHand] = useState<"left" | "right">("right");
   const [compact, setCompact] = useState(false);
-  const select = useCallback(
-    (cell: number) => setGame((current) => selectTile(current, cell)),
-    [],
-  );
-  const swap = useCallback(
-    (source: number, target: number) =>
-      setGame((current) => swapTiles(current, source, target)),
-    [],
-  );
+  const select = useCallback((cell: number) => {
+    void firstPlaySession.change((current) => selectTile(current, cell));
+  }, []);
+  const swap = useCallback((source: number, target: number) => {
+    void firstPlaySession.change((current) =>
+      swapTiles(current, source, target),
+    );
+  }, []);
   const previewLabel = preview ? "Back to puzzle" : "Preview";
   const complete = isSolved(game.board);
   const { columns, rows } = game.board.grid;
@@ -94,6 +101,7 @@ export default function Home() {
               game={game}
               size={size}
               frozen={preview || complete}
+              blocked={phase === "loading" || phase === "saving"}
               scroll={scroll}
               onSelect={select}
               onSwap={swap}
@@ -136,6 +144,15 @@ export default function Home() {
             </View>
           )}
 
+          {progressMessages[phase] && (
+            <Text
+              accessibilityLiveRegion="polite"
+              style={[styles.muted, styles.progress]}
+            >
+              {progressMessages[phase]}
+            </Text>
+          )}
+
           <View style={styles.footer}>
             <Text style={styles.muted}>{starter.credit}</Text>
             {complete && (
@@ -146,7 +163,9 @@ export default function Home() {
                 <Pressable
                   accessibilityRole="button"
                   style={[styles.button, styles.activeButton]}
-                  onPress={() => setGame(startFirstPlay())}
+                  onPress={() => {
+                    void firstPlaySession.change(startFirstPlay);
+                  }}
                 >
                   <Text style={styles.activeText}>Play again</Text>
                 </Pressable>
@@ -214,6 +233,7 @@ const styles = StyleSheet.create({
   leftBoard: { alignSelf: "flex-start" },
   rightBoard: { alignSelf: "flex-end" },
   controls: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
+  progress: { marginTop: 12 },
   footer: {
     flexDirection: "row",
     flexWrap: "wrap",

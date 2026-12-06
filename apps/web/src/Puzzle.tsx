@@ -7,14 +7,17 @@ import {
   startFirstPlay,
   swapTiles,
 } from "@puzivo/first-play";
+import { progressMessages } from "@puzivo/first-play/session";
 import {
   type CSSProperties,
   type PointerEvent,
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import photo from "../../../assets/starter/tipsoo-lake.jpg";
+import { firstPlaySession } from "./progress";
 
 type PointerDrag = {
   id: number;
@@ -48,7 +51,11 @@ function cellAt(
 }
 
 export function Puzzle() {
-  const [game, setGame] = useState(startFirstPlay);
+  const { game, phase } = useSyncExternalStore(
+    firstPlaySession.subscribe,
+    firstPlaySession.getSnapshot,
+  );
+  const blocked = phase === "loading" || phase === "saving";
   const [preview, setPreview] = useState(false);
   const [hand, setHand] = useState<"left" | "right">("right");
   const [compact, setCompact] = useState(false);
@@ -59,6 +66,10 @@ export function Puzzle() {
   const { columns, rows } = game.board.grid;
   const replayButton = useRef<HTMLButtonElement>(null);
   const board = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    void firstPlaySession.load();
+  }, []);
 
   useEffect(() => {
     if (complete) replayButton.current?.focus();
@@ -79,7 +90,7 @@ export function Puzzle() {
       }
       return;
     }
-    if (complete || preview || event.button !== 0) return;
+    if (blocked || complete || preview || event.button !== 0) return;
     const source = cellAt(event, columns, rows);
     if (source === null) return;
     suppressClick.current = false;
@@ -117,7 +128,9 @@ export function Puzzle() {
     if (!drag.active) return;
     suppressClick.current = true;
     if (target !== null)
-      setGame((current) => swapTiles(current, drag.source, target));
+      void firstPlaySession.change((current) =>
+        swapTiles(current, drag.source, target),
+      );
   }
 
   function togglePreview() {
@@ -182,6 +195,7 @@ export function Puzzle() {
               className="piece"
               aria-label={tile.label}
               aria-pressed={game.selected === tile.cell}
+              aria-disabled={blocked}
               data-cell={tile.cell}
               data-piece={tile.piece}
               data-source={highlight?.source === tile.cell}
@@ -203,7 +217,9 @@ export function Puzzle() {
                   suppressClick.current = false;
                   return;
                 }
-                setGame((current) => selectTile(current, tile.cell));
+                void firstPlaySession.change((current) =>
+                  selectTile(current, tile.cell),
+                );
               }}
             />
           ))
@@ -235,6 +251,12 @@ export function Puzzle() {
         </div>
       )}
 
+      {progressMessages[phase] && (
+        <p className="progress-message" role="status">
+          {progressMessages[phase]}
+        </p>
+      )}
+
       <div className="game-footer">
         <p>{starter.credit}</p>
         <div role="status" className="outcome">
@@ -245,8 +267,8 @@ export function Puzzle() {
             ref={replayButton}
             className="button replay"
             type="button"
-            onClick={() => {
-              setGame(startFirstPlay());
+            onClick={async () => {
+              await firstPlaySession.change(startFirstPlay);
               requestAnimationFrame(() =>
                 board.current?.querySelector("button")?.focus(),
               );
