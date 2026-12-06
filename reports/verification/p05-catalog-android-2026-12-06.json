@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "revision": "3e4ce60e72e4566b2e4dd91b451d146fb8c06208",
+  "environment": "GitHub-hosted Ubuntu 24.04, Android 16 Pixel 6 emulator, Maestro 2.12.1, airplane mode with no active default network",
+  "checks": [
+    {
+      "id": "catalog-native-android-offline",
+      "command": "bash scripts/check-native-first-play.sh android",
+      "result": "GitHub job 146035030300 installed the release build offline, selected a bundled catalog photograph, previewed it, saved a move, relaunched and verified the two saved cells. It then returned to the unchanged Tipsoo Lake starter board.",
+      "subjects": ["P05-002", "AT-OFF-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

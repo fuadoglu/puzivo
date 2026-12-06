@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "revision": "1e8f5067e710ad9d109cfb3b3152eeca96d151bc",
+  "environment": "macOS 27.2.1, Node 24.22.2, Playwright 1.65.2, Expo 58.1.1, Vite 8.4.1, Sharp 0.35.6",
+  "checks": [
+    {
+      "id": "catalog-asset-integrity",
+      "command": "node --test scripts/starter-pack.test.mjs; pnpm build; compare all emitted image SHA-256 digests with assets/starter/pack.json",
+      "result": "All 23 portraits and their 23 previews matched the web, Android and iOS export bytes. The web precache contains 49 files and 7,057,122 bytes, within both release budget limits.",
+      "subjects": ["P05-002", "AT-OFF-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "catalog-web-offline",
+      "command": "pnpm test:browser; pnpm test:browser --browser=webkit tests/smoke/first-play.test.ts tests/smoke/offline-update.test.ts tests/smoke/local-photo.test.ts --grep-invert 'interrupted IndexedDB write'",
+      "result": "All 14 Chromium and 10 selected WebKit cases passed. The catalog preview decoded at 270 pixels wide, while the selected puzzle rendered the full 1080-pixel master. Both engines passed saved-board reopening while offline.",
+      "subjects": ["P05-002", "AT-OFF-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

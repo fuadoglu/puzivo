@@ -14,3 +14,13 @@ Source revision `880644917cb8b21ae0b19f12d27b11b8a9cb8029`. The owner approved 2
 The first Chromium catalog test checked Tipsoo before its asynchronous IndexedDB load completed. The assertion now waits for the exact previously committed board. The portable tests opened The Narrows offline, decoded the actual photograph, verified its attribution, saved a move and reopened the exact current board. The storage tests exercised a partial deployment, rollback and explicit removal of the public cache while game data remained in the separate store.
 
 Native acceptance needs the new Maestro scenario on fresh release installations. Physical P03 acceptance and real device storage pressure and rendering measurements remain open. P05-002 stays in progress.
+
+## Android release catalog
+
+GitHub job 146035030300 passed on `3e4ce60e72e4566b2e4dd91b451d146fb8c06208` with a clean installation and no active default network. Maestro opened Little Hunters Beach Cobblestones, showed its preview, swapped the top two cells, stopped and relaunched the app, and verified both saved cells. Returning to Tipsoo Lake restored its prior top row. [Job evidence](https://github.com/fuadoglu/puzivo/actions/runs/47634698769/job/146035030300).
+
+## Smaller gallery previews
+
+Source revision `1e8f5067e710ad9d109cfb3b3152eeca96d151bc`. Derivation used the reviewed portraits and the pinned curated profile's 270 × 405 WebP settings. Twenty-two preview hashes matched the earlier media pipeline outputs byte for byte. The Tipsoo image also produced a valid preview. Gallery previews add 496,934 compressed bytes. The web precache contains 49 files totaling 7,057,122 decoded HTTP bytes and stays within the 64-file, 12 MiB limits. All 46 image hashes matched the web manifest and both Expo exports.
+
+Fourteen Chromium cases and ten WebKit cases passed. The browser catalog test decoded a 270-pixel preview while offline and decoded the 1080-pixel master after selecting the puzzle. Each new WebP preview has one sixteenth of the pixel count of its master. Physical memory use and the iOS catalog runtime remain to be measured.

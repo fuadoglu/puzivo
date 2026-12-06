@@ -59,3 +59,5 @@ The development smoke now handles the exact launch prompt on iOS. The Android wo
 2026-12-06. German, Spanish, French and Russian added another four complete review catalogs. The local Supabase API and fresh, upgrade and restore suites also passed on the same development line. [Locale verification](../reports/verification/2026-12-06-locale-draft-expansion.md) · [Supabase regression](../reports/verification/2026-12-06-checkpoint-audit.md#offline-pack-and-locale-regression).
 
 2026-12-06. Completed the current player message drafts for all 30 candidate locales. Automated tests passed for key coverage and release exclusion. Native and linguistic review and the original task prerequisites remain in place. [Coverage evidence](../reports/verification/2026-12-06-locale-draft-expansion.md).
+
+2026-12-06. The Android release catalog test now has verified network-off play and restore evidence. The catalog browser tests also passed using smaller gallery previews. The native iOS catalog and P03 device criteria remain open. [Pack verification](../reports/verification/2026-12-06-offline-starter-pack.md).
