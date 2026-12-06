@@ -319,7 +319,10 @@
       "evidence": [
         "reports/verification/p08-curated-media-2026-12-06.json"
       ],
-      "requiredChecks": ["curated-intake-recovery", "curated-license-boundary"]
+      "requiredChecks": [
+        "curated-intake-recovery",
+        "curated-license-boundary"
+      ]
     },
     {
       "id": "AT-MEDIA-002",
@@ -329,7 +332,10 @@
       "evidence": [
         "reports/verification/p08-curated-media-2026-12-06.json"
       ],
-      "requiredChecks": ["curated-isolated-decoder", "curated-processing-leases"]
+      "requiredChecks": [
+        "curated-isolated-decoder",
+        "curated-processing-leases"
+      ]
     },
     {
       "id": "AT-MEDIA-003",
@@ -339,14 +345,19 @@
       "evidence": [
         "reports/verification/p08-curated-media-2026-12-06.json"
       ],
-      "requiredChecks": ["curated-deterministic-profiles", "curated-frozen-challenge"]
+      "requiredChecks": [
+        "curated-deterministic-profiles",
+        "curated-frozen-challenge"
+      ]
     },
     {
       "id": "AT-MEDIA-004",
       "requirement": "PUZ-MEDIA-004",
       "criteria": "Archived assets stop new games; immutable old challenge/replay retained per policy.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p08-catalog-publication-2026-12-06.json"
+      ]
     },
     {
       "id": "AT-RANK-001",
@@ -475,7 +486,10 @@
       "evidence": [
         "reports/verification/p13-control-center-2026-12-06.json"
       ],
-      "requiredChecks": ["control-center-role-matrix", "control-center-database"]
+      "requiredChecks": [
+        "control-center-role-matrix",
+        "control-center-database"
+      ]
     },
     {
       "id": "AT-ADMIN-002",

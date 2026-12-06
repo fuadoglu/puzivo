@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "revision": "04c32c25cabb4d15c9265a48f6a8b6c7c3cf3c40",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, and pinned disposable Supabase PostgreSQL 17.11, Auth and PostgREST",
+  "checks": [
+    {
+      "id": "catalog-publication-archive",
+      "command": "bash scripts/check-read-integration.sh",
+      "result": "The disposable Supabase HTTP suite verified MFA and role isolation, object receipt and rights checks, scheduling, country eligibility, constrained image responses, concurrent idempotency, replacement, denial of new ranked starts, and exact archived image and accepted result retrieval. The Worker R2 boundary used synthetic WebP objects from the test fixture.",
+      "subjects": [
+        "P08-004",
+        "AT-MEDIA-004"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "catalog-publication-database",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "The pinned PostgreSQL image passed 871 assertions, including 14 new catalog assertions on each migration path, the extended API role allowlist, migration rollback rehearsal, restore, and inactive ads and UGC flags.",
+      "subjects": [
+        "P08-004",
+        "AT-MEDIA-004"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "catalog-workspace-regression",
+      "command": "pnpm check",
+      "result": "Workspace lint, formatting, contract validation, typechecks, unit and property tests passed.",
+      "subjects": [
+        "P08-004",
+        "AT-MEDIA-004"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "catalog-hosted-delivery",
+      "command": "Owner-approved staged R2 and CDN route smoke test",
+      "result": "No authorized hosted R2 bucket or operator credentials were available. The hosted S3 stage command, CDN routing, edge metadata and provider alarms remain release verification items.",
+      "subjects": [
+        "P08-004",
+        "AT-MEDIA-004"
+      ],
+      "outcome": "NOT_VERIFIED",
+      "exitCode": null
+    }
+  ]
+}

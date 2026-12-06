@@ -1,8 +1,12 @@
 # Project status
 
+## 2026-12-06 curated catalog checkpoint
+
+Nineteen of 59 tasks are verified (32.2%). **P08-004 is verified.** The curated manifest publishes licensed versions in eligible countries. Archive closes discovery and new ranked starts and retains eligible previous keys and accepted results. The hosted R2 credential, CDN route and quota checks remain release items. [Catalog verification](reports/verification/2026-12-06-curated-publication.md).
+
 ## 2026-12-06 30% checkpoint
 
-Eighteen of 59 tasks are verified (30.5%). **P08-001 through P08-003 are verified.** Curated media supports offline resumable batches, private quarantine, bounded normalization, crop preview and six deterministic profiles. The database preserves the original image hash for existing official challenges. P08-004 catalog publication is dependency-ready. [Media verification](reports/verification/2026-12-06-curated-media.md). The [checkpoint audit](reports/verification/2026-12-06-checkpoint-audit.md) records the repeat checks, fixes and outstanding checks.
+Eighteen of 59 tasks are verified (30.5%). **P08-001 through P08-003 are verified.** Curated media supports offline resumable batches, private quarantine, bounded normalization, crop preview and six deterministic profiles. The database preserves the original image hash for existing official challenges. [Media verification](reports/verification/2026-12-06-curated-media.md). The [checkpoint audit](reports/verification/2026-12-06-checkpoint-audit.md) records the repeat checks, fixes and outstanding checks.
 
 ## 2026-12-06 Control Center checkpoint
 

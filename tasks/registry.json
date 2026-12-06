@@ -754,8 +754,10 @@
       "acceptanceTests": [
         "AT-MEDIA-004"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p08-catalog-publication-2026-12-06.json"
+      ],
       "spec": "docs/product/MEDIA.md"
     },
     {
