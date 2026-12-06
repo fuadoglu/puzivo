@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { LocalPlay } from "./LocalPlay";
 import { PlayerLanguage, usePlayerText } from "./player-text";
+import "virtual:player-palette.css";
 import "./styles.css";
 
 const root = document.getElementById("root");

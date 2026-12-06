@@ -1,3 +1,5 @@
+import { playerTouchTarget } from "../../assets/design/player-palette";
+import { playerStyleVariants, usePlayerAppearance } from "./player-appearance";
 import {
   isSolved,
   selectTile,
@@ -24,7 +26,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { LanguagePicker, usePlayerText } from "./player-text";
 import { PuzzleBoard } from "./puzzle-board";
 
-const accent = "#DAF69B";
 type RoundPhoto = Readonly<{
   title: string;
   alt: string;
@@ -52,6 +53,7 @@ export function StarterRound({
   actions: readonly RoundAction[];
   status?: string;
 }) {
+  const styles = stylesByAppearance[usePlayerAppearance()];
   const playerText = usePlayerText();
   const { messages } = playerText;
   const { width, height } = useWindowDimensions();
@@ -236,79 +238,90 @@ export function StarterRound({
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#101113" },
-  scroll: { flex: 1 },
-  photoAction: {
-    alignSelf: "center",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "flex-start",
-    gap: 8,
-    width: "100%",
-    maxWidth: 464,
-    paddingHorizontal: 16,
-    paddingBottom: 8,
-  },
-  page: {
-    alignSelf: "center",
-    width: "100%",
-    maxWidth: 464,
-    flexGrow: 1,
-    paddingHorizontal: 16,
-    paddingBottom: 20,
-  },
-  bar: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    borderBottomWidth: 1,
-    borderBottomColor: "#333833",
-    paddingVertical: 12,
-  },
-  brand: {
-    color: "#F5F5EF",
-    letterSpacing: 2,
-    fontWeight: "800",
-    fontSize: 21,
-  },
-  mode: { color: accent, fontWeight: "600", fontSize: 14 },
-  heading: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "flex-end",
-    justifyContent: "space-between",
-    gap: 8,
-    paddingTop: 20,
-    paddingBottom: 14,
-  },
-  titleGroup: { flexShrink: 1 },
-  title: { color: "#F5F5EF", fontWeight: "700", fontSize: 27, marginBottom: 4 },
-  muted: { color: "#B3B9B0", fontSize: 14 },
-  button: {
-    borderColor: "#525C4E",
-    backgroundColor: "#212821",
-    borderWidth: 1,
-    borderRadius: 10,
-    minHeight: 48,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    justifyContent: "center",
-  },
-  buttonText: { color: "#F5F5EF", fontWeight: "600", fontSize: 14 },
-  activeButton: { backgroundColor: accent, borderColor: accent },
-  activeText: { color: "#101113", fontWeight: "600", fontSize: 14 },
-  boardArea: { maxWidth: "100%" },
-  lowerBoard: { marginTop: "auto" },
-  leftBoard: { alignSelf: "flex-start" },
-  rightBoard: { alignSelf: "flex-end" },
-  controls: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
-  progress: { marginTop: 12 },
-  footer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: 10,
-    marginTop: 14,
-  },
-});
+const stylesByAppearance = playerStyleVariants((palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: palette.background },
+    scroll: { flex: 1 },
+    photoAction: {
+      alignSelf: "center",
+      flexDirection: "row",
+      flexWrap: "wrap",
+      alignItems: "flex-start",
+      gap: 8,
+      width: "100%",
+      maxWidth: 464,
+      paddingHorizontal: 16,
+      paddingBottom: 8,
+    },
+    page: {
+      alignSelf: "center",
+      width: "100%",
+      maxWidth: 464,
+      flexGrow: 1,
+      paddingHorizontal: 16,
+      paddingBottom: 20,
+    },
+    bar: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      borderBottomWidth: 1,
+      borderBottomColor: palette.divider,
+      paddingVertical: 12,
+    },
+    brand: {
+      color: palette.foreground,
+      letterSpacing: 2,
+      fontWeight: "800",
+      fontSize: 21,
+    },
+    mode: { color: palette.accent, fontWeight: "600", fontSize: 14 },
+    heading: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      alignItems: "flex-end",
+      justifyContent: "space-between",
+      gap: 8,
+      paddingTop: 20,
+      paddingBottom: 14,
+    },
+    titleGroup: { flexShrink: 1 },
+    title: {
+      color: palette.foreground,
+      fontWeight: "700",
+      fontSize: 27,
+      marginBottom: 4,
+    },
+    muted: { color: palette.muted, fontSize: 14 },
+    button: {
+      borderColor: palette.border,
+      backgroundColor: palette.surface,
+      borderWidth: 1,
+      borderRadius: 10,
+      minHeight: playerTouchTarget,
+      minWidth: playerTouchTarget,
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      justifyContent: "center",
+    },
+    buttonText: { color: palette.foreground, fontWeight: "600", fontSize: 14 },
+    activeButton: {
+      backgroundColor: palette.accent,
+      borderColor: palette.accent,
+    },
+    activeText: { color: palette.accentText, fontWeight: "600", fontSize: 14 },
+    boardArea: { maxWidth: "100%" },
+    lowerBoard: { marginTop: "auto" },
+    leftBoard: { alignSelf: "flex-start" },
+    rightBoard: { alignSelf: "flex-end" },
+    controls: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
+    progress: { marginTop: 12 },
+    footer: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      alignItems: "center",
+      gap: 10,
+      marginTop: 14,
+    },
+  }),
+);

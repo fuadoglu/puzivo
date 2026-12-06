@@ -39,7 +39,8 @@
       "dependsOn": ["^build"],
       "inputs": [
         "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/assets/starter/tipsoo-lake.jpg"
+        "$TURBO_ROOT$/assets/design/player-palette.ts",
+        "$TURBO_ROOT$/assets/starter/**"
       ],
       "outputs": ["dist/**"]
     },
@@ -47,9 +48,30 @@
       "dependsOn": ["^build"],
       "inputs": [
         "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/assets/starter/tipsoo-lake.jpg"
+        "$TURBO_ROOT$/assets/design/player-palette.ts",
+        "$TURBO_ROOT$/assets/starter/**"
       ],
       "outputs": ["dist/**"]
+    },
+    "@puzivo/web#typecheck": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/assets/design/player-palette.ts",
+        "$TURBO_ROOT$/assets/starter/catalog.ts",
+        "$TURBO_ROOT$/assets/starter/pack.json"
+      ],
+      "outputs": []
+    },
+    "@puzivo/mobile#typecheck": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/assets/design/player-palette.ts",
+        "$TURBO_ROOT$/assets/starter/catalog.ts",
+        "$TURBO_ROOT$/assets/starter/pack.json"
+      ],
+      "outputs": []
     },
     "@puzivo/first-play#test": {
       "dependsOn": ["build"],

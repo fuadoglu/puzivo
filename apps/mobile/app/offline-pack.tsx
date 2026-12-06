@@ -1,3 +1,5 @@
+import { playerTouchTarget } from "../../../assets/design/player-palette";
+import { playerStyleVariants, usePlayerAppearance } from "../player-appearance";
 import { startLocalPhoto } from "@puzivo/first-play/local-photo";
 import { createPuzzleSession } from "@puzivo/first-play/session";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -22,6 +24,7 @@ import { openProgress } from "../progress";
 import { StarterRound } from "../starter-round";
 
 export default function OfflinePack() {
+  const styles = stylesByAppearance[usePlayerAppearance()];
   const { messages } = usePlayerText();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -156,22 +159,25 @@ function CatalogRound({
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#101113" },
-  content: { padding: 16, width: "100%", maxWidth: 464, alignSelf: "center" },
-  row: { gap: 8, marginBottom: 8 },
-  header: { gap: 12, marginBottom: 16, alignItems: "flex-start" },
-  title: { color: "#F5F5EF", fontSize: 27, fontWeight: "700" },
-  button: {
-    borderWidth: 1,
-    borderColor: "#525C4E",
-    borderRadius: 10,
-    backgroundColor: "#212821",
-    minHeight: 48,
-    padding: 8,
-    justifyContent: "center",
-  },
-  photo: { flex: 1, maxWidth: "49%", gap: 8, justifyContent: "flex-start" },
-  cover: { width: "100%", aspectRatio: 2 / 3 },
-  label: { color: "#F5F5EF", fontSize: 14, fontWeight: "600" },
-});
+const stylesByAppearance = playerStyleVariants((palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: palette.background },
+    content: { padding: 16, width: "100%", maxWidth: 464, alignSelf: "center" },
+    row: { gap: 8, marginBottom: 8 },
+    header: { gap: 12, marginBottom: 16, alignItems: "flex-start" },
+    title: { color: palette.foreground, fontSize: 27, fontWeight: "700" },
+    button: {
+      borderWidth: 1,
+      borderColor: palette.border,
+      borderRadius: 10,
+      backgroundColor: palette.surface,
+      minHeight: playerTouchTarget,
+      minWidth: playerTouchTarget,
+      padding: 8,
+      justifyContent: "center",
+    },
+    photo: { flex: 1, maxWidth: "49%", gap: 8, justifyContent: "flex-start" },
+    cover: { width: "100%", aspectRatio: 2 / 3 },
+    label: { color: palette.foreground, fontSize: 14, fontWeight: "600" },
+  }),
+);

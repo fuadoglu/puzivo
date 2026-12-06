@@ -185,7 +185,9 @@ export function Puzzle({
       <main className="game" data-hand={hand} data-compact={compact}>
         <section className="game-heading" aria-labelledby="puzzle-title">
           <div>
-            <h1 id="puzzle-title">{title}</h1>
+            <h1 id="puzzle-title" tabIndex={-1}>
+              {title}
+            </h1>
             <p id="puzzle-instructions">{messages.swapInstructions}</p>
           </div>
           {!complete && (

@@ -1,3 +1,5 @@
+import { playerTouchTarget } from "../../../assets/design/player-palette";
+import { playerStyleVariants, usePlayerAppearance } from "../player-appearance";
 import { isSolved, selectTile, swapTiles } from "@puzivo/first-play";
 import {
   localPhotoGrids,
@@ -48,6 +50,7 @@ function Choice({
   disabled?: boolean;
   onPress: () => void;
 }) {
+  const styles = stylesByAppearance[usePlayerAppearance()];
   return (
     <Pressable
       accessibilityRole="button"
@@ -64,6 +67,7 @@ function Choice({
 }
 
 export default function LocalPhoto() {
+  const styles = stylesByAppearance[usePlayerAppearance()];
   const playerText = usePlayerText();
   const { messages } = playerText;
   const router = useRouter();
@@ -337,39 +341,42 @@ export default function LocalPhoto() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#101113" },
-  content: {
-    alignSelf: "center",
-    width: "100%",
-    maxWidth: 464,
-    gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-  },
-  controls: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: 8,
-  },
-  title: { color: "#F5F5EF", fontSize: 27, fontWeight: "700" },
-  label: { color: "#F5F5EF", fontSize: 15, fontWeight: "600" },
-  muted: { color: "#B3B9B0", fontSize: 14 },
-  button: {
-    minHeight: 48,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "#525C4E",
-    borderRadius: 10,
-    backgroundColor: "#212821",
-  },
-  buttonText: { color: "#F5F5EF", fontWeight: "600" },
-  selected: { backgroundColor: "#DAF69B", borderColor: "#DAF69B" },
-  selectedText: { color: "#101113", fontWeight: "600" },
-  preview: { alignSelf: "center", overflow: "hidden", borderRadius: 12 },
-  board: { alignSelf: "center" },
-  outcome: { color: "#DAF69B", fontWeight: "600" },
-});
+const stylesByAppearance = playerStyleVariants((palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: palette.background },
+    content: {
+      alignSelf: "center",
+      width: "100%",
+      maxWidth: 464,
+      gap: 12,
+      paddingHorizontal: 16,
+      paddingVertical: 16,
+    },
+    controls: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      alignItems: "center",
+      gap: 8,
+    },
+    title: { color: palette.foreground, fontSize: 27, fontWeight: "700" },
+    label: { color: palette.foreground, fontSize: 15, fontWeight: "600" },
+    muted: { color: palette.muted, fontSize: 14 },
+    button: {
+      minHeight: playerTouchTarget,
+      minWidth: playerTouchTarget,
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      justifyContent: "center",
+      borderWidth: 1,
+      borderColor: palette.border,
+      borderRadius: 10,
+      backgroundColor: palette.surface,
+    },
+    buttonText: { color: palette.foreground, fontWeight: "600" },
+    selected: { backgroundColor: palette.accent, borderColor: palette.accent },
+    selectedText: { color: palette.accentText, fontWeight: "600" },
+    preview: { alignSelf: "center", overflow: "hidden", borderRadius: 12 },
+    board: { alignSelf: "center" },
+    outcome: { color: palette.accent, fontWeight: "600" },
+  }),
+);

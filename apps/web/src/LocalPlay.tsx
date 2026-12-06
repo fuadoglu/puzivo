@@ -6,7 +6,7 @@ import {
   startLocalPhoto,
 } from "@puzivo/first-play/local-photo";
 import { createPuzzleSession } from "@puzivo/first-play/session";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { offlineCatalog } from "../../../assets/starter/catalog";
 import { CatalogPuzzle, OfflineCatalog } from "./OfflineCatalog";
 import { drawPhotoCrop, openPhoto } from "./photo-image";
@@ -106,7 +106,7 @@ function PhotoSetup({
       <button type="button" className="button" onClick={onBack}>
         {messages.backToStarter}
       </button>
-      <h1>{messages.playLocalPhoto}</h1>
+      <h1 tabIndex={-1}>{messages.playLocalPhoto}</h1>
       <p>{messages.localPhotoNotice}</p>
       <label htmlFor="local-photo-file">{messages.chooseWebPhoto}</label>
       <input
@@ -192,6 +192,17 @@ export function LocalPlay() {
   const [choosing, setChoosing] = useState(false);
   const [round, setRound] = useState<Round | null>(null);
   const [catalogRoute, setCatalogRoute] = useState(readCatalogRoute);
+  const screen =
+    catalogRoute ?? round?.photo ?? (choosing ? "photo-setup" : null);
+  const previousScreen = useRef(screen);
+  useLayoutEffect(() => {
+    if (previousScreen.current === screen) return;
+    previousScreen.current = screen;
+    window.scrollTo(0, 0);
+    document
+      .querySelector<HTMLElement>("main h1")
+      ?.focus({ preventScroll: true });
+  }, [screen]);
   useEffect(() => {
     function followHistory() {
       setRound(null);

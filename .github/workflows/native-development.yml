@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/native-development.yml'
       - 'apps/mobile/**'
+      - 'assets/design/**'
       - 'assets/starter/**'
       - 'packages/game-engine/**'
       - 'packages/first-play/**'

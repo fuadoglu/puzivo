@@ -1,3 +1,5 @@
+import { playerTouchTarget } from "../../assets/design/player-palette";
+import { playerStyleVariants, usePlayerAppearance } from "./player-appearance";
 import {
   createLocalePreference,
   createPlayerText,
@@ -56,6 +58,7 @@ export function PlayerLanguage({ children }: { children: ReactNode }) {
 }
 
 export function LanguagePicker() {
+  const styles = stylesByAppearance[usePlayerAppearance()];
   const { messages } = usePlayerText();
   const selected = useSyncExternalStore(
     preference.subscribe,
@@ -109,17 +112,20 @@ export function LanguagePicker() {
   );
 }
 
-const styles = StyleSheet.create({
-  options: { gap: 8, alignSelf: "flex-start", marginTop: 12 },
-  button: {
-    minHeight: 48,
-    justifyContent: "center",
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    backgroundColor: "#212821",
-    borderColor: "#525C4E",
-    borderWidth: 1,
-    borderRadius: 10,
-  },
-  label: { color: "#F5F5EF", fontSize: 14, fontWeight: "600" },
-});
+const stylesByAppearance = playerStyleVariants((palette) =>
+  StyleSheet.create({
+    options: { gap: 8, alignSelf: "flex-start", marginTop: 12 },
+    button: {
+      minHeight: playerTouchTarget,
+      minWidth: playerTouchTarget,
+      justifyContent: "center",
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      backgroundColor: palette.surface,
+      borderColor: palette.border,
+      borderWidth: 1,
+      borderRadius: 10,
+    },
+    label: { color: palette.foreground, fontSize: 14, fontWeight: "600" },
+  }),
+);

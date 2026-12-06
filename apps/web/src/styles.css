@@ -1,12 +1,8 @@
 :root {
   font-family: system-ui, sans-serif;
-  color-scheme: dark;
-  color: #f5f5ef;
-  background: #101113;
+  color: var(--foreground);
+  background: var(--background);
   font-synthesis: none;
-  --accent: #daf69b;
-  --muted: #b3b9b0;
-  --line: #333833;
 }
 
 * {
@@ -14,6 +10,8 @@
 }
 body {
   margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 button {
   font: inherit;
@@ -26,7 +24,7 @@ button {
   max-inline-size: 66rem;
   padding: 0.9rem 0;
   margin-inline: auto;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--divider);
   width: calc(100% - 2rem);
 }
 
@@ -79,14 +77,17 @@ button {
 
 .button {
   cursor: pointer;
-  min-block-size: 3rem;
+  min-block-size: var(--touch-target);
+  min-inline-size: var(--touch-target);
+  max-inline-size: 100%;
   padding: 0.45rem 0.8rem;
-  border: 1px solid #525c4e;
+  border: 1px solid var(--border);
   border-radius: 0.65rem;
-  background: #212821;
-  color: #f5f5ef;
+  background: var(--surface);
+  color: var(--foreground);
   font-size: 0.875rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .button:focus-visible {
@@ -96,7 +97,7 @@ button {
 .button[aria-pressed="true"],
 .replay {
   background: var(--accent);
-  color: #101113;
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 
@@ -116,7 +117,7 @@ button {
   overflow: hidden;
   isolation: isolate;
   border-radius: 0.85rem;
-  background: #263329;
+  background: var(--board);
   box-shadow:
     0 1rem 3rem #0005,
     0 0 0 1px #ffffff20;
@@ -144,12 +145,12 @@ button {
 }
 
 /* Convert the physical hand preference to the page's logical alignment. */
-.game[data-hand="left"],
+:root:not([dir="rtl"]) .game[data-hand="left"],
 :root[dir="rtl"] .game[data-hand="right"] {
   --hand-alignment: flex-start;
 }
 
-.game[data-hand="right"],
+:root:not([dir="rtl"]) .game[data-hand="right"],
 :root[dir="rtl"] .game[data-hand="left"] {
   --hand-alignment: flex-end;
 }
@@ -169,7 +170,8 @@ button {
   user-select: none;
   --right: 0px;
   --bottom: 0px;
-  box-shadow: inset calc(-1 * var(--right)) calc(-1 * var(--bottom)) 0 #101113aa;
+  box-shadow: inset calc(-1 * var(--right)) calc(-1 * var(--bottom)) 0
+    var(--photo-seam);
 }
 .piece[data-seam-right="true"] {
   --right: 2px;
@@ -180,26 +182,23 @@ button {
 
 .piece:focus-visible,
 .piece[aria-pressed="true"],
-.piece[data-source="true"],
 .piece[data-source="true"] {
   z-index: 2;
 }
 
+.piece[aria-pressed="true"] {
+  outline: 3px solid var(--photo-highlight);
+  outline-offset: -4px;
+}
+
 .piece[data-target="true"] {
-  outline: 3px solid var(--accent);
+  outline: 3px dashed var(--photo-highlight);
   outline-offset: -4px;
   z-index: 1;
 }
 
-.piece[data-source="true"] {
-  z-index: 2;
-}
-
-.piece[data-target="true"] {
-  outline-style: dashed;
-}
 .piece:focus-visible {
-  outline: 3px double #fff;
+  outline: 3px double var(--photo-focus);
 }
 
 .picture {

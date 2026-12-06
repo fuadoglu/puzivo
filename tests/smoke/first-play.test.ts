@@ -18,6 +18,72 @@ async function boardPieces(page: Page) {
     );
 }
 
+test("system appearance changes preserve the board and keep enlarged RTL controls readable offline", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    colorScheme: "dark",
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 320, height: 670 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(origin);
+    await page.waitForFunction(
+      () => navigator.serviceWorker.controller !== null,
+    );
+    const root = page.locator("html");
+    await expect(root).toHaveCSS("background-color", "rgb(16, 17, 19)");
+    await piece(page, 1).tap();
+    await expect(piece(page, 1)).toHaveCSS("outline-style", "solid");
+    await piece(page, 2).tap();
+    await expect(piece(page, 1)).toHaveAttribute("data-piece", "1");
+    const saved = await boardPieces(page);
+    await context.setOffline(true);
+    await page.emulateMedia({ colorScheme: "light" });
+    await expect(root).toHaveCSS("background-color", "rgb(245, 245, 239)");
+    expect(await boardPieces(page)).toEqual(saved);
+    await root.evaluate((html) => {
+      html.dir = "rtl";
+      html.style.fontSize = "24px";
+      for (const element of document.querySelectorAll(
+        ".photo-navigation button",
+      )) {
+        element.textContent =
+          "استكشف ألغاز الصور المتاحة حتى عندما يكون جهازك بلا اتصال";
+      }
+    });
+    const controls = page.locator(".photo-navigation button");
+    await expect(controls).toHaveCount(2);
+    const boxes = await controls.evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const rect = button.getBoundingClientRect();
+        return {
+          width: rect.width,
+          height: rect.height,
+          left: rect.left,
+          end: rect.right,
+        };
+      }),
+    );
+    for (const box of boxes) {
+      expect(box.height).toBeGreaterThanOrEqual(48);
+      expect(box.width).toBeGreaterThanOrEqual(48);
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.end).toBeLessThanOrEqual(320);
+    }
+    expect(
+      await root.evaluate((html) => html.scrollWidth <= html.clientWidth),
+    ).toBe(true);
+    await page.reload();
+    await expect(root).toHaveCSS("color-scheme", "light");
+    await expect.poll(() => boardPieces(page)).toEqual(saved);
+  } finally {
+    await context.close();
+  }
+});
+
 test("the approved photo pack opens and resumes a separate puzzle offline", async ({
   context,
   page,
@@ -31,6 +97,9 @@ test("the approved photo pack opens and resumes a separate puzzle offline", asyn
   await context.setOffline(true);
 
   await page.getByRole("button", { name: "Offline puzzles" }).click();
+  const catalogHeading = page.getByRole("heading", { name: "Offline puzzles" });
+  await expect(catalogHeading).toBeInViewport();
+  await expect(catalogHeading).toBeFocused();
   const list = page.getByRole("list");
   await expect(list.getByRole("listitem")).toHaveCount(23);
   const canyon = list.getByRole("button", { name: "The Narrows", exact: true });

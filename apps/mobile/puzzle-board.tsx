@@ -17,7 +17,12 @@ import Animated, {
   useSharedValue,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
+import {
+  photoControls,
+  playerPalettes,
+} from "../../assets/design/player-palette";
 import photo from "../../assets/starter/tipsoo-lake.jpg";
+import { usePlayerAppearance } from "./player-appearance";
 import { usePlayerText } from "./player-text";
 
 type Tile = ReturnType<typeof describeTiles>[number];
@@ -136,6 +141,7 @@ export function PuzzleBoard({
   onSwap,
 }: BoardProps) {
   const { messages } = usePlayerText();
+  const { board: backgroundColor } = playerPalettes[usePlayerAppearance()];
   const { columns, rows } = game.board.grid;
   const width = size * columns;
   const height = size * rows;
@@ -210,7 +216,7 @@ export function PuzzleBoard({
     <GestureDetector gesture={pan}>
       <Animated.View
         testID="starter-board"
-        style={[styles.board, { width, height }]}
+        style={[styles.board, { width, height, backgroundColor }]}
       >
         {frozen ? (
           <Image
@@ -245,18 +251,17 @@ const styles = StyleSheet.create({
     direction: "ltr",
     overflow: "hidden",
     borderRadius: 14,
-    backgroundColor: "#263329",
   },
   piece: { position: "absolute", overflow: "hidden" },
   touch: { flex: 1 },
-  pieceEdge: { ...StyleSheet.absoluteFill, borderColor: "#101113AA" },
+  pieceEdge: { ...StyleSheet.absoluteFill, borderColor: photoControls.seam },
   rightEdge: { borderRightWidth: 2 },
   bottomEdge: { borderBottomWidth: 2 },
-  selected: { borderWidth: 3, borderColor: "#DAF69B" },
+  selected: { borderWidth: 3, borderColor: photoControls.highlight },
   target: {
     ...StyleSheet.absoluteFill,
     borderWidth: 3,
-    borderColor: "#F5F5EF",
+    borderColor: photoControls.focus,
     borderStyle: "dashed",
   },
 });

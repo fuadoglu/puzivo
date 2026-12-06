@@ -20,7 +20,7 @@ export function OfflineCatalog({
   return (
     <main className="game">
       <section className="game-heading">
-        <h1>{messages.offlineCatalog}</h1>
+        <h1 tabIndex={-1}>{messages.offlineCatalog}</h1>
         <button className="button" type="button" onClick={onBack}>
           {messages.backToStarter}
         </button>
