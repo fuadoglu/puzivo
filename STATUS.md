@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-07 release launch diagnostics
+
+The integrated iOS development and both Android jobs passed on `08430a8`. On the newer draft head `c4b48c3`, Android development, offline catalog recovery and local-photo play passed. Its first-play suite failed before the initial launch completed and did not produce the diagnostic artifact. The scoped correction keeps console and Maestro diagnostics on failure. Its Android release rerun is in progress. Physical P03-002 and provider-account P01-003 still determine the next registry advances. [Verification log](reports/verification/2026-12-06-checkpoint-audit.md#release-launch-diagnostics) · [Scoped Android rerun](https://github.com/fuadoglu/puzivo/actions/runs/47696755654).
+
 ## 2026-12-06 second touch during a web puzzle drag
 
 The web round now cancels the pending drag when a second finger lands off the board. The selected tile and board are preserved, and the next tap works. The production web build, all 17 Chromium cases and 15 portable WebKit cases passed. Physical P03-002 and provider-account P01-003 remain open. Verified progress is 21 of 59 tasks (35.6%). [Gesture verification](reports/verification/2026-12-06-first-play-gestures.md#second-finger-outside-the-web-board).
