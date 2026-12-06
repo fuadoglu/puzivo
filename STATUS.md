@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-07 web text reflow and native diagnostics integration
+
+At 200% text size the long approved catalog title now wraps within a 320-pixel mobile viewport. Chromium and WebKit passed both directions with compact board play and catalog navigation offline. All 19 Chromium and 17 portable WebKit cases passed. The integration also includes the native diagnostic capture tested in the successful Android release retest. The prior draft's iOS release job is running on `c4b48c3`. Physical P03-002 and provider-account P01-003 remain the two registry prerequisites. Verified progress is 21 of 59 tasks (35.6%). [Web verification](reports/verification/2026-12-07-web-text-reflow.md) · [Android rerun](https://github.com/fuadoglu/puzivo/actions/runs/47696755654/job/146231378484) · [Prior iOS release job](https://github.com/fuadoglu/puzivo/actions/runs/47693280215/job/146220419437).
+
 ## 2026-12-07 release launch diagnostics
 
 Both development and both clean offline release jobs passed on integrated source `08430a8`. On the newer draft head `c4b48c3`, both development jobs passed. The Android release fixture passed offline catalog recovery and local-photo play but failed before the initial first-play launch completed and saved no diagnostic artifact. The scoped correction keeps console and Maestro diagnostics on failure. Its Android release rerun passed all three clean offline scenarios on the same app source. The newer iOS release rerun has its own result pending. Physical P03-002 and provider-account P01-003 still determine the next registry advances. [Verification log](reports/verification/2026-12-06-checkpoint-audit.md#release-launch-diagnostics) · [Integrated native jobs](https://github.com/fuadoglu/puzivo/actions/runs/47692165244) · [Scoped Android rerun](https://github.com/fuadoglu/puzivo/actions/runs/47696755654).
