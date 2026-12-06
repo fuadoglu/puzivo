@@ -2,7 +2,7 @@
 
 ## 2026-12-07 Linux enlarged text retest
 
-The Linux Workspace reproduced header overflow at 200% text after the curated title fix. The Relax label now wraps within the banner, with its text size preserved. Chromium and WebKit passed all 23 approved catalog routes across five text sizes and both directions on the DejaVu Sans Linux test environment. The scoped retest passed hosted Foundation, Workspace and Database. The prior drafts' native checks run separately, and the physical and provider-account acceptance requirements remain open. Verified progress is 21 of 59 tasks (35.6%). [Web verification](reports/verification/2026-12-07-web-text-reflow.md#linux-header-follow-up) · [Passing hosted checks](https://github.com/fuadoglu/puzivo/actions/runs/47700196138).
+The Linux Workspace reproduced header overflow at 200% text after the curated title fix. The Relax label now wraps within the banner, with its text size preserved. Chromium and WebKit passed all 23 approved catalog routes across five text sizes and both directions on the DejaVu Sans Linux test environment. Foundation, Workspace and Database passed on the corrected draft head `e609835`. Native execution continues separately, and the physical and provider-account acceptance requirements remain open. Verified progress is 21 of 59 tasks (35.6%). [Web verification](reports/verification/2026-12-07-web-text-reflow.md#linux-header-follow-up) · [Passing draft checks](https://github.com/fuadoglu/puzivo/actions/runs/47700536933).
 
 ## 2026-12-07 web text reflow and native diagnostics integration
 
