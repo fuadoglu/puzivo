@@ -6,11 +6,12 @@ appId: me.puzivo.app
     commands:
       - addMedia:
           - ./puzivo-ci-photo.png
-- scrollUntilVisible:
-    element: Play your own photo
-    direction: DOWN
+- extendedWaitUntil:
+    visible:
+      id: starter-local-photo
     timeout: 30000
-- tapOn: Play your own photo
+- tapOn:
+    id: starter-local-photo
 - assertVisible: Your photo stays on this device.
 - tapOn: Choose a photo
 - runFlow:

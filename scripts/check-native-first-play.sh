@@ -139,18 +139,20 @@ if [[ "$platform" == android ]]; then
   # Put the synthetic image in the disposable emulator's public photo library.
   # The production app still receives access through the OS picker.
   collection=content://media/external_primary/images/media
+  echo 'Inserting the synthetic Android gallery fixture.'
   adb -s "$device" shell content insert --uri "$collection" \
     --bind '_display_name:s:puzivo-ci-photo.png' --bind 'mime_type:s:image/png' \
-    --bind 'relative_path:s:Pictures/PUZIVO/' --bind 'is_pending:i:1'
-  image_id=$(adb -s "$device" shell \
+    --bind 'relative_path:s:Pictures/PUZIVO/'
+  row=$(adb -s "$device" shell \
     "content query --uri '$collection' --projection _id --where \"_display_name = 'puzivo-ci-photo.png'\"" \
-    | tr -d '\r' | sed -nE 's/^Row: [0-9]+ _id=([0-9]+)$/\1/p')
-  [[ "$image_id" =~ ^[1-9][0-9]*$ ]]
-  image_uri="$collection/$image_id"
+    | tr -d '\r')
+  if ! [[ "$row" =~ ^Row:\ 0\ _id=([1-9][0-9]*)$ ]]; then
+    printf 'Expected one published fixture row. MediaStore returned: %s\n' "$row" >&2
+    exit 1
+  fi
+  image_uri="$collection/${BASH_REMATCH[1]}"
+  echo 'Writing and comparing the Android gallery fixture bytes.'
   adb -s "$device" shell -T content write --uri "$image_uri" < "$seed_photo"
-  adb -s "$device" shell content update --uri "$image_uri" --bind 'is_pending:i:0'
-  published=$(adb -s "$device" shell content query --uri "$image_uri" --projection is_pending | tr -d '\r')
-  test "$published" = 'Row: 0 is_pending=0'
   cmp "$seed_photo" <(adb -s "$device" exec-out content read --uri "$image_uri")
   echo 'Verified the published Android gallery fixture bytes.'
 fi

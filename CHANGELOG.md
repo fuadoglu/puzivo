@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kept the native local-photo action within reach below the starter puzzle, including on screens where the board fills the scroll area.
+
 - Added shared locale resolution for the shipped web language and verified offline first play with an Arabic device language. Fixed Escape drag cancellation when WebKit moves focus outside the board.
 
 - Updated native CI to confirm the iOS development launcher prompt and verify the pinned Gradle plugin artifacts on the Android retry path.
