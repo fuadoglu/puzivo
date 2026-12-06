@@ -131,7 +131,7 @@
       "task": "P03-002",
       "test": "AT-UX-002",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "BLOCKED"
     },
     {
       "id": "PUZ-UX-003",

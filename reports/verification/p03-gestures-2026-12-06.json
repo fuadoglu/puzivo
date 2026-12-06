@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "revision": "5955de8613bee446a0c910804b1861b638af8c57",
+  "environment": "macOS 27.2.1 arm64, Node 24.22.2, Expo SDK 58, Android and iOS Hermes export and Playwright Chromium",
+  "checks": [
+    {
+      "id": "gesture-portable",
+      "command": "pnpm check && pnpm build && pnpm test:browser",
+      "result": "Shared cell and browser gesture cases passed. Android and iOS Hermes bundles exported. Chromium passed all six cases, including 320-pixel hand placement, keyboard fallback, and outside drop and Escape cancellation.",
+      "subjects": [
+        "P03-002",
+        "AT-UX-002"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "gesture-physical",
+      "command": "AT-UX-002 physical usability procedure",
+      "result": "No connected Android handset and no local iOS device runner. Real-device small-screen use with both hands remains blocked.",
+      "subjects": [
+        "P03-002",
+        "AT-UX-002"
+      ],
+      "outcome": "BLOCKED",
+      "exitCode": null
+    }
+  ]
+}

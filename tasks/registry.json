@@ -231,8 +231,10 @@
       "acceptanceTests": [
         "AT-UX-002"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "BLOCKED",
+      "evidence": [
+        "reports/verification/p03-gestures-2026-12-06.json"
+      ],
       "spec": "docs/ux/UX_SPEC.md"
     },
     {

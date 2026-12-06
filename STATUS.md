@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 gesture checkpoint
+
+Nineteen of 59 tasks are verified (32.2%). **P03-002 is implemented and blocked on physical usability acceptance.** Chromium passed the gesture regression tests and both Hermes bundles exported. A small physical iPhone and Android handset are required for the one-handed and accidental-drop check. The current dependency graph leaves P03-002 and P01-003 as the two tasks with verified prerequisites. P01-003 still requires evidence from the owner provider accounts. [Gesture verification](reports/verification/2026-12-06-first-play-gestures.md).
+
 ## 2026-12-06 curated catalog checkpoint
 
 Nineteen of 59 tasks are verified (32.2%). **P08-004 is verified.** The curated manifest publishes licensed versions in eligible countries. Archive closes discovery and new ranked starts and retains eligible previous keys and accepted results. The hosted R2 credential, CDN route and quota checks remain release items. [Catalog verification](reports/verification/2026-12-06-curated-publication.md).

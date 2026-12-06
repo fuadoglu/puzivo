@@ -136,8 +136,10 @@
       "id": "AT-UX-002",
       "requirement": "PUZ-UX-002",
       "criteria": "Real device task success with both hands and small screens; accidental drops no-op.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "BLOCKED",
+      "evidence": [
+        "reports/verification/p03-gestures-2026-12-06.json"
+      ]
     },
     {
       "id": "AT-UX-003",
