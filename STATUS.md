@@ -2,7 +2,7 @@
 
 ## 2026-12-06 draft native integration
 
-The draft integration includes the approved offline catalog, system appearance, accessible hand controls and the verified iOS development launch correction. It preserves the earlier draft history and the recorded release-job evidence. The merged head requires its own GitHub rerun. The complete P03 device trials and provider-account review remain open. [Draft PR #2](https://github.com/fuadoglu/puzivo/pull/2) · [50% execution plan](plans/MILESTONE-50.md).
+Draft PR #2 now includes the approved offline catalog, system appearance, accessible hand controls and the verified iOS development launch correction at `08430a89168fb35e896f7dd5bfa10fbe4d4446bd`. Foundation, Workspace and Database passed on the merged head. The new native matrix is running. The separate reduced-motion branch passed four preference regressions and both Hermes exports. The complete P03 device trials and provider-account review remain open. [Draft PR #2](https://github.com/fuadoglu/puzivo/pull/2) · [Foundation workflow](https://github.com/fuadoglu/puzivo/actions/runs/47692165240) · [Native matrix](https://github.com/fuadoglu/puzivo/actions/runs/47692165244) · [Reduced motion plan](https://github.com/fuadoglu/puzivo/blob/bc803d8e3b3cac745b6b3a4890332600d31f7fff/plans/P03-005.md).
 
 ## 2026-12-06 both native appearance and hand label matrices passed
 
