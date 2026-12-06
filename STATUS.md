@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 Control Center checkpoint
+
+Fifteen of 59 tasks are verified (25.4%). **P13-001 is verified.** Five real MFA staff roles exercised the protected Control Center views and the database rejected cross-role access and audit rewrites. P08-001 is the next independent media task. P03-002 retains its physical-device evidence requirement. [Verification](reports/verification/2026-12-06-control-center-roles.md).
+
 ## 2026-12-06 native verification
 
 Fourteen of 59 tasks are verified (23.7%). **P03-001 is verified.** iPhone 17 and Pixel 6 virtual devices both solved Tipsoo Lake on first launch after a fresh release-configuration install with external networking disabled. Chromium also reopened and solved the cached starter board offline. [Verification report](reports/verification/2026-12-06-native-offline.md).

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "revision": "e4e25da57ef8d174b09b2de20d8d84f672154ba3",
+  "environment": "macOS arm64 with Node 24.22.2, pnpm 11.27.0 and disposable Supabase PostgreSQL 17.11, Auth 2.197.0 and PostgREST 16.5",
+  "checks": [
+    {
+      "id": "control-center-role-matrix",
+      "command": "bash scripts/check-read-integration.sh",
+      "result": "All five staff roles used real TOTP and exercised allowed and denied Worker views. Anonymous, guest, ordinary, AAL1 and API service roles were denied. Direct RPC, minimized projections, pagination, origin checks, stale-token revocation and audit history passed.",
+      "subjects": ["P13-001", "AT-ADMIN-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "control-center-database",
+      "command": "bash scripts/check-database.sh identity",
+      "result": "Role grants and audit passed eleven assertions on both migration paths. The SQL suite denied direct privilege grants, audited retried changes once, rejected audit rewrites and preserved the existing database and disabled release flags.",
+      "subjects": ["P13-001", "AT-ADMIN-001"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

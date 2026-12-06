@@ -462,8 +462,11 @@
       "id": "AT-ADMIN-001",
       "requirement": "PUZ-ADMIN-001",
       "criteria": "Role matrix and denied cross-role endpoints tested server-side.",
-      "status": "NOT_VERIFIED",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "reports/verification/p13-control-center-2026-12-06.json"
+      ],
+      "requiredChecks": ["control-center-role-matrix", "control-center-database"]
     },
     {
       "id": "AT-ADMIN-002",
