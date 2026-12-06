@@ -17,12 +17,23 @@ on:
       - 'scripts/foojay-repository.init.gradle'
       - 'tests/native/**'
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Native platform to verify
+        type: choice
+        default: all
+        options: [all, ios, android]
+      check:
+        description: Native check to run
+        type: choice
+        default: all
+        options: [all, development, first-play]
 permissions:
   contents: read
 jobs:
   native:
     name: ${{ matrix.platform }} ${{ matrix.check }}
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.platform == 'ios' && 'macos-26' || 'ubuntu-24.04' }}
     timeout-minutes: 65
     concurrency:
       group: native-${{ matrix.platform }}-${{ matrix.check }}-${{ github.ref }}
@@ -30,13 +41,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [ios, android]
-        check: [development, first-play]
-        include:
-          - platform: ios
-            runner: macos-26
-          - platform: android
-            runner: ubuntu-24.04
+        # The inputs are empty on push and pull request events, which run both arrays in full.
+        platform: ${{ fromJSON(inputs.platform == 'ios' && '["ios"]' || inputs.platform == 'android' && '["android"]' || '["ios","android"]') }}
+        check: ${{ fromJSON(inputs.check == 'development' && '["development"]' || inputs.check == 'first-play' && '["first-play"]' || '["development","first-play"]') }}
     env:
       CI: '1'
       EXPO_NO_TELEMETRY: '1'
