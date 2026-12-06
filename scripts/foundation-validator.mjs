@@ -40,7 +40,7 @@ function validateGraph(entries, edge, label, errors) {
   for (const id of entries.keys()) visit(id);
 }
 
-function createEvidenceValidator(read, exists, subjects, errors) {
+function createEvidenceValidator(read, exists, revisionInHistory, subjects, errors) {
   const cache = new Map();
 
   function readEvidence(path) {
@@ -58,6 +58,11 @@ function createEvidenceValidator(read, exists, subjects, errors) {
         !/[^0\s]/.test(report.revision) || !report.environment?.trim?.() ||
         !Array.isArray(checks) || !checks.length) {
       errors.push(`invalid evidence report ${path}`);
+      cache.set(path, []);
+      return [];
+    }
+    if (!revisionInHistory(report.revision)) {
+      errors.push(`evidence revision outside checkout history ${path}:${report.revision}`);
       cache.set(path, []);
       return [];
     }
@@ -165,13 +170,15 @@ function validateApi(api, requirements, errors) {
   return operations.size;
 }
 
-export function validateFoundation(read, exists) {
+export function validateFoundation(read, exists, revisionInHistory = () => true) {
   const errors = [];
   const requirements = index(JSON.parse(read('specs/requirements.json')).requirements, 'requirement', errors);
   const tasks = index(JSON.parse(read('tasks/registry.json')).tasks, 'task', errors);
   const tests = index(JSON.parse(read('quality/acceptance-tests.json')).tests, 'test', errors);
   const gates = index(JSON.parse(read('quality/gates.json')).gates, 'gate', errors);
-  const evidence = createEvidenceValidator(read, exists, new Set([...tasks.keys(), ...tests.keys(), ...gates.keys()]), errors);
+  const evidence = createEvidenceValidator(
+    read, exists, revisionInHistory, new Set([...tasks.keys(), ...tests.keys(), ...gates.keys()]), errors,
+  );
 
   validateGraph(tasks, 'dependsOn', 'dependency', errors);
   validateGraph(gates, 'dependsOn', 'gate prerequisite', errors);

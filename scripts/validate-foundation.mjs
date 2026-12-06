@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { readFileSync, realpathSync, statSync } from 'node:fs';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { validateFoundation } from './foundation-validator.mjs';
@@ -14,6 +15,24 @@ function isRepositoryFile(path) {
   }
 }
 
-const result = validateFoundation(path => readFileSync(resolve(root, path), 'utf8'), isRepositoryFile);
+const checkedRevisions = new Map();
+function revisionInHistory(revision) {
+  if (!checkedRevisions.has(revision)) {
+    const check = spawnSync('git', ['merge-base', '--is-ancestor', revision, 'HEAD'], {
+      cwd: root,
+      stdio: 'ignore',
+    });
+    checkedRevisions.set(revision, check.status === 0);
+  }
+  return checkedRevisions.get(revision);
+}
+
+const checkHistory = process.argv.includes('--verify-evidence-history');
+const result = validateFoundation(
+  path => readFileSync(resolve(root, path), 'utf8'),
+  isRepositoryFile,
+  checkHistory ? revisionInHistory : undefined,
+);
+if (checkHistory) result.checkedEvidenceRevisions = checkedRevisions.size;
 console.log(JSON.stringify(result, null, 2));
 if (result.errors.length) process.exitCode = 1;

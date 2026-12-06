@@ -28,7 +28,7 @@ P01-003 needs read-only project quota and alert evidence for the intended provid
 1. Recheck live GitHub jobs on the current head. Diagnose the exact failing or incomplete native step. Test the correction without widening app permissions.
 2. Run `node scripts/validate-foundation.mjs`, `node --test scripts/foundation.test.mjs`, `pnpm check`, and the applicable browser, native, Supabase and permissions checks for each implementation.
 3. Record requirements, test IDs, observed failures, command results, source revisions and pending proofs in the task plan and evidence reports. Update STATUS after verified changes. Push the scoped branch and the draft PR head.
-4. Run a final evidence audit before closing the goal. Check at least 30 live VERIFIED statuses, ancestry of referenced revisions, passing mandatory checks and the expected CI on the pushed revision.
+4. Run `node scripts/validate-foundation.mjs --verify-evidence-history` from a full checkout of the pushed revision. Check at least 30 live VERIFIED statuses, passing mandatory checks and the expected CI on that revision.
 
 ## Current risks and handoff
 
@@ -39,3 +39,7 @@ The development smoke now handles the exact launch prompt on iOS. The Android wo
 2026-12-06. The P04-001 portable resolver and the web adapter passed five unit tests and the browser regression checks. A WebKit drag cancel defect surfaced during validation and was corrected. Keep the native adapter, preference persistence, catalog checks and physical gesture acceptance open. [Local evidence](../reports/verification/2026-12-06-locale-resolution.md).
 
 2026-12-06. Added P03-003 commit-order and offline reopening checks for the current starter. Verified the solved state stays hidden until the final write commits, then survives a browser restart with an intact image. [Completion verification](P03-003.md).
+
+2026-12-06. The exact Gradle 9.4.1 build-tool binary matched the official SHA-256. It passed the offline Foojay composite build with a fresh Gradle user cache, using local JDK 24. The hosted Android job continues to own full SDK/NDK compilation and emulator acceptance under JDK 17. [Gradle distribution checksums](https://gradle.org/release-checksums/).
+
+2026-12-06. The history audit passed all 32 distinct source revisions referenced by the task, test and gate registries. The validator also rejects a well-formed report from a revision absent from the current history. Foundation reference tests passed all 15 cases. The archive-compatible foundation validation remains available without the Git audit switch.
