@@ -26,9 +26,20 @@
       "exitCode": 0
     },
     {
+      "id": "autosave-android-relaunch",
+      "command": "bash scripts/check-native-first-play.sh android (GitHub Actions job 145943946489, revision 0f89ab3db2c2004bb18e839cfad85795adba37a7)",
+      "result": "The Pixel 6 emulator reported no active network. Maestro passed fresh installation and puzzle completion, an outside drag and a valid swap, then stopped and launched the app and verified the stored changed cells.",
+      "subjects": [
+        "P05-001",
+        "AT-OFF-001"
+      ],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
       "id": "autosave-native-relaunch",
-      "command": "GitHub native first-play fixture with SQLite-enabled Android and iOS builds",
-      "result": "The Expo exports passed. A full native simulator and emulator launch and relaunch with the new SQLite module remain pending.",
+      "command": "GitHub iOS release first-play fixture with Expo SQLite",
+      "result": "The Expo Hermes export passed. The standalone iOS simulator release install and offline relaunch with the SQLite adapter remain pending.",
       "subjects": [
         "P05-001",
         "AT-OFF-001"
