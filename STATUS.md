@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 required GitHub evidence audit passed
+
+The required Foundation job checked full history and recorded GitHub job metadata for both the broader verification branch and draft PR #2. The broader run also passed Workspace and Database. A throwaway copy of the PR source rejected an actual Android job substituted for the required iOS evidence. The evidence validator and iOS release budget update are on the draft PR. [Broader workflow](https://github.com/fuadoglu/puzivo/actions/runs/47650818995) · [Draft PR Foundation job](https://github.com/fuadoglu/puzivo/actions/runs/47651057788/job/146086965977).
+
 ## 2026-12-06 native appearance and provider evidence
 
 The targeted native appearance workflow is running on Android and iOS. It toggles the OS setting on clean offline release installations, checks the rendered background and control colors, and reopens the saved board. Local frame tests reject a stale palette, a blank frame and a cropped image. Provider documentation was refreshed and the read-only Supabase inventory found no PUZIVO-named project. Physical P03 and provider-account acceptance remain open. The registry stays at 21 of 59 verified (35.6%). [Appearance run](https://github.com/fuadoglu/puzivo/actions/runs/47650262787) · [Provider evidence plan](plans/P01-003.md).
