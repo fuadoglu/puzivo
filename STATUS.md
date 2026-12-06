@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 draft native integration
+
+The draft integration includes the approved offline catalog, system appearance, accessible hand controls and the verified iOS development launch correction. It preserves the earlier draft history and the recorded release-job evidence. The merged head requires its own GitHub rerun. The complete P03 device trials and provider-account review remain open. [Draft PR #2](https://github.com/fuadoglu/puzivo/pull/2) · [50% execution plan](plans/MILESTONE-50.md).
+
 ## 2026-12-06 both native appearance and hand label matrices passed
 
 Android and iOS release jobs confirmed system light, dark and restored light offline and restored the saved puzzle. A separate release matrix passed both new visible hand labels, compact mode, catalog relaunch and local photo play. The narrower draft head passed both release jobs and reproduced the iOS development confirmation failure. The broader branch contains the launch correction verified in a targeted hosted job. P03-002 physical evidence and the P04 prerequisites remain open. Verified progress is 21 of 59 (35.6%). [Appearance matrix](https://github.com/fuadoglu/puzivo/actions/runs/47650262787) · [Hand label matrix](https://github.com/fuadoglu/puzivo/actions/runs/47651912833) · [Development diagnosis](plans/P01-004.md).

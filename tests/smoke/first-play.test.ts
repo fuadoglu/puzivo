@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 const origin = "http://127.0.0.1:47131";
 const initial = ["0", "3", "1", "4", "2", "5"];
@@ -196,9 +196,7 @@ test("touch first play reopens offline and solves the bundled portrait photo", a
     await page.getByRole("button", { name: "Preview" }).tap();
     const image = page.getByRole("img", { name: /Mount Rainier/ });
     await expect(image).toBeVisible();
-    expect(
-      await image.evaluate((element: HTMLImageElement) => element.naturalWidth),
-    ).toBe(960);
+    await expect(image).toHaveJSProperty("naturalWidth", 960);
     await page.getByRole("button", { name: "Back to puzzle" }).tap();
     expect(await boardPieces(page)).toEqual(initial);
 
@@ -208,20 +206,17 @@ test("touch first play reopens offline and solves the bundled portrait photo", a
     }
     await expect(page.getByRole("status")).toHaveText("Puzzle complete");
     await expect(image).toBeVisible();
-    expect(
-      await image.evaluate(
-        (element: HTMLImageElement) => element.naturalHeight,
-      ),
-    ).toBe(1440);
+    await expect(image).toHaveJSProperty("naturalHeight", 1440);
     await page.close();
     const reopened = await context.newPage();
     expect((await reopened.goto(origin))?.fromServiceWorker()).toBe(true);
     await expect(
       reopened.getByRole("status").filter({ hasText: /^Puzzle complete$/ }),
     ).toBeVisible();
-    await expect(
-      reopened.getByRole("img", { name: /Mount Rainier/ }),
-    ).toBeVisible();
+    const reopenedImage = reopened.getByRole("img", { name: /Mount Rainier/ });
+    await expect(reopenedImage).toBeVisible();
+    await expect(reopenedImage).toHaveJSProperty("naturalWidth", 960);
+    await expect(reopenedImage).toHaveJSProperty("naturalHeight", 1440);
     await reopened.getByRole("button", { name: "Play again" }).tap();
     await expect.poll(() => boardPieces(reopened)).toEqual(initial);
     expect(external).toEqual([]);
