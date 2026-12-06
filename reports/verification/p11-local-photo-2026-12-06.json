@@ -6,7 +6,7 @@
     {
       "id": "local-photo-browser-privacy",
       "command": "pnpm test:browser && pnpm exec playwright test --browser=webkit tests/smoke/local-photo.test.ts",
-      "result": "Chromium and WebKit selected, cropped and played a real synthetic image with zero HTTP requests from the photo flow online and offline. The original starter state remained. An oversized PNG header failed before decoding.",
+      "result": "Chromium passed ten smoke tests and WebKit passed the three local photo cases. The local flow emitted no HTTP requests online or offline. Starter progress remained, closed photo blobs were revoked, oversized PNG input failed before decoding and a JPEG produced a 24-piece square-cell board.",
       "subjects": [
         "P11-001",
         "AT-PRIVATE-001"

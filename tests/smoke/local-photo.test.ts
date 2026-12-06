@@ -4,19 +4,22 @@ const origin = "http://127.0.0.1:47131";
 const cell = (page: Page, position: number) =>
   page.locator(`[data-cell="${position}"]`);
 
-async function syntheticPhoto(page: Page) {
-  const data = await page.evaluate(() => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 360;
-    canvas.height = 240;
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("Cannot create a synthetic photo");
-    context.fillStyle = "#b21c34";
-    context.fillRect(0, 0, 180, 240);
-    context.fillStyle = "#119048";
-    context.fillRect(180, 0, 180, 240);
-    return canvas.toDataURL().split(",")[1] ?? "";
-  });
+async function syntheticPhoto(page: Page, type = "image/png", height = 240) {
+  const data = await page.evaluate(
+    ({ format, imageHeight }) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 360;
+      canvas.height = imageHeight;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Cannot create a synthetic photo");
+      context.fillStyle = "#b21c34";
+      context.fillRect(0, 0, 180, imageHeight);
+      context.fillStyle = "#119048";
+      context.fillRect(180, 0, 180, imageHeight);
+      return canvas.toDataURL(format).split(",")[1] ?? "";
+    },
+    { format: type, imageHeight: height },
+  );
   return Buffer.from(data, "base64");
 }
 
@@ -87,9 +90,23 @@ test("a local photo can be cropped and solved with zero network requests while t
   await expect(page.getByText("Puzzle complete")).toBeVisible();
   const completed = page.getByRole("img", { name: "Your local photo" });
   await expect(completed).toHaveAttribute("src", /^blob:/);
+  const photoUrl = await completed.getAttribute("src");
   expect(remote).toEqual([]);
   await page.getByRole("button", { name: "Back to Tipsoo Lake" }).click();
   await expect(cell(page, 1)).toHaveAttribute("data-piece", "1");
+  await expect
+    .poll(() =>
+      page.evaluate(async (url) => {
+        if (!url) return false;
+        try {
+          await fetch(url);
+          return false;
+        } catch {
+          return true;
+        }
+      }, photoUrl),
+    )
+    .toBe(true);
   expect(
     remote.every(
       ({ method, url, body }) =>
@@ -131,4 +148,23 @@ test("local photo setup rejects an oversized dimension before decoding", async (
   await expect(
     page.getByRole("heading", { name: "Tipsoo Lake" }),
   ).toBeVisible();
+});
+
+test("a JPEG can create a 24-piece board with square tiles", async ({
+  page,
+}) => {
+  await page.goto(origin);
+  const fixture = await syntheticPhoto(page, "image/jpeg", 360);
+  await page.getByRole("button", { name: "Play your own photo" }).click();
+  await page.getByLabel("Choose a JPEG or PNG photo").setInputFiles({
+    name: "synthetic.jpg",
+    mimeType: "image/jpeg",
+    buffer: fixture,
+  });
+  await page.getByLabel("Difficulty").selectOption("4x6");
+  await page.getByRole("button", { name: "Play photo" }).click();
+  await expect(page.locator("[data-cell]")).toHaveCount(24);
+  const dimensions = await cell(page, 23).boundingBox();
+  expect(dimensions?.width).toBeGreaterThanOrEqual(48);
+  expect(dimensions?.width).toBeCloseTo(dimensions?.height ?? 0, 0);
 });

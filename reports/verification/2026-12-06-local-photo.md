@@ -2,8 +2,8 @@
 
 Browser and shared logic were tested on `6830dcb72cb14fe8072cca807e07fa1c79aaf6e7`. P11-001 is in progress while the native picker test runs.
 
-- Chromium passed all nine smoke tests. During the local round, a synthetic PNG was selected, cropped to a known pixel, converted to a blob, solved with the network available, then opened again offline. Both runs emitted zero HTTP requests from the photo path. Returning to the starter preserved its saved permutation. An oversized PNG header was rejected before decoding.
-- WebKit passed the same two photo cases. A separate request for the bundled Tipsoo Lake image can occur after returning to the starter. The test checks the exact public asset URL and requires an empty GET. No request was emitted during the private photo round.
+- Chromium passed all ten smoke tests. During the local round, a synthetic PNG was selected, cropped to a known pixel, converted to a blob, solved with the network available, then opened again offline. Both runs emitted zero HTTP requests from the photo path. Returning to the starter preserved its saved permutation. An oversized PNG header was rejected before decoding. A JPEG generated a 24-piece square-cell board. The revoked round blob could no longer be read after closing the puzzle.
+- WebKit passed all three photo cases. A separate request for the bundled Tipsoo Lake image can occur after returning to the starter. The test checks the exact public asset URL and requires an empty GET. No request was emitted during the private photo round.
 - The shared engine tests verified bounded dimensions and exact portrait crop geometry. Both native Hermes exports passed, Expo Doctor passed all 20 checks, and the pinned image modules are MIT licensed. The dependency audit reported two moderate findings and exited successfully at the high threshold.
 - The native fixture seeds a synthetic local PNG on disposable devices, opens each platform's photo picker, adjusts the crop, solves the photo without external access, and returns to the untouched starter. The reported native outcomes remain pending.
 
