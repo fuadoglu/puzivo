@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 local photo verified on iOS
+
+**Twenty-one of 59 tasks are verified (35.6%).** P11-001 passed browser privacy and both native release checks. On iPhone 17 Simulator, the actual gallery provided a synthetic photo that was cropped and solved offline. The saved starter survived replay and relaunch and was restored after closing the local photo. Physical P03-002 trials remain open. [iOS acceptance evidence](reports/verification/p11-local-photo-ios-2026-12-06.json) · [50% execution plan](plans/MILESTONE-50.md).
+
 ## 2026-12-06 iOS replay checkpoint
 
 iOS development passed. The iPhone 17 simulator release build completed the starter puzzle after a clean install with network egress blocked. The replay step opened the local photo screen and stopped the later picker check. Replay now has a separate safe-area button and the test waits for the reset board. P11-001 is still in progress. [Failure evidence and correction](plans/P11-001.md).
