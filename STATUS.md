@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 evidence enforced in Foundation CI
+
+The required Foundation job now checks Git ancestry and recorded GitHub run, job, step and outcome metadata. The scoped hosted check passed with 42 source revisions and seven job references before this integration. The iOS release job has extra cleanup headroom after a duplicate run finished its scenario and was cancelled during cleanup. Verified progress remains 21 of 59 (35.6%). [Passing hosted evidence audit](https://github.com/fuadoglu/puzivo/actions/runs/47650818995/job/146086215687).
+
 ## 2026-12-06 local photo verified on iOS
 
 **Twenty-one of 59 tasks are verified (35.6%).** P11-001 passed browser privacy and both native release checks. On iPhone 17 Simulator, the actual gallery provided a synthetic photo that was cropped and solved offline. The saved starter survived replay and relaunch and was restored after closing the local photo. Physical P03-002 trials remain open. [iOS acceptance evidence](reports/verification/p11-local-photo-ios-2026-12-06.json) · [50% execution plan](plans/MILESTONE-50.md).

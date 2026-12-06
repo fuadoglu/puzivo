@@ -22,7 +22,7 @@ jobs:
   native:
     name: ${{ matrix.platform }} ${{ matrix.check }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 65
+    timeout-minutes: ${{ matrix.platform == 'ios' && matrix.check == 'first-play' && 75 || 65 }}
     concurrency:
       group: native-${{ matrix.platform }}-${{ matrix.check }}-${{ github.ref }}
       cancel-in-progress: false

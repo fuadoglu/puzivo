@@ -40,7 +40,24 @@ function validateGraph(entries, edge, label, errors) {
   for (const id of entries.keys()) visit(id);
 }
 
-function createEvidenceValidator(read, exists, revisionInHistory, subjects, errors) {
+function validGitHubActions(reference) {
+  return Boolean(reference) &&
+    [reference.runId, reference.jobId].every(id => Number.isSafeInteger(id) && id > 0) &&
+    [reference.jobName, reference.stepName].every(name => typeof name === 'string' && name.trim());
+}
+
+function gitHubActionsMatches(job, reference, revision, outcome) {
+  const expected = outcome === 'PASS' ? 'success' : 'failure';
+  if (!job || !Array.isArray(job.steps)) return false;
+  const steps = job.steps.filter(step => step?.name === reference.stepName);
+  return job.id === reference.jobId && job.run_id === reference.runId &&
+    job.head_sha === revision && job.name === reference.jobName &&
+    job.status === 'completed' && job.conclusion === expected &&
+    steps.length === 1 && steps[0].status === 'completed' &&
+    steps[0].conclusion === expected;
+}
+
+function createEvidenceValidator(read, exists, revisionInHistory, readGitHubJob, subjects, errors) {
   const cache = new Map();
 
   function readEvidence(path) {
@@ -83,6 +100,19 @@ function createEvidenceValidator(read, exists, revisionInHistory, subjects, erro
         continue;
       }
       ids.add(id);
+      const reference = check.githubActions;
+      if (reference !== undefined) {
+        if (!validGitHubActions(reference) || !['PASS', 'FAIL'].includes(check.outcome)) {
+          errors.push(`invalid GitHub Actions evidence ${path}:${id}`);
+          continue;
+        }
+        if (readGitHubJob && !gitHubActionsMatches(
+          readGitHubJob(reference.jobId), reference, report.revision, check.outcome,
+        )) {
+          errors.push(`GitHub Actions evidence mismatch or unavailable ${path}:${id}`);
+          continue;
+        }
+      }
       valid.push(check);
     }
     cache.set(path, valid);
@@ -170,14 +200,15 @@ function validateApi(api, requirements, errors) {
   return operations.size;
 }
 
-export function validateFoundation(read, exists, revisionInHistory = () => true) {
+export function validateFoundation(read, exists, revisionInHistory = () => true, readGitHubJob) {
   const errors = [];
   const requirements = index(JSON.parse(read('specs/requirements.json')).requirements, 'requirement', errors);
   const tasks = index(JSON.parse(read('tasks/registry.json')).tasks, 'task', errors);
   const tests = index(JSON.parse(read('quality/acceptance-tests.json')).tests, 'test', errors);
   const gates = index(JSON.parse(read('quality/gates.json')).gates, 'gate', errors);
   const evidence = createEvidenceValidator(
-    read, exists, revisionInHistory, new Set([...tasks.keys(), ...tests.keys(), ...gates.keys()]), errors,
+    read, exists, revisionInHistory, readGitHubJob,
+    new Set([...tasks.keys(), ...tests.keys(), ...gates.keys()]), errors,
   );
 
   validateGraph(tasks, 'dependsOn', 'dependency', errors);
