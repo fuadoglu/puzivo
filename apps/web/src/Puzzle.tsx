@@ -1,4 +1,5 @@
 import {
+  boardCellAt,
   describeTiles,
   isSolved,
   selectTile,
@@ -22,7 +23,12 @@ type PointerDrag = {
   y: number;
   active: boolean;
 };
-type Highlight = { source: number; target: number | null };
+type Highlight = {
+  source: number;
+  target: number | null;
+  offsetX: number;
+  offsetY: number;
+};
 
 function cellAt(
   event: PointerEvent<HTMLElement>,
@@ -31,18 +37,21 @@ function cellAt(
 ) {
   const { left, top, width, height } =
     event.currentTarget.getBoundingClientRect();
-  const x = event.clientX - left;
-  const y = event.clientY - top;
-  if (x < 0 || y < 0 || x >= width || y >= height) return null;
-  return (
-    Math.floor((y / height) * rows) * columns +
-    Math.floor((x / width) * columns)
+  return boardCellAt(
+    event.clientX - left,
+    event.clientY - top,
+    width,
+    height,
+    columns,
+    rows,
   );
 }
 
 export function Puzzle() {
   const [game, setGame] = useState(startFirstPlay);
   const [preview, setPreview] = useState(false);
+  const [hand, setHand] = useState<"left" | "right">("right");
+  const [compact, setCompact] = useState(false);
   const [highlight, setHighlight] = useState<Highlight | null>(null);
   const gesture = useRef<PointerDrag | null>(null);
   const suppressClick = useRef(false);
@@ -62,7 +71,15 @@ export function Puzzle() {
   }
 
   function handlePointerDown(event: PointerEvent<HTMLElement>) {
-    if (complete || preview || !event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary) {
+      const active = gesture.current;
+      if (active) {
+        clearGesture(active.id);
+        suppressClick.current = true;
+      }
+      return;
+    }
+    if (complete || preview || event.button !== 0) return;
     const source = cellAt(event, columns, rows);
     if (source === null) return;
     suppressClick.current = false;
@@ -84,7 +101,12 @@ export function Puzzle() {
       drag.active = true;
       event.currentTarget.setPointerCapture(event.pointerId);
     }
-    setHighlight({ source: drag.source, target: cellAt(event, columns, rows) });
+    setHighlight({
+      source: drag.source,
+      target: cellAt(event, columns, rows),
+      offsetX: event.clientX - drag.x,
+      offsetY: event.clientY - drag.y - 12,
+    });
   }
 
   function handlePointerUp(event: PointerEvent<HTMLElement>) {
@@ -105,7 +127,7 @@ export function Puzzle() {
   }
 
   return (
-    <main className="game">
+    <main className="game" data-hand={hand} data-compact={compact}>
       <section className="game-heading" aria-labelledby="puzzle-title">
         <div>
           <h1 id="puzzle-title">{starter.title}</h1>
@@ -137,6 +159,12 @@ export function Puzzle() {
         }}
         onPointerCancel={(event) => clearGesture(event.pointerId)}
         onLostPointerCapture={(event) => clearGesture(event.pointerId)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && gesture.current) {
+            clearGesture(gesture.current.id);
+            suppressClick.current = true;
+          }
+        }}
       >
         {complete || preview ? (
           <img
@@ -164,6 +192,9 @@ export function Puzzle() {
               data-seam-right={tile.seamRight}
               data-seam-bottom={tile.seamBottom}
               style={{
+                ...(highlight?.source === tile.cell && {
+                  translate: `${highlight.offsetX}px ${highlight.offsetY}px`,
+                }),
                 backgroundImage: `url("${photo}")`,
                 backgroundPosition: `${(tile.sourceColumn / (columns - 1)) * 100}% ${(tile.sourceRow / (rows - 1)) * 100}%`,
               }}
@@ -178,6 +209,31 @@ export function Puzzle() {
           ))
         )}
       </section>
+
+      {!complete && (
+        <div className="board-controls">
+          <button
+            className="button"
+            type="button"
+            aria-label={
+              hand === "left" ? "Use right-hand layout" : "Use left-hand layout"
+            }
+            onClick={() =>
+              setHand((current) => (current === "left" ? "right" : "left"))
+            }
+          >
+            {hand === "left" ? "Left hand" : "Right hand"}
+          </button>
+          <button
+            className="button"
+            type="button"
+            aria-pressed={compact}
+            onClick={() => setCompact((current) => !current)}
+          >
+            Compact board
+          </button>
+        </div>
+      )}
 
       <div className="game-footer">
         <p>{starter.credit}</p>

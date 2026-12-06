@@ -46,6 +46,30 @@ export function selectTile(state: FirstPlay, cell: number): FirstPlay {
   return swapTiles(state, state.selected, cell);
 }
 
+export function boardCellAt(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  columns: number,
+  rows: number,
+): number | null {
+  "worklet";
+  if (
+    !Number.isFinite(x) ||
+    !Number.isFinite(y) ||
+    x < 0 ||
+    y < 0 ||
+    x >= width ||
+    y >= height
+  )
+    return null;
+  return (
+    Math.floor((y / height) * rows) * columns +
+    Math.floor((x / width) * columns)
+  );
+}
+
 export function describeTiles(board: Board) {
   const { columns, rows } = board.grid;
   return board.tiles.map((piece, cell) => {

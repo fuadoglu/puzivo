@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added one-finger drag, a drop target preview, and adjustable board placement to first play. Kept tap and keyboard controls. The physical-device usability check remains open.
+
 - Added MFA-protected publication, scheduling and archive for immutable curated catalog revisions. Verified regional delivery decisions and retention of exact archived challenge assets and accepted results with disposable Supabase.
 
 - Hardened local media exports against partial files and rechecked license expiry during processing. The foundation validator detects stale statuses for verified requirements.

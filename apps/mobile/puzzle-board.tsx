@@ -1,0 +1,241 @@
+import {
+  boardCellAt,
+  describeTiles,
+  type FirstPlay,
+  starter,
+} from "@puzivo/first-play";
+import { Image, Pressable, StyleSheet, View } from "react-native";
+import {
+  GestureDetector,
+  type NativeGesture,
+  usePanGesture,
+} from "react-native-gesture-handler";
+import Animated, {
+  type SharedValue,
+  useAnimatedStyle,
+  useSharedValue,
+} from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
+import photo from "../../assets/starter/tipsoo-lake.jpg";
+
+type Tile = ReturnType<typeof describeTiles>[number];
+type Drag = {
+  source: number;
+  target: number | null;
+  dx: number;
+  dy: number;
+};
+
+type BoardProps = {
+  game: FirstPlay;
+  size: number;
+  frozen: boolean;
+  scroll: NativeGesture;
+  onSelect: (cell: number) => void;
+  onSwap: (source: number, target: number) => void;
+};
+
+function Piece({
+  tile,
+  selected,
+  size,
+  columns,
+  rows,
+  drag,
+  onSelect,
+}: {
+  tile: Tile;
+  selected: boolean;
+  size: number;
+  columns: number;
+  rows: number;
+  drag: SharedValue<Drag | null>;
+  onSelect: BoardProps["onSelect"];
+}) {
+  const left = (tile.cell % columns) * size;
+  const top = Math.floor(tile.cell / columns) * size;
+  const moving = useAnimatedStyle(() => {
+    const active = drag.value;
+    const lifted = active?.source === tile.cell;
+    return {
+      zIndex: lifted ? 1 : 0,
+      transform: [
+        { translateX: lifted ? active.dx : 0 },
+        { translateY: lifted ? active.dy : 0 },
+      ],
+    };
+  });
+  const target = useAnimatedStyle(() => ({
+    opacity:
+      drag.value?.target === tile.cell && drag.value.source !== tile.cell
+        ? 1
+        : 0,
+  }));
+  return (
+    <Animated.View
+      style={[styles.piece, { left, top, width: size, height: size }, moving]}
+    >
+      <Pressable
+        testID={`starter-piece-${tile.cell}`}
+        onPress={() => onSelect(tile.cell)}
+        accessibilityRole="button"
+        accessibilityLabel={tile.label}
+        accessibilityState={{ selected }}
+        style={styles.touch}
+      >
+        <Image
+          accessible={false}
+          source={photo}
+          style={{
+            position: "absolute",
+            width: columns * size,
+            height: rows * size,
+            left: -tile.sourceColumn * size,
+            top: -tile.sourceRow * size,
+          }}
+        />
+        <View
+          pointerEvents="none"
+          style={[
+            styles.pieceEdge,
+            tile.seamRight && styles.rightEdge,
+            tile.seamBottom && styles.bottomEdge,
+            selected && styles.selected,
+          ]}
+        />
+        <Animated.View pointerEvents="none" style={[styles.target, target]} />
+      </Pressable>
+    </Animated.View>
+  );
+}
+
+export function PuzzleBoard({
+  game,
+  size,
+  frozen,
+  scroll,
+  onSelect,
+  onSwap,
+}: BoardProps) {
+  const { columns, rows } = game.board.grid;
+  const width = size * columns;
+  const height = size * rows;
+  const start = useSharedValue<{ source: number; x: number; y: number } | null>(
+    null,
+  );
+  const drag = useSharedValue<Drag | null>(null);
+  function track(event: { x: number; y: number }) {
+    "worklet";
+    const origin = start.value;
+    if (!origin) return;
+    drag.value = {
+      source: origin.source,
+      target: boardCellAt(event.x, event.y, width, height, columns, rows),
+      dx: event.x - origin.x,
+      dy: event.y - origin.y - Math.min(12, size / 5),
+    };
+  }
+  const pan = usePanGesture({
+    enabled: !frozen,
+    minDistance: 8,
+    block: scroll,
+    maxPointers: 1,
+    shouldCancelWhenOutside: false,
+    onBegin: (event) => {
+      "worklet";
+      const source = boardCellAt(
+        event.x,
+        event.y,
+        width,
+        height,
+        columns,
+        rows,
+      );
+      start.value = source === null ? null : { source, x: event.x, y: event.y };
+    },
+    onTouchesDown: (event) => {
+      "worklet";
+      if (event.numberOfTouches <= 1) return;
+      start.value = null;
+      drag.value = null;
+    },
+    onActivate: track,
+    onUpdate: track,
+    onDeactivate: (event) => {
+      "worklet";
+      const origin = start.value;
+      const target = boardCellAt(
+        event.x,
+        event.y,
+        width,
+        height,
+        columns,
+        rows,
+      );
+      if (
+        !event.canceled &&
+        origin &&
+        target !== null &&
+        target !== origin.source
+      )
+        scheduleOnRN(onSwap, origin.source, target);
+    },
+    onFinalize: () => {
+      "worklet";
+      start.value = null;
+      drag.value = null;
+    },
+  });
+
+  return (
+    <GestureDetector gesture={pan}>
+      <Animated.View
+        testID="starter-board"
+        style={[styles.board, { width, height }]}
+      >
+        {frozen ? (
+          <Image
+            accessibilityLabel={starter.description}
+            accessible
+            source={photo}
+            style={{ width, height }}
+          />
+        ) : (
+          describeTiles(game.board).map((tile) => (
+            <Piece
+              key={tile.cell}
+              tile={tile}
+              selected={game.selected === tile.cell}
+              size={size}
+              columns={columns}
+              rows={rows}
+              drag={drag}
+              onSelect={onSelect}
+            />
+          ))
+        )}
+      </Animated.View>
+    </GestureDetector>
+  );
+}
+
+const styles = StyleSheet.create({
+  board: {
+    direction: "ltr",
+    overflow: "hidden",
+    borderRadius: 14,
+    backgroundColor: "#263329",
+  },
+  piece: { position: "absolute", overflow: "hidden" },
+  touch: { flex: 1 },
+  pieceEdge: { ...StyleSheet.absoluteFill, borderColor: "#101113AA" },
+  rightEdge: { borderRightWidth: 2 },
+  bottomEdge: { borderBottomWidth: 2 },
+  selected: { borderWidth: 3, borderColor: "#DAF69B" },
+  target: {
+    ...StyleSheet.absoluteFill,
+    borderWidth: 3,
+    borderColor: "#F5F5EF",
+    borderStyle: "dashed",
+  },
+});

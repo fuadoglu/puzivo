@@ -108,6 +108,8 @@ button {
   grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
   inline-size: min(100%, max(12rem, calc((100dvh - 12.5rem) * 2 / 3)));
   aspect-ratio: 2 / 3;
+  flex-shrink: 0;
+  direction: ltr;
   overflow: hidden;
   isolation: isolate;
   border-radius: 0.85rem;
@@ -116,6 +118,33 @@ button {
     0 1rem 3rem #0005,
     0 0 0 1px #ffffff20;
   touch-action: none;
+}
+
+/* Keep the game coordinates physical when the surrounding layout changes direction. */
+.game[data-hand="left"] .board,
+.game[data-hand="left"] .board-controls {
+  align-self: flex-start;
+}
+
+.game[data-hand="right"] .board,
+.game[data-hand="right"] .board-controls {
+  align-self: flex-end;
+}
+
+.game[data-compact="true"] {
+  min-block-size: calc(100dvh - 3.5rem);
+}
+
+.game[data-compact="true"] .board {
+  margin-block-start: auto;
+  inline-size: min(100%, 13rem, max(6rem, calc((100dvh - 15.5rem) * 2 / 3)));
+}
+
+.board-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
 }
 
 .piece {
@@ -141,10 +170,18 @@ button {
 .piece:focus-visible,
 .piece[aria-pressed="true"],
 .piece[data-source="true"],
+.piece[data-source="true"] {
+  z-index: 2;
+}
+
 .piece[data-target="true"] {
   outline: 3px solid var(--accent);
   outline-offset: -4px;
   z-index: 1;
+}
+
+.piece[data-source="true"] {
+  z-index: 2;
 }
 
 .piece[data-target="true"] {

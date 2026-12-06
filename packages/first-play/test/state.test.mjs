@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  boardCellAt,
   describeTiles,
   isSolved,
   selectTile,
@@ -45,4 +46,45 @@ test("the same tap and drag moves solve the starter and remove connected seams",
     false,
   );
   assert.equal(selectTile(tapped, 0), tapped);
+});
+
+test("every cell uses the same coordinate and outside drops are ignored", () => {
+  for (const [columns, rows] of [
+    [2, 3],
+    [3, 4],
+    [4, 6],
+    [6, 8],
+    [8, 12],
+  ]) {
+    const width = columns * 53;
+    const height = rows * 53;
+    for (let row = 0; row < rows; row++) {
+      for (let column = 0; column < columns; column++) {
+        const expected = row * columns + column;
+        assert.equal(
+          boardCellAt(column * 53, row * 53, width, height, columns, rows),
+          expected,
+        );
+        assert.equal(
+          boardCellAt(
+            column * 53 + 52.9,
+            row * 53 + 52.9,
+            width,
+            height,
+            columns,
+            rows,
+          ),
+          expected,
+        );
+      }
+    }
+    for (const [x, y] of [
+      [-1, 0],
+      [0, -1],
+      [width, height - 1],
+      [width - 1, height],
+      [NaN, 0],
+    ])
+      assert.equal(boardCellAt(x, y, width, height, columns, rows), null);
+  }
 });
