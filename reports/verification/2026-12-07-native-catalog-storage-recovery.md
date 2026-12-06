@@ -1,0 +1,17 @@
+# Native offline catalog when automatic resume storage fails
+
+Date 2026-12-07 Asia/Baku. Source `481ffa1263f205e56245f5482c499531d0b5c049` removes a navigation failure in P05-002. Previously, both opening a bundled catalog puzzle and returning to Tipsoo Lake depended on a successful write to the automatic-resume marker. A rejected operation left the player on the old screen.
+
+The mobile routes now apply the requested navigation even after a marker write or removal fails. A separate notice explains that automatic resume is unavailable. Normal startup still uses the existing, version-bound marker. A player's route choice, preview or board input takes priority over a pending startup restore. Restoration is consumed once per process, so a stale marker cannot immediately undo a return to the starter. If persistent storage is unavailable and the app is fully restarted, the last successfully saved marker can still be restored. Individual board revisions use their existing separate transactional store. The change adds no network call, storage migration or third-party dependency. The new message ships in English and has a draft translation in each of the 29 candidate catalogs. [Offline catalog plan](../../plans/P05-002.md) · [Expo key-value storage](https://docs.expo.dev/versions/latest/sdk/sqlite/#key-value-storage).
+
+| Check | Result |
+| --- | --- |
+| `pnpm --filter @puzivo/mobile test` | Exit 0, six marker tests passed. These cover launch restore, a late read, remount, failed read/write/removal, overlapping changes and recovery from a read-only SQLite marker database. |
+| `pnpm check` | Exit 0, workspace validation passed, including localization key and parameter coverage. |
+| `pnpm build` | Exit 0, both Hermes bundles and the web builds exported. |
+| `node scripts/validate-foundation.mjs --verify-evidence-history --verify-github-evidence` | Exit 0, 44 source revisions and 11 GitHub jobs checked. |
+| `node --test scripts/foundation.test.mjs` | Exit 0, all 16 reference tests passed. |
+| `pnpm test:browser` | Exit 0, 19 Chromium cases passed. |
+| First portable WebKit regression run | 16 passed and the existing cold offline reopen test failed with a service-worker `Load failed` error. The web worker is unchanged by this native fix. The web failure is being investigated separately. |
+
+The local run used macOS arm64 with Node 24.22.2 and pnpm 11.27.0. The Node-only mobile test emits a module-detection warning while reading the TypeScript helper. The SQLite fixture uses Node's SQLite runtime and exercises real rejected writes and removals at the marker boundary through the test adapter. A separate test injects a rejected read. The hosted job checks clean native installs and the standard catalog restore. It does not inject marker failures on the devices. Full physical storage-pressure and P03-002 acceptance remain open. [Targeted iOS and Android releases](https://github.com/fuadoglu/puzivo/actions/runs/47701565654).
