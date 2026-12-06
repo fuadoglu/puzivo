@@ -8,3 +8,5 @@ Source revision `c5c4ba94a9b136fd5a95cbfe17d34a1eb1535cd3`. Tested on macOS arm6
 - Native reads ordered device locales through Expo and stores one value in its SQLite key-value store. Web uses browser storage. Heading and board providers update in place. The only region input is the device's native locale hint. There is no new telemetry, identity request, ad request or write to ranking geography.
 
 Native runtime execution of this separate locale branch remains pending. Manual selection UI appears after approval of a second catalog, and current draft translations remain unavailable to the player. The complete 30-catalog and physical usability acceptance is still open. [Locale policy](../../docs/adr/0024-local-language-preference.md).
+
+The combined candidate `70ff79f6188be5db795b5bd1ccb4f8accdb761f4` includes the reachable native photo action and the local language preference. `pnpm check`, `pnpm build`, 12 Chromium cases, eight WebKit cases, and the evidence history audit passed. The candidate was pushed separately while the picker job continued on the draft PR revision.
