@@ -192,20 +192,9 @@ export function StarterRound({
               {photo?.credit ?? messages.starterCredit}
             </Text>
             {complete && (
-              <>
-                <Text accessibilityLiveRegion="polite" style={styles.mode}>
-                  {messages.puzzleComplete}
-                </Text>
-                <Pressable
-                  accessibilityRole="button"
-                  style={[styles.button, styles.activeButton]}
-                  onPress={() => {
-                    void session.change(restart);
-                  }}
-                >
-                  <Text style={styles.activeText}>{messages.playAgain}</Text>
-                </Pressable>
-              </>
+              <Text accessibilityLiveRegion="polite" style={styles.mode}>
+                {messages.puzzleComplete}
+              </Text>
             )}
           </View>
           <LanguagePicker />
@@ -217,6 +206,19 @@ export function StarterRound({
         </ScrollView>
       </GestureDetector>
       <View style={styles.photoAction}>
+        {complete && (
+          <Pressable
+            testID="starter-replay"
+            accessibilityRole="button"
+            disabled={phase === "saving"}
+            style={[styles.button, styles.activeButton]}
+            onPress={() => {
+              void session.change(restart);
+            }}
+          >
+            <Text style={styles.activeText}>{messages.playAgain}</Text>
+          </Pressable>
+        )}
         {actions.map(({ id, title, press, disabled }) => (
           <Pressable
             key={id}

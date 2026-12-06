@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 iOS replay checkpoint
+
+iOS development passed on the iPhone 17 simulator. The release build came up offline and completed Tipsoo Lake. The replay action opened the local photo setup and prevented the remaining picker scenario from running. The replay button now sits in a separate safe-area control and the test waits for the reset board. The correction is on PR #2 and requires native re-verification. [Failure analysis](plans/P11-001.md) · [New release matrix](https://github.com/fuadoglu/puzivo/actions/runs/47635792121).
+
 ## 2026-12-06 player locale review
 
 All 30 candidate locales now cover the current 55-message player surface, including the offline catalog controls. The release bundles still ship English. P04-001 is in progress pending native acceptance and its existing prerequisites. [Locale verification](reports/verification/2026-12-06-locale-draft-expansion.md).
