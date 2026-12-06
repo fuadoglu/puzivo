@@ -34,6 +34,14 @@ test("the approved photo pack opens and resumes a separate puzzle offline", asyn
   const list = page.getByRole("list");
   await expect(list.getByRole("listitem")).toHaveCount(23);
   const canyon = list.getByRole("button", { name: "The Narrows", exact: true });
+  await canyon.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      canyon
+        .locator("img")
+        .evaluate((node: HTMLImageElement) => node.naturalWidth),
+    )
+    .toBe(270);
   await canyon.click();
   await expect(page).toHaveURL(/\?offline=zion-17$/);
   await expect(

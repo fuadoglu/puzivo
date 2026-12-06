@@ -21,44 +21,71 @@ import zion23 from "./pack/zion-23.webp";
 import zion28 from "./pack/zion-28.webp";
 import zion32 from "./pack/zion-32.webp";
 import zion33 from "./pack/zion-33.webp";
+import tipsooLakeThumb from "./thumbs/tipsoo-lake.webp";
+import acadia01Thumb from "./thumbs/acadia-01.webp";
+import acadia02Thumb from "./thumbs/acadia-02.webp";
+import acadia06Thumb from "./thumbs/acadia-06.webp";
+import acadia07Thumb from "./thumbs/acadia-07.webp";
+import rainier00Thumb from "./thumbs/rainier-00.webp";
+import rainier01Thumb from "./thumbs/rainier-01.webp";
+import rainier09Thumb from "./thumbs/rainier-09.webp";
+import rainier16Thumb from "./thumbs/rainier-16.webp";
+import rainier20Thumb from "./thumbs/rainier-20.webp";
+import rainier26Thumb from "./thumbs/rainier-26.webp";
+import rainier31Thumb from "./thumbs/rainier-31.webp";
+import yellowstone19Thumb from "./thumbs/yellowstone-19.webp";
+import yellowstone31Thumb from "./thumbs/yellowstone-31.webp";
+import yellowstone39Thumb from "./thumbs/yellowstone-39.webp";
+import zion00Thumb from "./thumbs/zion-00.webp";
+import zion03Thumb from "./thumbs/zion-03.webp";
+import zion09Thumb from "./thumbs/zion-09.webp";
+import zion17Thumb from "./thumbs/zion-17.webp";
+import zion23Thumb from "./thumbs/zion-23.webp";
+import zion28Thumb from "./thumbs/zion-28.webp";
+import zion32Thumb from "./thumbs/zion-32.webp";
+import zion33Thumb from "./thumbs/zion-33.webp";
 import pack from "./pack.json";
 
-const sources: Record<string, typeof tipsooLake> = {
-  "tipsoo-lake": tipsooLake,
-  "acadia-01": acadia01,
-  "acadia-02": acadia02,
-  "acadia-06": acadia06,
-  "acadia-07": acadia07,
-  "rainier-00": rainier00,
-  "rainier-01": rainier01,
-  "rainier-09": rainier09,
-  "rainier-16": rainier16,
-  "rainier-20": rainier20,
-  "rainier-26": rainier26,
-  "rainier-31": rainier31,
-  "yellowstone-19": yellowstone19,
-  "yellowstone-31": yellowstone31,
-  "yellowstone-39": yellowstone39,
-  "zion-00": zion00,
-  "zion-03": zion03,
-  "zion-09": zion09,
-  "zion-17": zion17,
-  "zion-23": zion23,
-  "zion-28": zion28,
-  "zion-32": zion32,
-  "zion-33": zion33,
+type BundledImages = Readonly<{
+  image: typeof tipsooLake;
+  thumbnail: typeof tipsooLake;
+}>;
+const sources: Record<string, BundledImages> = {
+  "tipsoo-lake": { image: tipsooLake, thumbnail: tipsooLakeThumb },
+  "acadia-01": { image: acadia01, thumbnail: acadia01Thumb },
+  "acadia-02": { image: acadia02, thumbnail: acadia02Thumb },
+  "acadia-06": { image: acadia06, thumbnail: acadia06Thumb },
+  "acadia-07": { image: acadia07, thumbnail: acadia07Thumb },
+  "rainier-00": { image: rainier00, thumbnail: rainier00Thumb },
+  "rainier-01": { image: rainier01, thumbnail: rainier01Thumb },
+  "rainier-09": { image: rainier09, thumbnail: rainier09Thumb },
+  "rainier-16": { image: rainier16, thumbnail: rainier16Thumb },
+  "rainier-20": { image: rainier20, thumbnail: rainier20Thumb },
+  "rainier-26": { image: rainier26, thumbnail: rainier26Thumb },
+  "rainier-31": { image: rainier31, thumbnail: rainier31Thumb },
+  "yellowstone-19": { image: yellowstone19, thumbnail: yellowstone19Thumb },
+  "yellowstone-31": { image: yellowstone31, thumbnail: yellowstone31Thumb },
+  "yellowstone-39": { image: yellowstone39, thumbnail: yellowstone39Thumb },
+  "zion-00": { image: zion00, thumbnail: zion00Thumb },
+  "zion-03": { image: zion03, thumbnail: zion03Thumb },
+  "zion-09": { image: zion09, thumbnail: zion09Thumb },
+  "zion-17": { image: zion17, thumbnail: zion17Thumb },
+  "zion-23": { image: zion23, thumbnail: zion23Thumb },
+  "zion-28": { image: zion28, thumbnail: zion28Thumb },
+  "zion-32": { image: zion32, thumbnail: zion32Thumb },
+  "zion-33": { image: zion33, thumbnail: zion33Thumb },
 };
 
 export const offlineCatalog = pack.photos.map(
   ({ id, title, alt, source, portrait }) => {
-    const image = sources[id];
-    if (!image) throw new Error(`Missing bundled portrait: ${id}`);
+    const images = sources[id];
+    if (!images) throw new Error(`Missing bundled portrait: ${id}`);
     return {
       id,
       title,
       alt,
       credit: `${source.credit} · ${pack.publisher}`,
-      image,
+      ...images,
       progressKey: `catalog:${id}:${portrait.sha256}`,
       seed: Number.parseInt(portrait.sha256.slice(0, 8), 16) || 1,
     };

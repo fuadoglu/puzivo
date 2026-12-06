@@ -109,7 +109,7 @@ export default function OfflinePack() {
             }
           >
             <Image
-              source={item.image}
+              source={item.thumbnail}
               accessible={false}
               resizeMethod="resize"
               style={styles.cover}

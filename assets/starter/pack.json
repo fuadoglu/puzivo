@@ -27,6 +27,14 @@
         "height": 1440,
         "bytes": 327461,
         "mime": "image/jpeg"
+      },
+      "thumbnail": {
+        "file": "thumbs/tipsoo-lake.webp",
+        "sha256": "1b2649c9061593062ba16586c367df647e34c3d9f0e3155bf1c3d92128b2e10c",
+        "width": 270,
+        "height": 405,
+        "bytes": 25770,
+        "mime": "image/webp"
       }
     },
     {
@@ -57,6 +65,14 @@
         "bytes": 304734,
         "mime": "image/webp",
         "file": "pack/acadia-01.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/acadia-01.webp",
+        "sha256": "c878c85001a376dbd1ca1af076a849d2bd573d65dd0c51d420e5cf818d6176ee",
+        "width": 270,
+        "height": 405,
+        "bytes": 20334,
+        "mime": "image/webp"
       }
     },
     {
@@ -87,6 +103,14 @@
         "bytes": 359760,
         "mime": "image/webp",
         "file": "pack/acadia-02.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/acadia-02.webp",
+        "sha256": "238c9d81cbfbf17ed2876737b1cdaf15caad50713720d08bd135b546453cfa0a",
+        "width": 270,
+        "height": 405,
+        "bytes": 33326,
+        "mime": "image/webp"
       }
     },
     {
@@ -117,6 +141,14 @@
         "bytes": 295438,
         "mime": "image/webp",
         "file": "pack/acadia-06.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/acadia-06.webp",
+        "sha256": "f18ea31f47b55715800ad291852af6be6805ec5f366b062daa4fd10b5dece683",
+        "width": 270,
+        "height": 405,
+        "bytes": 20190,
+        "mime": "image/webp"
       }
     },
     {
@@ -147,6 +179,14 @@
         "bytes": 260420,
         "mime": "image/webp",
         "file": "pack/acadia-07.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/acadia-07.webp",
+        "sha256": "251ef7b39fcec3a11d19fceeb49a4d82ba949ec6b00362262b6a723966727315",
+        "width": 270,
+        "height": 405,
+        "bytes": 26296,
+        "mime": "image/webp"
       }
     },
     {
@@ -177,6 +217,14 @@
         "bytes": 346266,
         "mime": "image/webp",
         "file": "pack/rainier-00.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/rainier-00.webp",
+        "sha256": "7ae4716baa6c5bd7ea4b6169b4f25905a2949fa0faa4255def8a9baaad23ce6f",
+        "width": 270,
+        "height": 405,
+        "bytes": 35296,
+        "mime": "image/webp"
       }
     },
     {
@@ -207,6 +255,14 @@
         "bytes": 299424,
         "mime": "image/webp",
         "file": "pack/rainier-01.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/rainier-01.webp",
+        "sha256": "2bac81e63740a31211b26214288919a81c49177ddefa682d7171fdf6f71d6137",
+        "width": 270,
+        "height": 405,
+        "bytes": 20976,
+        "mime": "image/webp"
       }
     },
     {
@@ -237,6 +293,14 @@
         "bytes": 282372,
         "mime": "image/webp",
         "file": "pack/rainier-09.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/rainier-09.webp",
+        "sha256": "7b913b21855d6d8fe06a0896f8b8deecd955b507b6638f7035e952be670c8c14",
+        "width": 270,
+        "height": 405,
+        "bytes": 19722,
+        "mime": "image/webp"
       }
     },
     {
@@ -267,6 +331,14 @@
         "bytes": 266964,
         "mime": "image/webp",
         "file": "pack/rainier-16.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/rainier-16.webp",
+        "sha256": "58e44bd9062f2323162f39c3e0cbfc90ec8c8268a37de78e3d94311aa520b8ab",
+        "width": 270,
+        "height": 405,
+        "bytes": 12678,
+        "mime": "image/webp"
       }
     },
     {
@@ -297,6 +369,14 @@
         "bytes": 353978,
         "mime": "image/webp",
         "file": "pack/rainier-20.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/rainier-20.webp",
+        "sha256": "4ff825d99b95da0e253923a14d42687b440a0cd42487a49810953d96340cd3d0",
+        "width": 270,
+        "height": 405,
+        "bytes": 30772,
+        "mime": "image/webp"
       }
     },
     {
@@ -327,6 +407,14 @@
         "bytes": 307426,
         "mime": "image/webp",
         "file": "pack/rainier-26.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/rainier-26.webp",
+        "sha256": "6f9344d8dbeb6e80c7ca7322647944dd7dab134c2a37f24fb7c5c2d437f557f9",
+        "width": 270,
+        "height": 405,
+        "bytes": 30058,
+        "mime": "image/webp"
       }
     },
     {
@@ -357,6 +445,14 @@
         "bytes": 128604,
         "mime": "image/webp",
         "file": "pack/rainier-31.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/rainier-31.webp",
+        "sha256": "55c395469dfdf8ac26d40ebbdd9f78d912e055610e0d07316811b302c69ee3aa",
+        "width": 270,
+        "height": 405,
+        "bytes": 7488,
+        "mime": "image/webp"
       }
     },
     {
@@ -387,6 +483,14 @@
         "bytes": 94996,
         "mime": "image/webp",
         "file": "pack/yellowstone-19.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/yellowstone-19.webp",
+        "sha256": "8acf09740097ba15824537b3d94dd259939f525581c56535173f2aef63318507",
+        "width": 270,
+        "height": 405,
+        "bytes": 7180,
+        "mime": "image/webp"
       }
     },
     {
@@ -417,6 +521,14 @@
         "bytes": 210018,
         "mime": "image/webp",
         "file": "pack/yellowstone-31.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/yellowstone-31.webp",
+        "sha256": "aebfd8c49b08cbb15422afa461b66085cf20df7faa03dfa7f399a1a59a6e4238",
+        "width": 270,
+        "height": 405,
+        "bytes": 15908,
+        "mime": "image/webp"
       }
     },
     {
@@ -447,6 +559,14 @@
         "bytes": 239840,
         "mime": "image/webp",
         "file": "pack/yellowstone-39.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/yellowstone-39.webp",
+        "sha256": "8070aec356f3d4886d09d5e1250aebd52e5f4a145159a178de1e5009e1ddf7f7",
+        "width": 270,
+        "height": 405,
+        "bytes": 17956,
+        "mime": "image/webp"
       }
     },
     {
@@ -477,6 +597,14 @@
         "bytes": 181730,
         "mime": "image/webp",
         "file": "pack/zion-00.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/zion-00.webp",
+        "sha256": "f5745423beb15bf760d24ca239246243c2f124b29390019faf42a9c447701728",
+        "width": 270,
+        "height": 405,
+        "bytes": 13134,
+        "mime": "image/webp"
       }
     },
     {
@@ -507,6 +635,14 @@
         "bytes": 355106,
         "mime": "image/webp",
         "file": "pack/zion-03.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/zion-03.webp",
+        "sha256": "6b38e5033eaaf690ee9c89df1be01a64194dc689f21a0b716e99f59fd9c4f7a7",
+        "width": 270,
+        "height": 405,
+        "bytes": 21736,
+        "mime": "image/webp"
       }
     },
     {
@@ -537,6 +673,14 @@
         "bytes": 96084,
         "mime": "image/webp",
         "file": "pack/zion-09.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/zion-09.webp",
+        "sha256": "89abd12f5ac7a31e6b53f4f22fcbff4bcc5e9f28a6977cde1228ee8471764f64",
+        "width": 270,
+        "height": 405,
+        "bytes": 8080,
+        "mime": "image/webp"
       }
     },
     {
@@ -567,6 +711,14 @@
         "bytes": 338526,
         "mime": "image/webp",
         "file": "pack/zion-17.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/zion-17.webp",
+        "sha256": "105d4c54539c4b34a1875f1f9a8027c595646421d9534387f368e4889b617adc",
+        "width": 270,
+        "height": 405,
+        "bytes": 33324,
+        "mime": "image/webp"
       }
     },
     {
@@ -597,6 +749,14 @@
         "bytes": 245356,
         "mime": "image/webp",
         "file": "pack/zion-23.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/zion-23.webp",
+        "sha256": "9e3c780d7b11bb2c94f84a871738a6447e30a74e7651239643c29404738d174b",
+        "width": 270,
+        "height": 405,
+        "bytes": 25162,
+        "mime": "image/webp"
       }
     },
     {
@@ -627,6 +787,14 @@
         "bytes": 294056,
         "mime": "image/webp",
         "file": "pack/zion-28.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/zion-28.webp",
+        "sha256": "fb950c322fa19591d4be61783631aada411b539d2dbc50edfaf0f0210383ead8",
+        "width": 270,
+        "height": 405,
+        "bytes": 25276,
+        "mime": "image/webp"
       }
     },
     {
@@ -657,6 +825,14 @@
         "bytes": 342054,
         "mime": "image/webp",
         "file": "pack/zion-32.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/zion-32.webp",
+        "sha256": "1417dc161b24120405a0b0dce66d0d05cd426d485d4a85cb5eb2915f775a57ce",
+        "width": 270,
+        "height": 405,
+        "bytes": 25522,
+        "mime": "image/webp"
       }
     },
     {
@@ -687,6 +863,14 @@
         "bytes": 357932,
         "mime": "image/webp",
         "file": "pack/zion-33.webp"
+      },
+      "thumbnail": {
+        "file": "thumbs/zion-33.webp",
+        "sha256": "c12198a7b66e612508bf98872f7ae3855cc8152af75c45932a01fc89befb137d",
+        "width": 270,
+        "height": 405,
+        "bytes": 20750,
+        "mime": "image/webp"
       }
     }
   ]

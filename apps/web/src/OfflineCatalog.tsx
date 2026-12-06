@@ -34,7 +34,7 @@ export function OfflineCatalog({
               onClick={() => onSelect(photo)}
             >
               <img
-                src={photo.image}
+                src={photo.thumbnail}
                 alt=""
                 width="120"
                 height="180"
