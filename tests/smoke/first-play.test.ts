@@ -149,40 +149,58 @@ test("drag outside cancels, a valid drag swaps once, and keyboard moves can fini
   await expect(page.getByRole("button", { name: "Play again" })).toBeFocused();
 });
 
-test("small-screen hand controls position a smaller board without changing its tiles", async ({
-  browser,
-}) => {
-  const context = await browser.newContext({
-    hasTouch: true,
-    isMobile: true,
-    viewport: { width: 320, height: 670 },
+for (const direction of ["ltr", "rtl"]) {
+  test(`small-screen hand controls preserve physical placement in ${direction}`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      hasTouch: true,
+      isMobile: true,
+      viewport: { width: 320, height: 670 },
+    });
+    try {
+      const page = await context.newPage();
+      await page.goto(origin);
+      const board = page.getByRole("region", { name: "Photo puzzle" });
+      await expect(board).toBeVisible();
+      await page.locator("html").evaluate((html, value) => {
+        html.dir = value;
+      }, direction);
+      const controls = page.locator(".board-controls");
+      const initialPosition = await board.boundingBox();
+      if (!initialPosition) throw new Error("Missing board");
+      await page.getByRole("button", { name: "Compact board" }).tap();
+      const lowerRight = await board.boundingBox();
+      const rightControls = await controls.boundingBox();
+      if (!lowerRight || !rightControls)
+        throw new Error("Missing compact board or controls");
+      expect(lowerRight.width).toBeLessThan(initialPosition.width);
+      expect(lowerRight.y).toBeGreaterThan(initialPosition.y);
+      await page.getByRole("button", { name: "Use left-hand layout" }).tap();
+      const lowerLeft = await board.boundingBox();
+      const leftControls = await controls.boundingBox();
+      if (!lowerLeft || !leftControls)
+        throw new Error("Missing compact board or controls");
+      expect(lowerLeft.x).toBeLessThan(lowerRight.x);
+      expect(leftControls.x).toBeLessThan(rightControls.x);
+      expect(lowerLeft.width / 2).toBeGreaterThanOrEqual(48);
+      const [first, second] = await Promise.all([
+        piece(page, 0).boundingBox(),
+        piece(page, 1).boundingBox(),
+      ]);
+      if (!first || !second) throw new Error("Missing tile");
+      expect(first.x).toBeLessThan(second.x);
+      expect(await boardPieces(page)).toEqual(initial);
+      await piece(page, 1).tap();
+      await piece(page, 2).tap();
+      await expect
+        .poll(() => boardPieces(page))
+        .toEqual(["0", "1", "3", "4", "2", "5"]);
+    } finally {
+      await context.close();
+    }
   });
-  try {
-    const page = await context.newPage();
-    await page.goto(origin);
-    const board = page.getByRole("region", { name: "Photo puzzle" });
-    const initialPosition = await board.boundingBox();
-    if (!initialPosition) throw new Error("Missing board");
-    await page.getByRole("button", { name: "Compact board" }).tap();
-    const lowerRight = await board.boundingBox();
-    if (!lowerRight) throw new Error("Missing compact board");
-    expect(lowerRight.width).toBeLessThan(initialPosition.width);
-    expect(lowerRight.y).toBeGreaterThan(initialPosition.y);
-    await page.getByRole("button", { name: "Use left-hand layout" }).tap();
-    const lowerLeft = await board.boundingBox();
-    if (!lowerLeft) throw new Error("Missing compact board");
-    expect(lowerLeft.x).toBeLessThan(lowerRight.x);
-    expect(lowerLeft.width / 2).toBeGreaterThanOrEqual(48);
-    expect(await boardPieces(page)).toEqual(initial);
-    await piece(page, 1).tap();
-    await piece(page, 2).tap();
-    await expect
-      .poll(() => boardPieces(page))
-      .toEqual(["0", "1", "3", "4", "2", "5"]);
-  } finally {
-    await context.close();
-  }
-});
+}
 
 test("reloading after an interrupted IndexedDB write restores only the committed move", async ({
   context,

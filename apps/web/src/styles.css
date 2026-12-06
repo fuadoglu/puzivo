@@ -123,17 +123,6 @@ button {
   touch-action: none;
 }
 
-/* Keep the game coordinates physical when the surrounding layout changes direction. */
-.game[data-hand="left"] .board,
-.game[data-hand="left"] .board-controls {
-  align-self: flex-start;
-}
-
-.game[data-hand="right"] .board,
-.game[data-hand="right"] .board-controls {
-  align-self: flex-end;
-}
-
 .game[data-compact="true"] {
   min-block-size: calc(100dvh - 3.5rem);
 }
@@ -152,6 +141,21 @@ button {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-block-start: 0.75rem;
+}
+
+/* Convert the physical hand preference to the page's logical alignment. */
+.game[data-hand="left"],
+:root[dir="rtl"] .game[data-hand="right"] {
+  --hand-alignment: flex-start;
+}
+
+.game[data-hand="right"],
+:root[dir="rtl"] .game[data-hand="left"] {
+  --hand-alignment: flex-end;
+}
+
+.game[data-hand] :is(.board, .board-controls) {
+  align-self: var(--hand-alignment);
 }
 
 .piece {
