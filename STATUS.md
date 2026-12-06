@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-07 web system contrast
+
+The web board keeps its photograph and two-tone seams in forced-colors and increased-contrast modes. It distinguishes keyboard focus, selection and the drag target by outline shape and underlines pressed controls. Chromium passed 23 cases and WebKit passed 21, including offline keyboard and drag moves. The latest targeted iOS simulator release is still testing first play. Physical P03-002 and provider-account P01-003 remain open. Verified progress is 21 of 59 tasks (35.6%). [Contrast evidence](reports/verification/2026-12-06-player-appearance.md#web-system-contrast) · [Targeted iOS job](https://github.com/fuadoglu/puzivo/actions/runs/47701565654/job/146246563560).
+
 ## 2026-12-07 compact web photo grids
 
 In a 320 × 480 touch viewport with 150% text, the compact 24-piece web photo grid previously had 36-pixel tiles. All three photo grids now retain at least 48-pixel tiles in both writing directions and hand layouts at this viewport size. They keep square tiles, the selected preview proportions and working offline swaps. Chromium passed 21 cases and WebKit passed 19. Physical P03-002 and provider-account P01-003 remain open. Verified progress is 21 of 59 tasks (35.6%). [Browser verification](reports/verification/2026-12-07-web-text-reflow.md#compact-local-photo-grids).
