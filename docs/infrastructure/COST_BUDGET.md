@@ -29,7 +29,7 @@ Copy current usage and its applicable limit from the same PUZIVO project or acco
 }
 ```
 
-Use integer units. When the dashboard shows fractions, scale both usage and limit with the same precision. For example, use bytes for fractional gigabytes. Use the provider's figures and reporting period as the source of the conversion. Include only thresholds for alerts whose enabled status and matching period or delivery route you verified. Omit `enabledAlerts` when the alert settings were unavailable. Use `[]` after confirming there are no enabled rules for the three thresholds.
+Use integer units. When the dashboard shows fractions, scale both usage and limit with the same precision. For example, use bytes for fractional gigabytes. Use the provider's figures and reporting period as the source of the conversion. Include a threshold only after verifying that the alert is enabled, uses the matching measurement period, and has a delivery route. Omit `enabledAlerts` when the alert settings were unavailable. Use `[]` after confirming there are no enabled rules for the three thresholds.
 
 | Metric | Measurement to enter |
 | --- | --- |
