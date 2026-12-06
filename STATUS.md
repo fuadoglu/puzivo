@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 native reruns and localization
+
+Twenty of 59 tasks are verified (33.9%). The [50% execution plan](plans/MILESTONE-50.md) tracks the route to 30. Native photo acceptance is running again after corrections to the iOS development launch prompt and Android build dependency retrieval. The shared locale matcher and English web startup passed local checks. WebKit also passed a fix for cancelling a drag when focus leaves the board. P04-001 still needs persistence, native and catalog coverage. P03-002 still needs the physical iPhone and Android trials. [Native reruns](https://github.com/fuadoglu/puzivo/actions/runs/47618558378) · [Portable verification](reports/verification/2026-12-06-locale-resolution.md).
+
 ## 2026-12-06 local photo checkpoint
 
 Twenty of 59 tasks are verified (33.9%). **P11-001 is in progress.** Local photo selection, cropping, solving and return to the saved starter passed in Chromium and WebKit with zero HTTP requests during the photo mode. Android and iOS system picker scenarios are queued. The UGC and ads gates stay in force. [Local photo verification](reports/verification/2026-12-06-local-photo.md).

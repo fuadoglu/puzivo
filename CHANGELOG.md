@@ -2,9 +2,13 @@
 
 ## Unreleased
 
+- Added shared locale resolution for the shipped web language and verified offline first play with an Arabic device language. Fixed Escape drag cancellation when WebKit moves focus outside the board.
+
+- Updated native CI to confirm the iOS development launcher prompt and verify the pinned Gradle plugin artifacts on the Android retry path.
+
 - Added local photo selection, a portrait crop and difficulty choices to offline Relax. The photo round is separate from the saved starter.
 
-- Persisted local starter moves atomically in IndexedDB and native SQLite. Verified crash recovery in Chromium and against the native storage statements in SQLite. Native app relaunch verification is pending.
+- Persisted local starter moves atomically in IndexedDB and native SQLite. Verified Chromium crash recovery and offline relaunch on iOS and Android virtual devices.
 
 - Added one-finger drag, a drop target preview, and adjustable board placement to first play. Kept tap and keyboard controls. The physical-device usability check remains open.
 
