@@ -87,6 +87,79 @@ test("system appearance changes preserve the board and keep enlarged RTL control
   }
 });
 
+for (const mode of ["forced colors", "more contrast"] as const) {
+  test(`offline puzzle cues remain distinct with ${mode}`, async ({
+    page,
+    context,
+  }) => {
+    await page.goto(origin);
+    await page.waitForFunction(
+      () => navigator.serviceWorker.controller !== null,
+    );
+    await context.setOffline(true);
+
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({
+        colorScheme,
+        forcedColors: mode === "forced colors" ? "active" : "none",
+        contrast: mode === "more contrast" ? "more" : "no-preference",
+      });
+      const query =
+        mode === "forced colors"
+          ? "(forced-colors: active)"
+          : "(prefers-contrast: more)";
+      expect(
+        await page.evaluate((media) => matchMedia(media).matches, query),
+      ).toBe(true);
+      for (const edge of ["right", "bottom"] as const) {
+        const tile = page.locator(`.piece[data-seam-${edge}="true"]`).first();
+        const seams = await tile.evaluate((node, side) => {
+          const outer = getComputedStyle(node, "::before");
+          const inner = getComputedStyle(node, "::after");
+          return [outer, inner].map((style) => ({
+            width: style.getPropertyValue(`border-${side}-width`),
+            color: style.getPropertyValue(`border-${side}-color`),
+          }));
+        }, edge);
+        expect(seams.map((seam) => seam.width)).toEqual(["1px", "1px"]);
+        expect(seams[0]?.color).not.toBe(seams[1]?.color);
+      }
+      await expect(piece(page, 1)).toHaveCSS("background-image", /^url\(/);
+      expect(await boardPieces(page)).toEqual(initial);
+    }
+
+    const compact = page.getByRole("button", { name: "Compact board" });
+    await expect(compact).toHaveCSS("text-decoration-line", "none");
+    await compact.press("Space");
+    await expect(compact).toHaveAttribute("aria-pressed", "true");
+    await expect(compact).toHaveCSS("text-decoration-line", "underline");
+
+    const source = piece(page, 1);
+    const destination = piece(page, 2);
+    await source.press("Enter");
+    await expect(source).toHaveAttribute("aria-pressed", "true");
+    await destination.focus();
+    await expect(source).toHaveCSS("outline-style", "solid");
+    await expect(destination).toHaveCSS("outline-style", "double");
+    await expect(destination).toHaveCSS("outline-offset", "-4px");
+    await destination.press("Space");
+    await expect(source).toHaveAttribute("data-piece", "1");
+
+    const from = await source.boundingBox();
+    const to = await destination.boundingBox();
+    if (!from || !to) throw new Error("Missing piece bounds");
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, {
+      steps: 8,
+    });
+    await expect(destination).toHaveAttribute("data-target", "true");
+    await expect(destination).toHaveCSS("outline-style", "dashed");
+    await page.mouse.up();
+    await expect.poll(() => boardPieces(page)).toEqual(initial);
+  });
+}
+
 for (const direction of ["ltr", "rtl"]) {
   test(`the offline curated puzzle reflows at 200% text in ${direction}`, async ({
     browser,

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kept photo puzzle seams and control states distinct when the browser uses forced colors or increased contrast.
+
 - Preserved 48-pixel touch targets on compact web photo puzzles when the screen width allows, including 24-piece rounds on short screens with enlarged text.
 
 - Kept the native offline catalog playable when the automatic resume marker is unavailable, with a separate notice about automatic resume.

@@ -205,6 +205,47 @@ button {
   outline: 3px double var(--photo-focus);
 }
 
+@media (prefers-contrast: more), (forced-colors: active) {
+  .button[aria-pressed="true"] {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.15em;
+  }
+
+  .piece {
+    box-shadow: none;
+  }
+
+  /* Use the system foreground and background on both lines of each seam. */
+  .piece::before,
+  .piece::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-inline-end: calc(var(--right) / 2) solid CanvasText;
+    border-block-end: calc(var(--bottom) / 2) solid CanvasText;
+  }
+
+  .piece::after {
+    inset-inline-end: calc(var(--right) / 2);
+    inset-block-end: calc(var(--bottom) / 2);
+    border-color: Canvas;
+  }
+
+  .piece:is([aria-pressed="true"], :focus-visible, [data-target="true"]) {
+    outline-color: Highlight;
+    outline-offset: -4px;
+  }
+
+  .piece:focus-visible {
+    outline-width: 4px;
+  }
+
+  .piece[data-target="true"] {
+    outline-style: dashed;
+  }
+}
+
 .picture {
   width: 100%;
   height: 100%;
