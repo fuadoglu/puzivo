@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "revision": "7235ab504ada9ccdd23ecc85fa6675dacc5af7f2",
+  "environment": "macOS 27.2.1, Node 24.22.2, Playwright 1.65.2, Expo 58.1.1, Vite 8.4.1",
+  "checks": [
+    {
+      "id": "player-palette-contrast",
+      "command": "node --test scripts/player-palette.test.mjs",
+      "result": "Both palettes passed the named 4.5:1 text and 3:1 interactive boundary and focus contrast pairs. The shared touch minimum is 48 units.",
+      "subjects": ["P04-002", "AT-L10N-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "player-appearance-web",
+      "command": "pnpm test:browser; pnpm test:browser --browser=webkit tests/smoke/first-play.test.ts tests/smoke/offline-update.test.ts tests/smoke/local-photo.test.ts --grep-invert 'interrupted IndexedDB write'",
+      "result": "Chromium passed 15 cases and WebKit passed 11. Both engines changed appearance offline, preserved the saved board and retained reachable controls at a 320-pixel viewport with enlarged RTL labels. Catalog navigation scrolled to and focused the heading.",
+      "subjects": ["P04-002", "AT-L10N-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added shared light and dark player palettes that follow system appearance. Web puzzle navigation now reveals and focuses the next screen heading.
+
 - Added the owner-approved 23-photo starter pack to Relax on web and mobile. Each curated puzzle saves separately and reopens on the same board.
 
 - Bounded the web starter cache per release. A partial or mixed update preserves the active release and saved board. A later online visit can restore an evicted starter cache.

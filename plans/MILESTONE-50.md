@@ -61,3 +61,5 @@ The development smoke now handles the exact launch prompt on iOS. The Android wo
 2026-12-06. Completed the current player message drafts for all 30 candidate locales. Automated tests passed for key coverage and release exclusion. Native and linguistic review and the original task prerequisites remain in place. [Coverage evidence](../reports/verification/2026-12-06-locale-draft-expansion.md).
 
 2026-12-06. The Android release catalog test now has verified network-off play and restore evidence. The catalog browser tests also passed using smaller gallery previews. The native iOS catalog and P03 device criteria remain open. [Pack verification](../reports/verification/2026-12-06-offline-starter-pack.md).
+
+2026-12-06. Added shared system appearance, contrast checks and a narrow offline RTL browser regression. Expo and browser builds passed. Both native appearance use and the P03 device criteria are still required before acceptance. [Appearance verification](../reports/verification/2026-12-06-player-appearance.md).

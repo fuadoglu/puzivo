@@ -178,7 +178,9 @@
       "requirement": "PUZ-L10N-002",
       "criteria": "Visual regression on phone sizes, long labels and RTL; no hidden controls.",
       "status": "NOT_VERIFIED",
-      "evidence": []
+      "evidence": [
+        "reports/verification/p04-player-appearance-2026-12-06.json"
+      ]
     },
     {
       "id": "AT-L10N-003",

@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 player appearance
+
+The player UI follows the system appearance on web and mobile source builds. Shared light and dark palettes passed contrast checks, and the browser tests preserve the saved board when appearance switches offline. The catalog also opens at its heading with keyboard focus after a screen change. P04-002 is in progress pending native and physical acceptance. [Appearance verification](reports/verification/2026-12-06-player-appearance.md).
+
 ## 2026-12-06 iOS replay checkpoint
 
 iOS development passed on the iPhone 17 simulator. The release build came up offline and completed Tipsoo Lake. The replay action opened the local photo setup and prevented the remaining picker scenario from running. The replay button now sits in a separate safe-area control and the test waits for the reset board. The correction is on PR #2 and requires native re-verification. [Failure analysis](plans/P11-001.md) · [New release matrix](https://github.com/fuadoglu/puzivo/actions/runs/47635792121).
