@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 local photo checkpoint
+
+Twenty of 59 tasks are verified (33.9%). **P11-001 is in progress.** Local photo selection, cropping, solving and return to the saved starter passed in Chromium and WebKit with zero HTTP requests during the photo mode. Android and iOS system picker scenarios are queued. The UGC and ads gates stay in force. [Local photo verification](reports/verification/2026-12-06-local-photo.md).
+
 ## 2026-12-06 autosave checkpoint
 
 Twenty of 59 tasks are verified (33.9%). **P05-001 is verified.** Chromium and SQLite recovered the last committed state after forced interruption. Android and iOS both passed a clean release install, offline first play and relaunch with the newer saved board intact. The physical gesture acceptance remains open. P11-001 local photo play is next. [Autosave verification](reports/verification/2026-12-06-starter-autosave.md).

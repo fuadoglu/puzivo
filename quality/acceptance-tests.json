@@ -430,7 +430,14 @@
       "requirement": "PUZ-PRIVATE-001",
       "criteria": "Network inspection confirms zero private photo traffic in local mode.",
       "status": "NOT_VERIFIED",
-      "evidence": []
+      "requiredChecks": [
+        "local-photo-browser-privacy",
+        "local-photo-ios-offline",
+        "local-photo-android-offline"
+      ],
+      "evidence": [
+        "reports/verification/p11-local-photo-2026-12-06.json"
+      ]
     },
     {
       "id": "AT-PRIVATE-002",

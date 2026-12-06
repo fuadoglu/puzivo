@@ -461,7 +461,7 @@
       "task": "P11-001",
       "test": "AT-PRIVATE-001",
       "priority": "MUST",
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "PUZ-PRIVATE-002",

@@ -963,8 +963,15 @@
       "acceptanceTests": [
         "AT-PRIVATE-001"
       ],
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "status": "IN_PROGRESS",
+      "requiredChecks": [
+        "local-photo-browser-privacy",
+        "local-photo-ios-offline",
+        "local-photo-android-offline"
+      ],
+      "evidence": [
+        "reports/verification/p11-local-photo-2026-12-06.json"
+      ],
       "spec": "docs/product/MEDIA.md"
     },
     {
