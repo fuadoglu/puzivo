@@ -2,7 +2,7 @@
 
 ## 2026-12-07 release launch diagnostics
 
-The integrated iOS development and both Android jobs passed on `08430a8`. On the newer draft head `c4b48c3`, Android development, offline catalog recovery and local-photo play passed. Its first-play suite failed before the initial launch completed and did not produce the diagnostic artifact. The scoped correction keeps console and Maestro diagnostics on failure. Its Android release rerun passed all three clean offline scenarios on the same app source. Physical P03-002 and provider-account P01-003 still determine the next registry advances. [Verification log](reports/verification/2026-12-06-checkpoint-audit.md#release-launch-diagnostics) · [Scoped Android rerun](https://github.com/fuadoglu/puzivo/actions/runs/47696755654).
+Both development and both clean offline release jobs passed on integrated source `08430a8`. On the newer draft head `c4b48c3`, both development jobs passed. The Android release fixture passed offline catalog recovery and local-photo play but failed before the initial first-play launch completed and saved no diagnostic artifact. The scoped correction keeps console and Maestro diagnostics on failure. Its Android release rerun passed all three clean offline scenarios on the same app source. The newer iOS release rerun has its own result pending. Physical P03-002 and provider-account P01-003 still determine the next registry advances. [Verification log](reports/verification/2026-12-06-checkpoint-audit.md#release-launch-diagnostics) · [Integrated native jobs](https://github.com/fuadoglu/puzivo/actions/runs/47692165244) · [Scoped Android rerun](https://github.com/fuadoglu/puzivo/actions/runs/47696755654).
 
 ## 2026-12-06 second touch during a web puzzle drag
 
