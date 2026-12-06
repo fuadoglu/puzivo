@@ -314,6 +314,61 @@ test("drag outside cancels, a valid drag swaps once, and keyboard moves can fini
   await expect(page.getByRole("button", { name: "Play again" })).toBeFocused();
 });
 
+test("a second touch outside the board cancels a drag and preserves the selected tile", async ({
+  browser,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "Uses Chromium's touch input protocol");
+  const context = await browser.newContext({
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 320, height: 670 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(origin);
+    await piece(page, 0).tap();
+    await expect(piece(page, 0)).toHaveAttribute("aria-pressed", "true");
+
+    const from = await piece(page, 1).boundingBox();
+    const to = await piece(page, 2).boundingBox();
+    if (!from || !to) throw new Error("Missing piece bounds");
+    const start = {
+      id: 1,
+      x: from.x + from.width / 2,
+      y: from.y + from.height / 2,
+    };
+    const target = { id: 1, x: to.x + to.width / 2, y: to.y + to.height / 2 };
+    const outside = { id: 2, x: 2, y: 2 };
+    const input = await context.newCDPSession(page);
+    await input.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [start],
+    });
+    await input.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: [target],
+    });
+    await expect(piece(page, 2)).toHaveAttribute("data-target", "true");
+    await input.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [target, outside],
+    });
+    await expect(piece(page, 2)).toHaveAttribute("data-target", "false");
+    await input.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    expect(await boardPieces(page)).toEqual(initial);
+    await expect(piece(page, 0)).toHaveAttribute("aria-pressed", "true");
+
+    await piece(page, 0).tap();
+    await expect(piece(page, 0)).toHaveAttribute("aria-pressed", "false");
+  } finally {
+    await context.close();
+  }
+});
+
 for (const direction of ["ltr", "rtl"]) {
   test(`small-screen hand controls preserve physical placement in ${direction}`, async ({
     browser,

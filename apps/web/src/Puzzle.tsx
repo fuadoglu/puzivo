@@ -106,17 +106,34 @@ export function Puzzle({
   }, [solved]);
 
   useEffect(() => {
-    function cancelDrag(event: KeyboardEvent) {
-      if (event.key !== "Escape" || !gesture.current) return;
+    function cancelDrag() {
       gesture.current = null;
       setHighlight(null);
       suppressClick.current = true;
+    }
+
+    function cancelOnEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape" || !gesture.current) return;
+      cancelDrag();
       event.preventDefault();
     }
 
+    function cancelOnAdditionalPointer(event: globalThis.PointerEvent) {
+      if (!event.isPrimary && gesture.current) cancelDrag();
+    }
+
     // A pointer press on a button can move focus outside the board in WebKit.
-    window.addEventListener("keydown", cancelDrag);
-    return () => window.removeEventListener("keydown", cancelDrag);
+    window.addEventListener("keydown", cancelOnEscape);
+    // The second finger can land outside the board while the first is captured.
+    window.addEventListener("pointerdown", cancelOnAdditionalPointer, true);
+    return () => {
+      window.removeEventListener("keydown", cancelOnEscape);
+      window.removeEventListener(
+        "pointerdown",
+        cancelOnAdditionalPointer,
+        true,
+      );
+    };
   }, []);
 
   function clearGesture(id: number) {
@@ -126,15 +143,8 @@ export function Puzzle({
   }
 
   function handlePointerDown(event: PointerEvent<HTMLElement>) {
-    if (!event.isPrimary) {
-      const active = gesture.current;
-      if (active) {
-        clearGesture(active.id);
-        suppressClick.current = true;
-      }
+    if (!event.isPrimary || blocked || solved || preview || event.button !== 0)
       return;
-    }
-    if (blocked || solved || preview || event.button !== 0) return;
     const source = cellAt(event, columns, rows);
     if (source === null) return;
     suppressClick.current = false;

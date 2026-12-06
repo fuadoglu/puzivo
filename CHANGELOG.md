@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Cancelled a web puzzle drag when a second finger lands outside the board. The selected tile and board stay in place.
+
 - Kept the solved image, storage warning and replay available when a curated puzzle can only run in memory. The saved-round completion message now follows the shared session state on web and mobile.
 
 - Added a local benchmark that measures the first playable web tile, starter cache readiness and offline reload on a production build.
