@@ -1,0 +1,16 @@
+def repositoryPath = System.getenv("PUZIVO_FOOJAY_REPOSITORY")
+if (repositoryPath == null || !new File(repositoryPath).isDirectory()) {
+    throw new GradleException("The verified local Foojay repository is missing")
+}
+
+gradle.beforeSettings { settings ->
+    settings.pluginManagement.repositories.maven {
+        name = "PuzivoVerifiedFoojay"
+        url = new File(repositoryPath).toURI()
+        content {
+            includeVersion("org.gradle.toolchains.foojay-resolver-convention",
+                    "org.gradle.toolchains.foojay-resolver-convention.gradle.plugin", "1.0.0")
+            includeVersion("org.gradle.toolchains", "foojay-resolver", "1.0.0")
+        }
+    }
+}

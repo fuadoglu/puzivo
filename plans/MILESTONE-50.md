@@ -1,0 +1,37 @@
+# PUZIVO 50% execution plan
+
+## Acceptance
+
+Confirm at least 30 of the 59 registered tasks using their recorded acceptance criteria. The registry, requirements and acceptance test records must agree. For every newly verified task, check that machine evidence names an actual source revision and that required prerequisite tasks are verified. Push verified changes to the existing draft PR. Calculate the result again from the registry on the pushed head.
+
+## Baseline and delivery order
+
+Started 2026-12-06 with 20 of 59 verified on `bbbeb75373765e144d3742da6cc93d4d0230969d`. The following ten tasks form a complete path to 30. P01-003 is an independent alternative when project account evidence arrives. Continue from the first row with satisfied prerequisites. The quality gates in `quality/gates.json` retain their own criteria.
+
+| Task | Deliverable and proof | External dependency |
+| --- | --- | --- |
+| P11-001 | Local photo selection, portrait crop, solve and return to saved starter. Verify real picker/solve on both native platforms and zero photo HTTP traffic online and offline in Chromium and WebKit. | Native CI runners. |
+| P03-002 | Drag, target preview, one-handed layout and safe cancellation. Record left- and right-hand trials on small physical devices, including outside drops. | Physical iPhone and Android access. |
+| P03-003 | Persist the final board before celebration. Offer voluntary next, share or exit and verify relaunch and no forced transition. | P03-002; P05-001 already verified. |
+| P03-004 | Play, Compete and Profile navigation with clear empty and failure states. Observe first-run task discovery without coaching. | P03-003; participants for usability acceptance. |
+| P03-005 | Font scaling, contrast, RTL, reduced motion and labelled controls. Test VoiceOver, TalkBack and hand use on named devices. | P03-004; named physical devices. |
+| P04-001 | Manual, ordered device, country and English locale resolution. Validate BCP 47, separate geo state, and 30 candidate key sets. | Portable resolver work is separable. Final implementation and promotion follow the registry and the P04-001 plan. |
+| P04-002 | Share light/dark, semantic tokens, touch targets and safe-area layouts. Run phone-size, long-label and RTL visual regressions. | P03 accessibility and P04-001. |
+| P04-003 | Review real translations, ICU plurals and date and number formatting. Enable only locales with coverage and linguistic evidence. | P04-002; reviewers for affected locales. |
+| P05-002 | Bundle 20–30 licensed portrait images with rights and version records. Enforce bounded cache eviction and preserve the active puzzle offline. | P03 acceptance, P05-001, and cleared asset rights. |
+| P05-003 | Add durable outbox, idempotent retries and versioned conflict handling. Verify network interruption, duplicate requests and score isolation. | P05-002 and existing API boundaries. |
+
+P01-003 needs read-only project quota and alert evidence for the intended provider accounts. Gather account-specific values without creating resources or changing billing. Keep the release approval, moderation/upload and advertising gates active.
+
+## Work and verification
+
+1. Recheck live GitHub jobs on the current head. Diagnose the exact failing or incomplete native step. Test the correction without widening app permissions.
+2. Run `node scripts/validate-foundation.mjs`, `node --test scripts/foundation.test.mjs`, `pnpm check`, and the applicable browser, native, Supabase and permissions checks for each implementation.
+3. Record requirements, test IDs, observed failures, command results, source revisions and pending proofs in the task plan and evidence reports. Update STATUS after verified changes. Push the scoped branch and the draft PR head.
+4. Run a final evidence audit before closing the goal. Check at least 30 live VERIFIED statuses, ancestry of referenced revisions, passing mandatory checks and the expected CI on the pushed revision.
+
+## Current risks and handoff
+
+iOS development job 145963175220 served a valid Metro bundle but the simulator stopped at the OS confirmation to open PUZIVO. Android release job 145963175366 failed twice to resolve the pinned Foojay Gradle plugin before compile. The release checks for the earlier autosave milestone already passed. Keep native picker acceptance pending until the complete photo flow is observed on both platforms.
+
+The development smoke now handles the exact launch prompt on iOS. The Android workflow retries only the known marker error using a temporary Maven repository restricted to Foojay 1.0.0. All four portal downloads passed their SHA-256 checks. A fresh-cache offline Gradle 9.5.0 composite build loaded the pinned settings plugin from that repository and exited 0. That check exercises resolution independently of the pinned Android runner, which still needs its own compile and smoke results. Foundation validation, 14 reference tests and the workspace check passed locally on 2026-12-06.

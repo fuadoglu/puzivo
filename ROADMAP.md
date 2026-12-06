@@ -1,6 +1,6 @@
 # Dependency-aware execution
 
-The [task registry](tasks/registry.json) is the authoritative dependency graph. [STATUS](STATUS.md) records the current checkpoint. Phase gates require their own verification evidence.
+The [task registry](tasks/registry.json) is the authoritative dependency graph. [STATUS](STATUS.md) records the current checkpoint. Phase gates require their own verification evidence. The [50% execution plan](plans/MILESTONE-50.md) tracks the current path to 30 verified tasks.
 
 | Phase | Scope and dependencies |
 |---|---|
