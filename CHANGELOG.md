@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Cancelled an in-progress web puzzle drag when a touchscreen contact joins mouse input. The board and selected piece stay in place until the next single-pointer action.
+
 - Kept photo puzzle seams and control states distinct when the browser uses forced colors or increased contrast.
 
 - Preserved 48-pixel touch targets on compact web photo puzzles when the screen width allows, including 24-piece rounds on short screens with enlarged text.

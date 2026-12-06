@@ -564,6 +564,60 @@ test("a second touch outside the board cancels a drag and preserves the selected
   }
 });
 
+test("a touch during a mouse drag cannot replace the active gesture", async ({
+  browser,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "Uses Chromium's touch input protocol");
+  const context = await browser.newContext({
+    hasTouch: true,
+    viewport: { width: 400, height: 680 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(origin);
+    const selected = piece(page, 0);
+    await selected.click();
+    await expect(selected).toHaveAttribute("aria-pressed", "true");
+
+    const from = await piece(page, 1).boundingBox();
+    const to = await piece(page, 2).boundingBox();
+    const touch = await piece(page, 3).boundingBox();
+    if (!from || !to || !touch) throw new Error("Missing piece bounds");
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2);
+    await expect(piece(page, 2)).toHaveAttribute("data-target", "true");
+
+    const input = await context.newCDPSession(page);
+    await input.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [
+        { x: touch.x + touch.width / 2, y: touch.y + touch.height / 2 },
+      ],
+    });
+    await expect(piece(page, 2)).toHaveAttribute("data-target", "false");
+    await page.mouse.up();
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2);
+    await expect(piece(page, 2)).toHaveAttribute("data-target", "false");
+    await page.mouse.up();
+    await input.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    await expect(selected).toHaveAttribute("aria-pressed", "true");
+    expect(await boardPieces(page)).toEqual(initial);
+
+    await selected.click();
+    await expect(selected).toHaveAttribute("aria-pressed", "false");
+    expect(await boardPieces(page)).toEqual(initial);
+  } finally {
+    await context.close();
+  }
+});
+
 for (const direction of ["ltr", "rtl"]) {
   test(`small-screen hand controls preserve physical placement in ${direction}`, async ({
     browser,

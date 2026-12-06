@@ -89,6 +89,7 @@ export function Puzzle({
   const [compact, setCompact] = useState(false);
   const [highlight, setHighlight] = useState<Highlight | null>(null);
   const gesture = useRef<PointerDrag | null>(null);
+  const interruptedPointers = useRef(new Set<number>());
   const suppressClick = useRef(false);
   const completion = puzzleCompletion(snapshot);
   const solved = completion !== "playing";
@@ -119,13 +120,33 @@ export function Puzzle({
     }
 
     function cancelOnAdditionalPointer(event: globalThis.PointerEvent) {
-      if (!event.isPrimary && gesture.current) cancelDrag();
+      const pointers = interruptedPointers.current;
+      const drag = gesture.current;
+      if (pointers.size > 0) {
+        pointers.add(event.pointerId);
+      } else if (drag && event.pointerId !== drag.id) {
+        pointers.add(drag.id);
+        pointers.add(event.pointerId);
+        cancelDrag();
+      }
+    }
+
+    function releaseInterruptedPointer(event: globalThis.PointerEvent) {
+      interruptedPointers.current.delete(event.pointerId);
+    }
+
+    function cancelOnBlur() {
+      interruptedPointers.current.clear();
+      if (gesture.current) cancelDrag();
     }
 
     // A pointer press on a button can move focus outside the board in WebKit.
     window.addEventListener("keydown", cancelOnEscape);
-    // The second finger can land outside the board while the first is captured.
+    // An additional contact can start outside the board or use another device.
     window.addEventListener("pointerdown", cancelOnAdditionalPointer, true);
+    window.addEventListener("pointerup", releaseInterruptedPointer, true);
+    window.addEventListener("pointercancel", releaseInterruptedPointer, true);
+    window.addEventListener("blur", cancelOnBlur);
     return () => {
       window.removeEventListener("keydown", cancelOnEscape);
       window.removeEventListener(
@@ -133,6 +154,13 @@ export function Puzzle({
         cancelOnAdditionalPointer,
         true,
       );
+      window.removeEventListener("pointerup", releaseInterruptedPointer, true);
+      window.removeEventListener(
+        "pointercancel",
+        releaseInterruptedPointer,
+        true,
+      );
+      window.removeEventListener("blur", cancelOnBlur);
     };
   }, []);
 
@@ -143,7 +171,14 @@ export function Puzzle({
   }
 
   function handlePointerDown(event: PointerEvent<HTMLElement>) {
-    if (!event.isPrimary || blocked || solved || preview || event.button !== 0)
+    if (
+      interruptedPointers.current.size > 0 ||
+      !event.isPrimary ||
+      blocked ||
+      solved ||
+      preview ||
+      event.button !== 0
+    )
       return;
     const source = cellAt(event, columns, rows);
     if (source === null) return;
@@ -264,10 +299,7 @@ export function Puzzle({
                   backgroundPosition: `${(tile.sourceColumn / (columns - 1)) * 100}% ${(tile.sourceRow / (rows - 1)) * 100}%`,
                 }}
                 onClick={(event) => {
-                  if (event.detail > 0 && suppressClick.current) {
-                    suppressClick.current = false;
-                    return;
-                  }
+                  if (event.detail > 0 && suppressClick.current) return;
                   void session.change((current) =>
                     selectTile(current, tile.cell),
                   );
