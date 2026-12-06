@@ -24,17 +24,6 @@
       ],
       "outcome": "NOT_VERIFIED",
       "exitCode": null
-    },
-    {
-      "id": "local-photo-android-offline",
-      "command": "bash scripts/check-native-first-play.sh android",
-      "result": "The Expo export and typecheck passed. The full system photo picker and offline solve on the Android emulator have been queued.",
-      "subjects": [
-        "P11-001",
-        "AT-PRIVATE-001"
-      ],
-      "outcome": "NOT_VERIFIED",
-      "exitCode": null
     }
   ]
 }

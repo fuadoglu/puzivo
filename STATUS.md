@@ -6,7 +6,7 @@ Local language preference persistence passed the shared store and offline browse
 
 Twenty of 59 tasks are verified (33.9%). The [50% execution plan](plans/MILESTONE-50.md) tracks the route to 30. P04-001 still needs native runtime evidence and complete catalog coverage. P03-002 still needs the physical iPhone and Android trials. [Physical-device acceptance](reports/verification/2026-12-06-first-play-gestures.md).
 
-Both platforms passed development smoke and repeated the offline release starter and relaunch checks. The latest Android photo scenario stopped during gallery-fixture setup. The iOS photo scenario could not reach the action below the starter board. The Android fixture now writes a published MediaStore row and verifies the bytes. The native starter shows the photo action in the safe area outside the scroll view. P11-001 remains in progress pending both picker runs. [Native evidence](plans/P11-001.md) · [Prior matrix](https://github.com/fuadoglu/puzivo/actions/runs/47621223792).
+Both platforms passed development smoke and repeated the offline release starter and relaunch checks. The latest Android release also passed the real system picker, crop, offline photo solve and return to the saved starter state. P11-001 remains in progress pending the iOS release photo run. [Native evidence](plans/P11-001.md) · [Passing Android job](https://github.com/fuadoglu/puzivo/actions/runs/47631598849/job/146025190611).
 
 ## 2026-12-06 local photo checkpoint
 
