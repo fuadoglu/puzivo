@@ -7,7 +7,7 @@ case "$platform" in ios|android) ;; *) exit 2 ;; esac
 device="${PUZIVO_SIMULATOR_ID:?Set the booted simulator or emulator ID}"
 scratch="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
 fixture=apps/mobile/app/native-module-smoke.tsx
-home=apps/mobile/app/index.tsx
+home=apps/mobile/starter-round.tsx
 test ! -e "$fixture"
 original_home=$(mktemp "$scratch/puzivo-home.XXXXXX")
 metro_pid=

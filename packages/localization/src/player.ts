@@ -27,6 +27,8 @@ const english = {
   playAgain: "Play again",
   playOwnPhoto: "Play your own photo",
   backToStarter: "Back to Tipsoo Lake",
+  offlineCatalog: "Offline puzzles",
+  backToCatalog: "Back to offline puzzles",
   playLocalPhoto: "Play a local photo",
   myPhoto: "My photo",
   localPhotoDescription: "Your local photo",

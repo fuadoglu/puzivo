@@ -1,0 +1,28 @@
+appId: me.puzivo.app
+---
+- tapOn:
+    id: starter-offline-catalog
+- assertVisible: Offline puzzles
+- tapOn:
+    id: catalog-acadia-01
+- assertVisible: Little Hunters Beach Cobblestones
+- tapOn:
+    id: starter-preview
+- assertVisible: Dark rounded cobbles on a beach beneath a pale sky.
+- tapOn:
+    id: starter-preview
+- tapOn: Piece 1, row 1, column 1
+- tapOn: Piece 6, row 1, column 2
+- assertVisible: Piece 6, row 1, column 1
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: Little Hunters Beach Cobblestones
+    timeout: 30000
+- assertVisible: Piece 6, row 1, column 1
+- assertVisible: Piece 1, row 1, column 2
+- tapOn:
+    id: back-to-offline-catalog
+- tapOn: Back to Tipsoo Lake
+- assertVisible: Piece 4, row 1, column 1
+- assertVisible: Piece 1, row 1, column 2

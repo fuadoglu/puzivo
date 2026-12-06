@@ -186,6 +186,8 @@ jobs:
             ${{ runner.temp }}/puzivo-maestro-first-play/**/commands-*.json
             ${{ runner.temp }}/puzivo-maestro-photo/**/*.png
             ${{ runner.temp }}/puzivo-maestro-photo/**/commands-*.json
+            ${{ runner.temp }}/puzivo-maestro-pack/**/*.png
+            ${{ runner.temp }}/puzivo-maestro-pack/**/commands-*.json
           retention-days: 3
           if-no-files-found: ignore
       - name: Log remaining Android resources

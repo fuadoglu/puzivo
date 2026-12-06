@@ -161,3 +161,4 @@ fi
   cd "$photo_flow_dir"
   maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro-photo" local-photo.yaml
 )
+maestro --device "$device" test --test-output-dir "$scratch/puzivo-maestro-pack" tests/native/offline-pack.yaml

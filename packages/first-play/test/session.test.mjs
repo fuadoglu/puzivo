@@ -8,8 +8,11 @@ import test from "node:test";
 import { isSolved, selectTile, swapTiles } from "../dist/index.js";
 import { createFirstPlaySession } from "../dist/session.js";
 import {
+  initializeCatalogProgress,
   initializeStarterProgress,
+  readCatalogProgress,
   readStarterProgress,
+  writeCatalogProgress,
   writeStarterProgress,
 } from "../dist/sqlite.js";
 
@@ -35,6 +38,44 @@ function durableStore(db) {
     },
   };
 }
+
+test("adding catalog storage preserves the starter and isolates each immutable round", async () => {
+  const db = new DatabaseSync(":memory:");
+  try {
+    db.exec(initializeStarterProgress);
+    const starter = createFirstPlaySession(async () => durableStore(db));
+    await starter.load();
+    await starter.change(firstMove);
+    const before = db.prepare(readStarterProgress).get();
+    db.exec(initializeCatalogProgress);
+    const read = db.prepare(readCatalogProgress);
+    const write = db.prepare(writeCatalogProgress);
+    const first = "catalog:first:version-one";
+    const next = "catalog:first:version-two";
+    const snapshot = JSON.stringify({
+      format: 1,
+      revision: 1,
+      tiles: [0, 1, 3, 4, 2, 5],
+    });
+    assert.equal(
+      write.run({ puzzle: first, expected: 0, next: 1, snapshot }).changes,
+      1,
+    );
+    assert.equal(
+      write.run({ puzzle: first, expected: 0, next: 1, snapshot }).changes,
+      0,
+    );
+    assert.equal(
+      write.run({ puzzle: next, expected: 1, next: 2, snapshot }).changes,
+      0,
+    );
+    assert.equal(read.get({ puzzle: first }).snapshot, snapshot);
+    assert.equal(read.get({ puzzle: next }), undefined);
+    assert.deepEqual(db.prepare(readStarterProgress).get(), before);
+  } finally {
+    db.close();
+  }
+});
 
 test("an unsuccessful write preserves selection and never reports an accepted swap", async () => {
   const store = {

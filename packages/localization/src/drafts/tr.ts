@@ -29,6 +29,8 @@ export const turkish = {
   playAgain: "Tekrar oyna",
   playOwnPhoto: "Kendi fotoğrafınla oyna",
   backToStarter: "Tipsoo Gölü’ne dön",
+  offlineCatalog: "Çevrimdışı yapbozlar",
+  backToCatalog: "Çevrimdışı yapbozlara dön",
   playLocalPhoto: "Cihazdaki fotoğrafla oyna",
   myPhoto: "Fotoğrafım",
   localPhotoDescription: "Cihazınızdaki fotoğraf",

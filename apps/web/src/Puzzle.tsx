@@ -55,20 +55,26 @@ type PuzzleProps = {
   session?: ReturnType<typeof createPuzzleSession>;
   title?: string;
   description?: string;
+  credit?: string;
   photoUrl?: string;
   restart?: typeof startFirstPlay;
   onChoosePhoto?: () => void;
+  onBrowse?: () => void;
   onExit?: () => void;
+  exitLabel?: string;
 };
 
 export function Puzzle({
   session = firstPlaySession,
   title = starter.title,
   description,
+  credit,
   photoUrl = photo,
   restart = startFirstPlay,
   onChoosePhoto,
+  onBrowse,
   onExit,
+  exitLabel,
 }: PuzzleProps) {
   const playerText = usePlayerText();
   const { messages } = playerText;
@@ -85,6 +91,7 @@ export function Puzzle({
   const gesture = useRef<PointerDrag | null>(null);
   const suppressClick = useRef(false);
   const complete = isSolved(game.board);
+  const attribution = credit ?? (onExit ? null : messages.starterCredit);
   const { columns, rows } = game.board.grid;
   const replayButton = useRef<HTMLButtonElement>(null);
   const board = useRef<HTMLElement>(null);
@@ -289,7 +296,7 @@ export function Puzzle({
         )}
 
         <div className="game-footer">
-          {!onExit && <p>{messages.starterCredit}</p>}
+          {attribution && <p>{attribution}</p>}
           <div role="status" className="outcome">
             {complete && messages.puzzleComplete}
           </div>
@@ -310,15 +317,24 @@ export function Puzzle({
           )}
         </div>
       </main>
-      {(onChoosePhoto || onExit) && (
+      {(onChoosePhoto || onBrowse || onExit) && (
         <div className="photo-navigation">
-          <button
-            className="button"
-            type="button"
-            onClick={onChoosePhoto ?? onExit}
-          >
-            {onChoosePhoto ? messages.playOwnPhoto : messages.backToStarter}
-          </button>
+          {(onChoosePhoto || onExit) && (
+            <button
+              className="button"
+              type="button"
+              onClick={onChoosePhoto ?? onExit}
+            >
+              {onChoosePhoto
+                ? messages.playOwnPhoto
+                : (exitLabel ?? messages.backToStarter)}
+            </button>
+          )}
+          {onBrowse && (
+            <button className="button" type="button" onClick={onBrowse}>
+              {messages.offlineCatalog}
+            </button>
+          )}
         </div>
       )}
     </>

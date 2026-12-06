@@ -7,6 +7,8 @@ import {
 } from "@puzivo/first-play/local-photo";
 import { createPuzzleSession } from "@puzivo/first-play/session";
 import { useEffect, useRef, useState } from "react";
+import { offlineCatalog } from "../../../assets/starter/catalog";
+import { CatalogPuzzle, OfflineCatalog } from "./OfflineCatalog";
 import { drawPhotoCrop, openPhoto } from "./photo-image";
 import { usePlayerText } from "./player-text";
 import { Puzzle } from "./Puzzle";
@@ -181,10 +183,24 @@ function PhotoSetup({
   );
 }
 
+function readCatalogRoute() {
+  return new URLSearchParams(window.location.search).get("offline");
+}
+
 export function LocalPlay() {
   const { messages } = usePlayerText();
   const [choosing, setChoosing] = useState(false);
   const [round, setRound] = useState<Round | null>(null);
+  const [catalogRoute, setCatalogRoute] = useState(readCatalogRoute);
+  useEffect(() => {
+    function followHistory() {
+      setRound(null);
+      setChoosing(false);
+      setCatalogRoute(readCatalogRoute());
+    }
+    window.addEventListener("popstate", followHistory);
+    return () => window.removeEventListener("popstate", followHistory);
+  }, []);
   useEffect(
     () => () => {
       if (round) URL.revokeObjectURL(round.photo);
@@ -197,6 +213,36 @@ export function LocalPlay() {
     setChoosing(false);
   }
 
+  function navigateCatalog(id: string | null) {
+    const url = new URL(window.location.href);
+    if (id) url.searchParams.set("offline", id);
+    else url.searchParams.delete("offline");
+    window.history.pushState(null, "", url);
+    setCatalogRoute(id);
+  }
+
+  if (catalogRoute === "all") {
+    return (
+      <OfflineCatalog
+        onBack={() => navigateCatalog(null)}
+        onSelect={(photo) =>
+          navigateCatalog(photo.id === "tipsoo-lake" ? null : photo.id)
+        }
+      />
+    );
+  }
+  const catalogPhoto = offlineCatalog.find(
+    (photo) => photo.id === catalogRoute && photo.id !== "tipsoo-lake",
+  );
+  if (catalogPhoto) {
+    return (
+      <CatalogPuzzle
+        key={catalogPhoto.progressKey}
+        photo={catalogPhoto}
+        onBack={() => navigateCatalog("all")}
+      />
+    );
+  }
   if (round) {
     return (
       <Puzzle
@@ -211,5 +257,10 @@ export function LocalPlay() {
     );
   }
   if (choosing) return <PhotoSetup onBack={goBack} onStart={setRound} />;
-  return <Puzzle onChoosePhoto={() => setChoosing(true)} />;
+  return (
+    <Puzzle
+      onChoosePhoto={() => setChoosing(true)}
+      onBrowse={() => navigateCatalog("all")}
+    />
+  );
 }

@@ -21,3 +21,25 @@ export const writeStarterProgress = `
   SET revision = excluded.revision, snapshot = excluded.snapshot
   WHERE starter_progress.revision = $expected
 `;
+
+export const initializeCatalogProgress = `
+  CREATE TABLE IF NOT EXISTS catalog_progress (
+    puzzle TEXT PRIMARY KEY NOT NULL,
+    revision INTEGER NOT NULL CHECK (revision BETWEEN 1 AND 9007199254740991),
+    snapshot TEXT NOT NULL
+  );
+`;
+
+export const readCatalogProgress =
+  "SELECT revision, snapshot FROM catalog_progress WHERE puzzle = $puzzle";
+
+export const writeCatalogProgress = `
+  INSERT INTO catalog_progress(puzzle, revision, snapshot)
+  SELECT $puzzle, $next, $snapshot
+  WHERE $expected = 0 OR EXISTS (
+    SELECT 1 FROM catalog_progress WHERE puzzle = $puzzle AND revision = $expected
+  )
+  ON CONFLICT(puzzle) DO UPDATE
+  SET revision = excluded.revision, snapshot = excluded.snapshot
+  WHERE catalog_progress.revision = $expected
+`;

@@ -29,6 +29,8 @@ export const azerbaijani = {
   playAgain: "Yenidən oyna",
   playOwnPhoto: "Öz şəklinlə oyna",
   backToStarter: "Tipsoo gölünə qayıt",
+  offlineCatalog: "Oflayn pazllar",
+  backToCatalog: "Oflayn pazllara qayıt",
   playLocalPhoto: "Cihazdakı şəkillə oyna",
   myPhoto: "Şəklim",
   localPhotoDescription: "Cihazınızdakı şəkil",

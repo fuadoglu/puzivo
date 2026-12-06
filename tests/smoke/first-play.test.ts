@@ -18,6 +18,60 @@ async function boardPieces(page: Page) {
     );
 }
 
+test("the approved photo pack opens and resumes a separate puzzle offline", async ({
+  context,
+  page,
+}) => {
+  await page.goto(origin);
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await piece(page, 1).click();
+  await piece(page, 2).click();
+  await expect(piece(page, 1)).toHaveAttribute("data-piece", "1");
+  const savedStarter = await boardPieces(page);
+  await context.setOffline(true);
+
+  await page.getByRole("button", { name: "Offline puzzles" }).click();
+  const list = page.getByRole("list");
+  await expect(list.getByRole("listitem")).toHaveCount(23);
+  const canyon = list.getByRole("button", { name: "The Narrows", exact: true });
+  await canyon.click();
+  await expect(page).toHaveURL(/\?offline=zion-17$/);
+  await expect(
+    page.getByRole("heading", { name: "The Narrows" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("NPS Photo · National Park Service", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Preview", exact: true }).click();
+  const image = page.getByRole("img", {
+    name: "Green ferns at the edge of a stream between narrow canyon walls.",
+  });
+  await expect
+    .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth))
+    .toBe(1080);
+  await page.getByRole("button", { name: "Back to puzzle" }).click();
+  const initialCatalogBoard = await boardPieces(page);
+  await piece(page, 0).click();
+  await piece(page, 1).click();
+  await expect(piece(page, 0)).toHaveAttribute(
+    "data-piece",
+    initialCatalogBoard[1] ?? "",
+  );
+  const savedCatalogBoard = await boardPieces(page);
+  await page.reload();
+  await expect(piece(page, 0)).toHaveAttribute(
+    "data-piece",
+    savedCatalogBoard[0] ?? "",
+  );
+  expect(await boardPieces(page)).toEqual(savedCatalogBoard);
+  await page.getByRole("button", { name: "Back to offline puzzles" }).click();
+  await page.getByRole("button", { name: "Back to Tipsoo Lake" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Tipsoo Lake" }),
+  ).toBeVisible();
+  await expect.poll(() => boardPieces(page)).toEqual(savedStarter);
+});
+
 test("touch first play reopens offline and solves the bundled portrait photo", async ({
   browser,
 }) => {

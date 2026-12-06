@@ -227,9 +227,37 @@ button {
 }
 
 .photo-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   width: min(calc(100% - 2rem), 24rem);
   margin-inline: auto;
   padding-block-end: 1rem;
+}
+
+.offline-catalog {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0 0 1rem;
+}
+
+.catalog-photo {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.5rem;
+  align-content: start;
+  align-items: start;
+  width: 100%;
+  height: 100%;
+  text-align: start;
+}
+
+.catalog-photo img {
+  width: 100%;
+  height: auto;
 }
 
 .photo-setup {
