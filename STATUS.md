@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 offline catalog passed on iOS and Android
+
+The owner-approved 23-photo catalog passed on both native release builds in addition to Chromium and WebKit. Each native release job verified three clean installations with networking off. The catalog round recovered its own board on relaunch and restored the saved starter when closed. P05-002 retains its P03 prerequisites and physical storage-pressure and rendering checks. Verified progress remains 21 of 59 (35.6%). [Catalog report](reports/verification/2026-12-06-offline-starter-pack.md) · [iOS and Android matrix](https://github.com/fuadoglu/puzivo/actions/runs/47636379573).
+
 ## 2026-12-06 local photo verified on iOS
 
 **Twenty-one of 59 tasks are verified (35.6%).** P11-001 passed browser privacy and both native release checks. On iPhone 17 Simulator, a clean offline installation solved and replayed Tipsoo Lake. The real system gallery then supplied a synthetic photo that was cropped and solved offline, and returning restored the saved starter. The separate iOS catalog release and small physical handset trials remain open. [iOS release evidence](reports/verification/p11-local-photo-ios-2026-12-06.json) · [50% execution plan](plans/MILESTONE-50.md).
@@ -10,7 +14,7 @@ The catalog integration branch passed the starter replay, smaller-preview catalo
 
 ## 2026-12-06 iOS development startup
 
-The replay correction and approved catalog integration passed iOS development smoke on iPhone 17 Simulator. The scoped follow-up for the newer appearance code built and passed both Metro preflight requests. Its screenshot showed the OS confirmation still present after the recorded tap. The development fixture now retries that control if it has no effect and waits for the dialog to leave before continuing. This adjustment needs a hosted rerun. [Development diagnosis](plans/P01-004.md) · [Passing catalog development job](https://github.com/fuadoglu/puzivo/actions/runs/47636379573/job/146040411458) · [Scoped failure](https://github.com/fuadoglu/puzivo/actions/runs/47638219226/job/146046273007).
+The replay correction and approved catalog integration passed iOS development smoke on iPhone 17 Simulator. The scoped follow-up for the newer appearance code built and passed both Metro preflight requests. Its screenshot showed the OS confirmation still present after the recorded tap. The development fixture now retries that control if it has no effect and waits for the dialog to leave before continuing. The YAML and exact dialog matcher passed local validation, and the scoped hosted rerun is open. [Development diagnosis](plans/P01-004.md) · [Passing catalog development job](https://github.com/fuadoglu/puzivo/actions/runs/47636379573/job/146040411458) · [Scoped rerun](https://github.com/fuadoglu/puzivo/actions/runs/47641046120).
 
 ## 2026-12-06 offline performance and Android retest
 

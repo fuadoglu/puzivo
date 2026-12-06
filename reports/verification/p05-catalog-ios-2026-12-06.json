@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "revision": "f7ce9b32306e3cf94d25754197439b5d62c3913f",
+  "environment": "GitHub-hosted macOS 26, Xcode 26.4.1, iPhone 17 simulator on iOS 26.4, Maestro 2.12.1, external host egress blocked",
+  "checks": [
+    {
+      "id": "catalog-native-ios-offline",
+      "command": "bash scripts/check-native-first-play.sh ios",
+      "result": "The independent catalog scenario started from a fresh release install while a verified external HTTPS endpoint was blocked. Maestro saved a Tipsoo move, opened Little Hunters Beach Cobblestones, showed its photo preview, swapped two tiles, stopped and relaunched the app, and found both saved catalog cells. Returning through the offline catalog restored both saved Tipsoo cells. The first-play and system photo scenarios also passed from separate clean installations. The whole release check exited zero.",
+      "githubActions": {
+        "runId": 47636379573,
+        "jobId": 146040411214,
+        "jobName": "ios first-play",
+        "stepName": "Verify a fresh offline first play"
+      },
+      "subjects": ["P05-002", "AT-OFF-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}
