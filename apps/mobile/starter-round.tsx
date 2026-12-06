@@ -155,7 +155,7 @@ export function StarterRound({
             >
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={
+                accessibilityHint={
                   hand === "left" ? messages.useRightHand : messages.useLeftHand
                 }
                 style={styles.button}
@@ -164,7 +164,7 @@ export function StarterRound({
                 }
               >
                 <Text style={styles.buttonText}>
-                  {hand === "left" ? messages.leftHand : messages.rightHand}
+                  {hand === "left" ? messages.rightHand : messages.leftHand}
                 </Text>
               </Pressable>
               <Pressable

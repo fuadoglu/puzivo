@@ -307,7 +307,15 @@ for (const direction of ["ltr", "rtl"]) {
         throw new Error("Missing compact board or controls");
       expect(lowerRight.width).toBeLessThan(initialPosition.width);
       expect(lowerRight.y).toBeGreaterThan(initialPosition.y);
-      await page.getByRole("button", { name: "Use left-hand layout" }).tap();
+      const leftHand = page.getByRole("button", {
+        name: "Left hand",
+        exact: true,
+      });
+      await expect(leftHand).toHaveText("Left hand");
+      await leftHand.tap();
+      await expect(
+        page.getByRole("button", { name: "Right hand", exact: true }),
+      ).toHaveText("Right hand");
       const lowerLeft = await board.boundingBox();
       const leftControls = await controls.boundingBox();
       if (!lowerLeft || !leftControls)

@@ -271,14 +271,11 @@ export function Puzzle({
             <button
               className="button"
               type="button"
-              aria-label={
-                hand === "left" ? messages.useRightHand : messages.useLeftHand
-              }
               onClick={() =>
                 setHand((current) => (current === "left" ? "right" : "left"))
               }
             >
-              {hand === "left" ? messages.leftHand : messages.rightHand}
+              {hand === "left" ? messages.rightHand : messages.leftHand}
             </button>
             <button
               className="button"
