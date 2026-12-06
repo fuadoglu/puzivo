@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-06 iOS development startup
+
+The iOS development smoke for the replay correction passed on iPhone 17 Simulator. An older catalog revision timed out in the Expo launcher after its native build installed. Metro preparation now checks the launcher-compatible HEAD and GET requests and accepts a same-origin relative bundle URL. The real loopback preflight passed locally. Hosted catalog launch verification is open. [Development diagnosis](plans/P01-004.md) · [Passing iOS development job](https://github.com/fuadoglu/puzivo/actions/runs/47635792121/job/146038532830).
+
 ## 2026-12-06 offline performance and Android retest
 
 A loopback build benchmark on Chromium verified 24 offline reloads and measured the initial playable tile and cache readiness at two desktop CPU settings. P14-002 and performance gate G6 still require their reference-device and infrastructure measurements. The Android release rerun passed the corrected replay, real system photo picker, offline crop and solve, and saved starter restoration. P11-001 still needs iOS release evidence. [Benchmark results](reports/verification/2026-12-06-web-starter-benchmark.md) · [Android release](https://github.com/fuadoglu/puzivo/actions/runs/47635792121/job/146038533146).

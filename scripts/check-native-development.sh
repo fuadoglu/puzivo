@@ -73,17 +73,25 @@ done
 curl --fail --silent http://127.0.0.1:8081/status
 
 if [[ "$platform" == ios ]]; then
-  # Confirm that the same iOS manifest and actual bundle the launcher needs
-  # have been built before its shorter network timeout starts.
+  # The pinned iOS launcher does a HEAD probe before its manifest GET.
+  # Use its content negotiation and loopback authority for both requests.
   manifest_url=http://127.0.0.1:8081/
+  manifest_headers=(
+    -H 'Expo-Platform: ios'
+    -H 'Accept: application/expo+json,application/json'
+    -H 'Forwarded: host="127.0.0.1:8081";proto=http'
+    -H 'X-Forwarded-Host: 127.0.0.1:8081'
+    -H 'X-Forwarded-Proto: http'
+  )
+  curl --head --fail --silent --show-error --max-time 60 --output /dev/null \
+    "${manifest_headers[@]}" "$manifest_url"
   bundle_url=$(
     curl --fail --silent --show-error --max-time 45 \
-      -H 'Expo-Platform: ios' -H 'Expo-Protocol-Version: 0' \
-      -H 'Accept: application/expo+json' "$manifest_url" |
+      "${manifest_headers[@]}" "$manifest_url" |
       node --input-type=module -e '
         import { readFileSync } from "node:fs";
         const asset = JSON.parse(readFileSync(0, "utf8")).launchAsset;
-        const url = new URL(asset?.url);
+        const url = new URL(asset?.url, "http://127.0.0.1:8081/");
         if (url.origin !== "http://127.0.0.1:8081" || url.searchParams.get("platform") !== "ios") {
           throw new Error("Expected a local iOS Metro launch bundle");
         }
@@ -91,6 +99,16 @@ if [[ "$platform" == ios ]]; then
       '
   )
   curl --fail --silent --show-error --max-time 180 --output /dev/null "$bundle_url"
+  # Leave margin below the launcher's 10-second manifest request timeout.
+  check_manifest() {
+    local method="$1"
+    shift
+    curl "$@" --fail --silent --show-error --max-time 8 --output /dev/null \
+      --write-out "iOS Metro $method %{http_code} in %{time_total}s\n" \
+      "${manifest_headers[@]}" "$manifest_url"
+  }
+  check_manifest HEAD --head
+  check_manifest GET
   printf '%s\n' 'iOS Metro manifest and bundle are ready.'
   xcrun simctl openurl "$device" 'exp+puzivo://?__expo_url=http%3A%2F%2F127.0.0.1%3A8081%2F&__expo_disable_fab=1&__expo_disable_auto_launch=1&__expo_disable_onboarding=1'
 else
