@@ -2,7 +2,7 @@
 
 ## 2026-12-07 offline resume recovery
 
-On the catalog recovery branch, reaching another puzzle or the starter no longer requires writing the optional automatic-resume marker. Six tests passed, including a read-only SQLite marker fixture. The browser now has a separate regression for recovering a committed move after closing the entire process and reopening the same profile offline. Foundation, Workspace and Database passed on `cb6dfa9`, including all 20 Chromium cases. Android development and release passed on the preceding draft `e609835`. Native release jobs for the marker change continue separately. Verified progress remains 21 of 59 (35.6%). [Recovery evidence](reports/verification/2026-12-07-native-catalog-storage-recovery.md) · [Hosted validation](https://github.com/fuadoglu/puzivo/actions/runs/47702546941).
+Reaching another puzzle or the starter no longer requires writing the optional automatic-resume marker. Six tests passed, including a read-only SQLite marker fixture. The browser has a separate regression for recovering a committed move after closing the entire process and reopening the same profile offline. Foundation, Workspace and Database passed on `cb6dfa9`, including all 20 Chromium cases. The targeted Android release also passed its three clean offline suites on source `481ffa1`. The targeted iOS release is in progress. Verified progress remains 21 of 59 (35.6%). [Recovery evidence](reports/verification/2026-12-07-native-catalog-storage-recovery.md) · [Hosted validation](https://github.com/fuadoglu/puzivo/actions/runs/47702546941) · [Targeted Android release](https://github.com/fuadoglu/puzivo/actions/runs/47701565654/job/146246563272).
 
 ## 2026-12-07 Linux enlarged text retest
 
