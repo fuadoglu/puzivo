@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bounded the web starter cache per release. A partial or mixed update preserves the active release and saved board. A later online visit can restore an evicted starter cache.
+
 - Added local language preference persistence, device-language fallback, and a selector for reviewed catalogs. English remains the only released catalog.
 
 - Shared player messages across the web and native starter and local photo screens. Prepared Azerbaijani and Turkish drafts for language review. The player continues to use the shipped English catalog.
