@@ -1,6 +1,6 @@
 # Starter pack candidate review
 
-Twenty-two portraits from Acadia, Mount Rainier, Yellowstone and Zion are ready for owner review. The proposed pack includes these and the existing Tipsoo Lake starter. Each caption in the preview matches the candidate ID in the manifest. [Candidate manifest](../../assets/starter/candidates.json) · [Existing starter provenance](../../assets/starter/PROVENANCE.md).
+The owner approved the 22 new portraits and existing Tipsoo Lake starter on 2026-12-06. Each caption in the preview matches the photo ID in the manifest. [Pack manifest](../../assets/starter/pack.json) · [Existing starter provenance](../../assets/starter/PROVENANCE.md).
 
 ![Contact sheet of 22 selected portrait crops, labelled by candidate ID](2026-12-06-starter-candidates.jpg)
 
@@ -10,4 +10,4 @@ The pinned Sharp 0.35.6 curated worker processed 24 source JPEGs twice using ind
 
 To reproduce an entry, build with `pnpm --filter @puzivo/media-pipeline build`, download its recorded JPEG and compare its SHA-256. Run `node packages/media-pipeline/dist/decode.js '<crop JSON from the manifest>' < source.jpg`. The JSON output includes a base64 WebP and the measured master hash. Compare that hash and byte count with the manifest before using the image.
 
-The initial shortlist skipped four sources without individual photo credits, two without a variant of supported dimensions, and three above the decoder's input byte limit. The current worker's limits stayed in effect. The owner decision, app integration, native storage pressure and full AT-OFF-002 acceptance remain open.
+The initial shortlist skipped four sources without individual photo credits, two without a variant of supported dimensions, and three above the decoder's input byte limit. The current worker's limits stayed in effect. App integration, native storage pressure and full AT-OFF-002 acceptance are tracked in [P05-002](../../plans/P05-002.md).

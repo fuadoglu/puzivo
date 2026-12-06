@@ -1,11 +1,36 @@
 {
-  "reviewStatus": "AWAITING_OWNER_REVIEW",
+  "version": 1,
+  "reviewStatus": "OWNER_APPROVED",
+  "ownerApprovedOn": "2026-12-06",
   "rightsCheckedOn": "2026-12-06",
   "publisher": "National Park Service",
-  "processor": "curated-v1",
-  "candidates": [
+  "photos": [
     {
-      "candidateId": "acadia-01",
+      "id": "tipsoo-lake",
+      "title": "Tipsoo Lake",
+      "park": "Mount Rainier National Park",
+      "alt": "Mount Rainier above Tipsoo Lake and a green summer meadow",
+      "source": {
+        "assetId": "dec8b375-cf3a-4859-ae35-db4a634f118a",
+        "recordUrl": "https://npgallery.nps.gov/AssetDetail/dec8b375-cf3a-4859-ae35-db4a634f118a",
+        "jpegUrl": "https://npgallery.nps.gov/GetAsset/dec8b375-cf3a-4859-ae35-db4a634f118a/proxyhires.jpg",
+        "credit": "NPS Photo",
+        "rights": "Public domain:Full Granting Rights",
+        "sha256": "edef6ed34ad28649a606e9fb6fafe2c4561814e52b2e76916be4af3f775b3c1e",
+        "width": 3000,
+        "height": 2000
+      },
+      "portrait": {
+        "file": "tipsoo-lake.jpg",
+        "sha256": "ecbf43b37f4f961cbe66047128705c57c1e2c31b41f6d528bd52181e67da4791",
+        "width": 960,
+        "height": 1440,
+        "bytes": 327461,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "id": "acadia-01",
       "title": "Little Hunters Beach Cobblestones",
       "park": "Acadia National Park",
       "alt": "Dark rounded cobbles on a beach beneath a pale sky.",
@@ -30,11 +55,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 304734,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/acadia-01.webp"
       }
     },
     {
-      "candidateId": "acadia-02",
+      "id": "acadia-02",
       "title": "Acadia's Coastline",
       "park": "Acadia National Park",
       "alt": "Sunlit cliffs and evergreen trees beside deep blue water.",
@@ -59,11 +85,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 359760,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/acadia-02.webp"
       }
     },
     {
-      "candidateId": "acadia-06",
+      "id": "acadia-06",
       "title": "Cave on Cadillac Cliffs Trail",
       "park": "Acadia National Park",
       "alt": "Layered stone framing a dark opening under a rock shelf.",
@@ -88,11 +115,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 295438,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/acadia-06.webp"
       }
     },
     {
-      "candidateId": "acadia-07",
+      "id": "acadia-07",
       "title": "Monument Cove Waves",
       "park": "Acadia National Park",
       "alt": "White surf tracing the curve of a rocky cove.",
@@ -117,11 +145,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 260420,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/acadia-07.webp"
       }
     },
     {
-      "candidateId": "rainier-00",
+      "id": "rainier-00",
       "title": "Wildflowers at Indian Henry's",
       "park": "Mount Rainier National Park",
       "alt": "Purple and white flowers in a meadow below a log cabin.",
@@ -146,11 +175,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 346266,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/rainier-00.webp"
       }
     },
     {
-      "candidateId": "rainier-01",
+      "id": "rainier-01",
       "title": "Mount Rainier from Indian Henry's Hunting Ground",
       "park": "Mount Rainier National Park",
       "alt": "Evergreen trees framing a snowy peak under a blue sky.",
@@ -175,11 +205,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 299424,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/rainier-01.webp"
       }
     },
     {
-      "candidateId": "rainier-09",
+      "id": "rainier-09",
       "title": "Aurora Lake",
       "park": "Mount Rainier National Park",
       "alt": "A snow-covered mountain reflected in shallow water and moss.",
@@ -204,11 +235,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 282372,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/rainier-09.webp"
       }
     },
     {
-      "candidateId": "rainier-16",
+      "id": "rainier-16",
       "title": "Cliff at Ipsut Pass on the Wonderland Trail",
       "park": "Mount Rainier National Park",
       "alt": "A misty rock wall above a green hillside path.",
@@ -233,11 +265,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 266964,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/rainier-16.webp"
       }
     },
     {
-      "candidateId": "rainier-20",
+      "id": "rainier-20",
       "title": "Carbon River Bridge",
       "park": "Mount Rainier National Park",
       "alt": "A narrow wooden footbridge crossing between evergreen banks.",
@@ -262,11 +295,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 353978,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/rainier-20.webp"
       }
     },
     {
-      "candidateId": "rainier-26",
+      "id": "rainier-26",
       "title": "White River Patrol Cabin",
       "park": "Mount Rainier National Park",
       "alt": "A timber cabin in a clearing beneath green branches.",
@@ -291,11 +325,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 307426,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/rainier-26.webp"
       }
     },
     {
-      "candidateId": "rainier-31",
+      "id": "rainier-31",
       "title": "Mount Rainier sunrise from Summerland",
       "park": "Mount Rainier National Park",
       "alt": "Orange sunlight illuminating a snowy peak behind dark firs.",
@@ -320,11 +355,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 128604,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/rainier-31.webp"
       }
     },
     {
-      "candidateId": "yellowstone-19",
+      "id": "yellowstone-19",
       "title": "Beehive Geyser, Upper Geyser Basin",
       "park": "Yellowstone National Park",
       "alt": "A tall white geyser plume against a slate-blue sky.",
@@ -349,11 +385,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 94996,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/yellowstone-19.webp"
       }
     },
     {
-      "candidateId": "yellowstone-31",
+      "id": "yellowstone-31",
       "title": "Grotto Geyser, Upper Geyser Basin",
       "park": "Yellowstone National Park",
       "alt": "Steam drifting past pale mineral formations and evergreen trees.",
@@ -378,11 +415,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 210018,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/yellowstone-31.webp"
       }
     },
     {
-      "candidateId": "yellowstone-39",
+      "id": "yellowstone-39",
       "title": "Aerial view of Excelsior Geyser and Grand Prismatic Spring, Midway Geyser Basin",
       "park": "Yellowstone National Park",
       "alt": "An aerial view of turquoise hot springs edged in orange and gold.",
@@ -407,11 +445,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 239840,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/yellowstone-39.webp"
       }
     },
     {
-      "candidateId": "zion-00",
+      "id": "zion-00",
       "title": "Temples and Towers at Sunrise",
       "park": "Zion National Park",
       "alt": "Sunlit red and cream cliffs rising above a green valley.",
@@ -436,11 +475,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 181730,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/zion-00.webp"
       }
     },
     {
-      "candidateId": "zion-03",
+      "id": "zion-03",
       "title": "The Great White Throne",
       "park": "Zion National Park",
       "alt": "A steep sandstone tower with plants at the base of a ravine.",
@@ -465,11 +505,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 355106,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/zion-03.webp"
       }
     },
     {
-      "candidateId": "zion-09",
+      "id": "zion-09",
       "title": "Moonlight on The Sentinel",
       "park": "Zion National Park",
       "alt": "Moonlit orange cliffs and a dark pool below a gray sky.",
@@ -494,11 +535,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 96084,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/zion-09.webp"
       }
     },
     {
-      "candidateId": "zion-17",
+      "id": "zion-17",
       "title": "The Narrows",
       "park": "Zion National Park",
       "alt": "Green ferns at the edge of a stream between narrow canyon walls.",
@@ -523,11 +565,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 338526,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/zion-17.webp"
       }
     },
     {
-      "candidateId": "zion-23",
+      "id": "zion-23",
       "title": "Waterfall at Temple of Sinawava",
       "park": "Zion National Park",
       "alt": "A slender waterfall on a rust-colored canyon wall.",
@@ -552,11 +595,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 245356,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/zion-23.webp"
       }
     },
     {
-      "candidateId": "zion-28",
+      "id": "zion-28",
       "title": "Virgin River in Winter",
       "park": "Zion National Park",
       "alt": "Snowy rocks and a winding river beneath sandstone peaks.",
@@ -581,11 +625,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 294056,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/zion-28.webp"
       }
     },
     {
-      "candidateId": "zion-32",
+      "id": "zion-32",
       "title": "Upper Emerald Pool in Autumn",
       "park": "Zion National Park",
       "alt": "Golden leaves below a tall, curved sandstone alcove.",
@@ -610,11 +655,12 @@
         "width": 1080,
         "height": 1620,
         "bytes": 342054,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/zion-32.webp"
       }
     },
     {
-      "candidateId": "zion-33",
+      "id": "zion-33",
       "title": "Virgin River in Autumn",
       "park": "Zion National Park",
       "alt": "Yellow autumn trees and a curving river between sandstone cliffs.",
@@ -639,7 +685,8 @@
         "width": 1080,
         "height": 1620,
         "bytes": 357932,
-        "mime": "image/webp"
+        "mime": "image/webp",
+        "file": "pack/zion-33.webp"
       }
     }
   ]
