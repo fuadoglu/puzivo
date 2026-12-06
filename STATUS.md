@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-07 offline resume recovery
+
+On the catalog recovery branch, reaching another puzzle or the starter no longer requires writing the optional automatic-resume marker. Six tests passed, including a read-only SQLite marker fixture. The browser now has a separate regression for recovering a committed move after closing the entire process and reopening the same profile offline. Foundation, Workspace and Database passed on `cb6dfa9`, including all 20 Chromium cases. Android development and release passed on the preceding draft `e609835`. Native release jobs for the marker change continue separately. Verified progress remains 21 of 59 (35.6%). [Recovery evidence](reports/verification/2026-12-07-native-catalog-storage-recovery.md) · [Hosted validation](https://github.com/fuadoglu/puzivo/actions/runs/47702546941).
+
 ## 2026-12-07 Linux enlarged text retest
 
 The Linux Workspace reproduced header overflow at 200% text after the curated title fix. The Relax label now wraps within the banner, with its text size preserved. Chromium and WebKit passed all 23 approved catalog routes across five text sizes and both directions on the DejaVu Sans Linux test environment. Foundation, Workspace and Database passed on the corrected draft head `e609835`. Native execution continues separately, and the physical and provider-account acceptance requirements remain open. Verified progress is 21 of 59 tasks (35.6%). [Web verification](reports/verification/2026-12-07-web-text-reflow.md#linux-header-follow-up) · [Passing draft checks](https://github.com/fuadoglu/puzivo/actions/runs/47700536933).
