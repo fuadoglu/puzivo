@@ -28,3 +28,20 @@ On the parent revision `4fdd0c04db16425446245ba70d30e908496c5f5d`, a two-finger 
 On macOS 27.2.1 arm64 with Node 24.22.2, pnpm 11.27.0 and Playwright 1.65.2, `pnpm check`, `pnpm --filter @puzivo/web... build`, `pnpm test:browser` and `pnpm exec playwright test --browser=webkit --grep-invert 'interrupted IndexedDB write|second touch outside'` exited 0. Chromium passed 17 cases, including the browser's DevTools two-finger input. WebKit passed all 15 portable cases, including Escape cancellation and one-handed layouts. The two Chromium DevTools tests were excluded from WebKit. `node scripts/validate-foundation.mjs --verify-evidence-history --verify-github-evidence` checked 44 revisions and 11 GitHub jobs. All 16 foundation reference tests passed.
 
 Self-review covered extra touches inside and outside the board, pointer capture, click suppression, cleanup and keyboard fallback. Pointer Events defines the first contact of each pointer type as primary for this interaction. The native recognizer was unchanged. The two-finger reproduction has Chromium input evidence. Physical phone use and WebKit two-finger input remain unverified. [W3C Pointer Events Level 3](https://www.w3.org/TR/pointerevents3/#the-primary-pointer).
+
+## A touchscreen contact during a mouse drag
+
+2026-12-07 Asia/Baku. On the preceding production build, a real Chromium mouse drag followed by a touchscreen contact left the drop target visible. The regression exited 1 at the expected `data-target="false"` assertion and saw `true`. The first pointer of each input type can be primary, so the single-pointer interaction now detects any further pointer ID. It clears the visual cues, suppresses pointer clicks from the interrupted gesture, and waits for all involved contacts to release or cancel before accepting a fresh pointer gesture. Window blur clears the interrupted state. Keyboard activation remains available. [W3C Pointer Events primary pointer](https://www.w3.org/TR/pointerevents3/#the-primary-pointer).
+
+On source `2f9ec89bda45341cde5338de2e31b96cb7e81748`, Chromium passed the two-finger outside-board case and the mixed mouse and touch case. The new case keeps a touch present after mouse release, rejects another mouse drag, releases the contact, then accepts the next ordinary click. The original selection and board survive the interruption. Shared swaps, pointer movement and offline storage use their existing code paths. The change adds no packages, network calls or infrastructure cost.
+
+| Command | Observed result |
+| --- | --- |
+| `pnpm check` | Exit 0, workspace checks passed. |
+| `pnpm build` | Exit 0, all nine build tasks succeeded. |
+| `pnpm test:browser` | Exit 0, 24 Chromium cases passed. |
+| `pnpm exec playwright test --browser=webkit --grep-invert 'interrupted IndexedDB write\|second touch outside\|touch during a mouse drag'` | Exit 0, 21 portable WebKit cases passed. The excluded cases require Chromium DevTools. |
+| `node scripts/validate-foundation.mjs --verify-evidence-history --verify-github-evidence` | Exit 0, checked 45 revisions and 13 GitHub jobs including the two new native results. |
+| `node --test scripts/foundation.test.mjs` | Exit 0, all 16 reference tests passed. |
+
+Local environment was macOS arm64, Node 24.22.2, pnpm 11.27.0 and Playwright 1.65.2. The browser result does not cover physical one-finger use. The iPhone and Android acceptance trial remains open.

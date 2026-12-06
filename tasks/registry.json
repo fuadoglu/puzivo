@@ -431,7 +431,8 @@
         "reports/verification/p05-catalog-previews-2026-12-06.json",
         "reports/verification/p05-p11-native-android-isolated-2026-12-06.json",
         "reports/verification/p05-catalog-ios-replay-interruption-2026-12-06.json",
-        "reports/verification/p05-catalog-ios-2026-12-06.json"
+        "reports/verification/p05-catalog-ios-2026-12-06.json",
+        "reports/verification/p05-native-catalog-resume-2026-12-07.json"
       ],
       "spec": "docs/architecture/TECHNICAL_ARCHITECTURE.md"
     },

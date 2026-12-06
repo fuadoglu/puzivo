@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "revision": "481ffa1263f205e56245f5482c499531d0b5c049",
+  "environment": "GitHub-hosted iPhone 17 simulator with Xcode 26.4.1 and Android 16 emulator, offline release configuration, Maestro 2.12.1",
+  "checks": [
+    {
+      "id": "catalog-native-ios-offline",
+      "command": "bash scripts/check-native-first-play.sh ios",
+      "result": "The simulator host could no longer reach the verified external HTTPS endpoint. The catalog suite reopened the same curated puzzle from a clean release install, recovered its saved move after a process restart and returned to the independently saved Tipsoo board. The separate first-play and system photo suites and the GitHub job also passed. This check used healthy storage on a virtual device.",
+      "githubActions": {
+        "runId": 47701565654,
+        "jobId": 146246563560,
+        "jobName": "ios first-play",
+        "stepName": "Verify a fresh offline first play"
+      },
+      "subjects": ["P05-002", "AT-OFF-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "catalog-native-android-offline",
+      "command": "bash scripts/check-native-first-play.sh android",
+      "result": "The emulator reported airplane mode and no active default network. The clean release catalog suite resumed a saved catalog move after restarting the app and recovered the separate Tipsoo board. The separate first-play and system photo suites and the GitHub job also passed. This check used healthy storage on a virtual device.",
+      "githubActions": {
+        "runId": 47701565654,
+        "jobId": 146246563272,
+        "jobName": "android first-play",
+        "stepName": "Verify a fresh offline first play"
+      },
+      "subjects": ["P05-002", "AT-OFF-002"],
+      "outcome": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

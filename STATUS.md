@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-07 native offline release checks and web drag interruption
+
+iOS and Android passed all three clean-install offline suites on the same native source, including first play, catalog resume and system photo play. Both jobs completed successfully. The catalog results are recorded under P05-002. The web player also cancels a mouse drag on an additional touchscreen contact, keeps the selected tile and board, and accepts the next single-pointer action after release. Chromium passed 24 cases and WebKit passed 21. Physical P03-002, P05 storage pressure and provider-account P01-003 remain open. Verified progress is 21 of 59 tasks (35.6%). [Native workflow](https://github.com/fuadoglu/puzivo/actions/runs/47701565654) · [Web gesture verification](reports/verification/2026-12-06-first-play-gestures.md#a-touchscreen-contact-during-a-mouse-drag).
+
 ## 2026-12-07 web system contrast
 
 The web board keeps its photograph and two-tone seams in forced-colors and increased-contrast modes. It distinguishes keyboard focus, selection and the drag target by outline shape and underlines pressed controls. Chromium passed 23 cases and WebKit passed 21, including offline keyboard and drag moves. The latest targeted iOS simulator release is still testing first play. Physical P03-002 and provider-account P01-003 remain open. Verified progress is 21 of 59 tasks (35.6%). [Contrast evidence](reports/verification/2026-12-06-player-appearance.md#web-system-contrast) · [Targeted iOS job](https://github.com/fuadoglu/puzivo/actions/runs/47701565654/job/146246563560).
